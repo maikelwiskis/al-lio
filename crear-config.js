@@ -19,7 +19,7 @@ const ocultar = s => JSON.stringify([...s].map((c, i) => c.charCodeAt(0) ^ ((sem
 fs.rmSync("_site", { recursive: true, force: true });
 fs.mkdirSync("_site");
 for (const f of fs.readdirSync(".")) {
-  if (/\.(html|js|json|png)$/.test(f) && !["crear-config.js", "config.js", "package.json"].includes(f)) {
+  if (/\.(html|js|json|png|jpe?g|webp)$/.test(f) && !["crear-config.js", "config.js", "package.json"].includes(f)) {
     fs.copyFileSync(f, path.join("_site", f));
   }
 }
