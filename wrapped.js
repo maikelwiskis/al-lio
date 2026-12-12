@@ -20,7 +20,16 @@
   const rnd = (a, b) => a + Math.random() * (b - a);
   const params = new URLSearchParams(location.search);
   const sinClaves = typeof SUPABASE_URL === "undefined";
-  const DEMO = params.has("demo") || location.protocol === "file:" || sinClaves;
+  // Sorpresa: hasta el 31 de diciembre a las 22:30 (hora peninsular) esta página no existe para nadie.
+  // Solo se puede ver antes con la clave de prueba (?prueba=...), que es la que llevan los avisos de prueba.
+  const ABRE = Date.parse(YEAR + "-12-31T21:30:00Z");
+  const CLAVE = "uqQVlvIHh6te";
+  const local = location.protocol === "file:" || sinClaves;
+  if (!local && Date.now() < ABRE && params.get("prueba") !== CLAVE) { location.replace("./"); return; }
+  const DEMO = params.has("demo") || local;
+  document.title = "Tu wrapped · Al lío";
+  document.querySelector("#msgT").textContent = "Preparando tu wrapped…";
+  document.querySelector("#msg").hidden = false;
 
   // ---------- Tamaño: todo va en unidades --u (1% del ancho útil) ----------
   function medir() {
