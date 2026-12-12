@@ -336,28 +336,30 @@
   }
 
   function pintar(src, w, h, espejo) {
-    const N = 1080, g = lienzo.getContext("2d"), l = Math.min(w, h);
-    lienzo.width = lienzo.height = N;
+    // 4:5, que es como enseña las fotos la app: así el texto sale entero en el feed
+    const A = 1080, N = 1350, g = lienzo.getContext("2d"), z = Math.max(A / w, N / h), sw = A / z, sh = N / z;
+    lienzo.width = A; lienzo.height = N;
     g.save();
-    if (espejo) { g.translate(N, 0); g.scale(-1, 1); }
-    g.drawImage(src, (w - l) / 2, (h - l) / 2, l, l, 0, 0, N, N);
+    if (espejo) { g.translate(A, 0); g.scale(-1, 1); }
+    g.drawImage(src, (w - sw) / 2, (h - sh) / 2, sw, sh, 0, 0, A, N);
     g.restore();
-    const gr = g.createLinearGradient(0, N * 0.5, 0, N);
-    gr.addColorStop(0, "rgba(0,0,0,0)"); gr.addColorStop(1, "rgba(0,0,0,.8)");
-    g.fillStyle = gr; g.fillRect(0, N * 0.5, N, N * 0.5);
+    const gr = g.createLinearGradient(0, N * 0.55, 0, N);
+    gr.addColorStop(0, "rgba(0,0,0,0)"); gr.addColorStop(1, "rgba(0,0,0,.85)");
+    g.fillStyle = gr; g.fillRect(0, N * 0.55, A, N * 0.45);
     g.textAlign = "center";
-    g.font = "800 36px Inter,system-ui,sans-serif"; g.fillStyle = "#FFE066";
-    g.fillText("AL LÍO · " + YEAR, N / 2, N - 46);
+    g.shadowColor = "rgba(0,0,0,.6)"; g.shadowBlur = 12;
+    g.font = "800 38px Inter,system-ui,sans-serif"; g.fillStyle = "#FFE066";
+    g.fillText("AL LÍO · " + YEAR, A / 2, N - 60);
     if (apodo) {
-      g.font = "900 66px Inter,system-ui,sans-serif"; g.fillStyle = "#fff";
+      g.font = "900 72px Inter,system-ui,sans-serif"; g.fillStyle = "#fff";
       const lineas = [];
       let linea = "";
       for (const p of apodo.split(" ")) {
-        if (linea && g.measureText(linea + " " + p).width > N - 130) { lineas.push(linea); linea = p; }
+        if (linea && g.measureText(linea + " " + p).width > A - 140) { lineas.push(linea); linea = p; }
         else linea = linea ? linea + " " + p : p;
       }
       lineas.push(linea);
-      lineas.forEach((t, i) => g.fillText(t, N / 2, N - 118 - (lineas.length - 1 - i) * 76));
+      lineas.forEach((t, i) => g.fillText(t, A / 2, N - 140 - (lineas.length - 1 - i) * 84));
     }
     parar(); estado("taken");
   }
