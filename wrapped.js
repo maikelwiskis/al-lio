@@ -1,4 +1,4 @@
-// Wrapped de Al lío: resumen del año en 5 escenas, como unas stories.
+// Wrapped de Al lío: resumen del año en 5 escenas, como unas stories, y un photocall al final.
 // Con ?demo (o abierto como archivo suelto, sin claves) usa datos inventados.
 (() => {
   const YEAR = 2026;
@@ -10,6 +10,15 @@
     cerveza: ["🍺", "La cerveza"], cubata: ["🍹", "El cubata"], vino: ["🍷", "El vino"],
     "otro.chupito": ["🥃", "Los chupitos"], "otro.otra": ["🥂", "Sidras, vermuts y demás"], "otro.sin": ["🧃", "Lo sin alcohol"],
   };
+  // Photocall: lo que se puede estar bebiendo y el apodo de cada uno (según su mote, sin tildes ni espacios).
+  const BEBS = [["cubata", "normal", "🍹", "Cubata"], ["cerveza", "cana", "🍺", "Cerveza"], ["vino", "copa", "🍷", "Vino"], ["otro", "chupito", "🥃", "Chupito"], ["otro", "otra", "🥂", "Otra cosa"], ["otro", "sin", "🧃", "Sin alcohol"]];
+  const APODOS = [
+    [/^panzon/, "El borracho + judío"],
+    [/^calvo/, "La primera bola de billar que bebe alcohol"],
+    [/^marcos?/, "La cirrosis hecha persona, hígado destroyed"],
+    [/^pablop/, "Nadie sabe a qué se refiere la P de su nombre"],
+    [/^javi/, "¿El novio de Inés también bebe?"],
+  ];
   const FOTOS = ["wrapped-foto.jpg", "wrapped-foto.jpeg", "wrapped-foto.png", "wrapped-foto.webp"];
 
   const $ = s => document.querySelector(s);
@@ -46,8 +55,8 @@
     if (mayor) { gente[2][1] = 1310; gente[2][2] = 431; }
     const yo = gente[2];
     return {
-      total: yo[2], top: mayor,
-      fav: { emoji: "🍺", nombre: "La cerveza", n: Math.round(yo[2] * 0.6) },
+      total: yo[2], top: mayor, mote: params.get("mote") || "Panzón",
+      fav: { clave: "cerveza", emoji: "🍺", nombre: "La cerveza", n: Math.round(yo[2] * 0.6) },
       ranking: gente.map(g => ({ nombre: g[0], pts: g[1], yo: g === yo })).sort((a, b) => b.pts - a.pts),
     };
   }
@@ -58,6 +67,7 @@
     const { data: { session } } = await sb.auth.getSession();
     if (!session) { const e = new Error("login"); e.login = true; throw e; }
     const yo = session.user.id;
+    SB = sb; YO = yo;
     const desde = new Date(YEAR, 0, 1, 6).toISOString(), hasta = new Date(YEAR + 1, 0, 1, 6).toISOString();
 
     let filas = [];
@@ -106,10 +116,11 @@
     if (mio.total) {
       let [clave, n] = mejor(mio.t);
       if (clave === "otro") [clave, n] = mejor(Object.fromEntries(Object.entries(mio.v).filter(([k]) => k.startsWith("otro."))));
-      fav = { emoji: FAV[clave][0], nombre: FAV[clave][1], n };
+      fav = { clave, emoji: FAV[clave][0], nombre: FAV[clave][1], n };
     }
     return {
       total: mio.total, top: mio.total > 0 && mio.total >= max, fav,
+      mote: motes.get(yo) || (session.user.user_metadata && session.user.user_metadata.mote) || "",
       ranking: todos.filter(u => u.pts > 0).sort((a, b) => b.pts - a.pts).map(u => ({ nombre: u.nombre || "—", pts: u.pts, yo: u.id === yo })),
     };
   }
@@ -128,6 +139,7 @@
     return s;
   }
 
+  let SB, YO;   // conexión y usuario, para subir la foto del photocall
   let D;        // datos
   let durs;     // duración de cada escena en ms (0 = espera al usuario)
   function montar() {
@@ -198,24 +210,40 @@
     img.onerror = () => { if (++k < FOTOS.length) img.src = FOTOS[k]; };
     img.src = FOTOS[0];
 
-    durs = [6500, 7500, 0, 1500 + filas.length * 280 + 5000, 9000];
+    // 6 · photocall
+    const m = (D.mote || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
+    apodo = (APODOS.find(a => a[0].test(m)) || [])[1] || "";
+    $("#apodo").textContent = apodo;
+    $("#apodo").hidden = !apodo;
+    const fk = D.fav ? D.fav.clave : "";
+    beb = BEBS.find(b => b[0] === fk || b[0] + "." + b[1] === fk) || BEBS[1];
+    for (const b of BEBS) {
+      const bt = el("button", b === beb ? "on" : "", b[2] + " " + b[3]);
+      bt.type = "button";
+      bt.onclick = () => { beb = b; $$("#bebs button").forEach(x => x.classList.toggle("on", x === bt)); };
+      $("#bebs").append(bt);
+    }
+
+    durs = [6500, 7500, 0, 1500 + filas.length * 280 + 5000, 9000, 0];
   }
 
   // ---------- Reproducción ----------
   const escenas = $$(".sc"), barras = $$(".bars b");
   let cur = -1, pasado = 0, antes = 0, roto = false, golpes = 0, cuenta = 0;
-  const GOLPES = 5;
+  const GOLPES = 5, ULT = escenas.length - 1;
 
   function ir(i) {
     if (i < 0 || i >= escenas.length) return;
+    if (cur === ULT && i !== ULT) parar();
     cur = i; pasado = 0;
     escenas.forEach(s => s.classList.remove("on"));
     void app.offsetWidth; // reinicia las animaciones
     escenas[i].classList.add("on");
-    barras.forEach((b, j) => (b.style.transform = `scaleX(${j < i ? 1 : 0})`));
+    barras.forEach((b, j) => (b.style.transform = `scaleX(${j < i || i === ULT ? 1 : 0})`));
     cancelAnimationFrame(cuenta);
     if (i === 1) contar();
     if (i === 2) prepararCaja();
+    if (i === ULT) camara();
   }
 
   function paso(t) {
@@ -224,7 +252,7 @@
     if (d && !document.hidden) {
       pasado += dt;
       barras[cur].style.transform = `scaleX(${Math.min(1, pasado / d)})`;
-      if (pasado >= d && cur < escenas.length - 1) ir(cur + 1);
+      if (pasado >= d && cur < ULT - 1) ir(cur + 1); // la foto final espera al toque, que es el que abre la cámara
     }
     requestAnimationFrame(paso);
   }
@@ -279,20 +307,121 @@
     }, 180);
   }
 
+  // ---------- Photocall: cámara, foto con tu apodo y subida a Al lío como una bebida más ----------
+  const s6 = $(".s6"), cam = $("#cam"), lienzo = $("#shot");
+  let apodo = "", beb = BEBS[1], stream = null, frente = true, turno = 0;
+  const estado = e => { s6.classList.remove("live", "taken", "sent", "busy"); s6.classList.add(e); };
+
+  function parar() {
+    turno++;
+    if (stream) stream.getTracks().forEach(t => t.stop());
+    stream = null; cam.srcObject = null; cam.hidden = true;
+  }
+
+  async function camara() {
+    parar(); estado("live");
+    $("#send").textContent = "Subir a Al lío";
+    const mio = turno, msg = $("#camMsg");
+    msg.textContent = "Abriendo la cámara…";
+    try {
+      const s = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: frente ? "user" : "environment", width: { ideal: 1280 }, height: { ideal: 1280 } } });
+      if (mio !== turno) return s.getTracks().forEach(t => t.stop());
+      stream = s; cam.srcObject = s; cam.classList.toggle("mir", frente); cam.hidden = false;
+      try { await cam.play(); } catch (e) {}
+      msg.textContent = "";
+    } catch (e) {
+      // sin permiso o sin cámara en la página: el botón abre la cámara del móvil
+      if (mio === turno) msg.textContent = "Dale al botón para hacer la foto";
+    }
+  }
+
+  function pintar(src, w, h, espejo) {
+    const N = 1080, g = lienzo.getContext("2d"), l = Math.min(w, h);
+    lienzo.width = lienzo.height = N;
+    g.save();
+    if (espejo) { g.translate(N, 0); g.scale(-1, 1); }
+    g.drawImage(src, (w - l) / 2, (h - l) / 2, l, l, 0, 0, N, N);
+    g.restore();
+    const gr = g.createLinearGradient(0, N * 0.5, 0, N);
+    gr.addColorStop(0, "rgba(0,0,0,0)"); gr.addColorStop(1, "rgba(0,0,0,.8)");
+    g.fillStyle = gr; g.fillRect(0, N * 0.5, N, N * 0.5);
+    g.textAlign = "center";
+    g.font = "800 36px Inter,system-ui,sans-serif"; g.fillStyle = "#FFE066";
+    g.fillText("AL LÍO · " + YEAR, N / 2, N - 46);
+    if (apodo) {
+      g.font = "900 66px Inter,system-ui,sans-serif"; g.fillStyle = "#fff";
+      const lineas = [];
+      let linea = "";
+      for (const p of apodo.split(" ")) {
+        if (linea && g.measureText(linea + " " + p).width > N - 130) { lineas.push(linea); linea = p; }
+        else linea = linea ? linea + " " + p : p;
+      }
+      lineas.push(linea);
+      lineas.forEach((t, i) => g.fillText(t, N / 2, N - 118 - (lineas.length - 1 - i) * 76));
+    }
+    parar(); estado("taken");
+  }
+
+  $("#snap").onclick = () => {
+    if (stream && cam.videoWidth) pintar(cam, cam.videoWidth, cam.videoHeight, frente);
+    else $("#camFile").click();
+  };
+  $("#camFile").onchange = e => {
+    const f = e.target.files && e.target.files[0];
+    e.target.value = "";
+    if (!f) return;
+    const u = URL.createObjectURL(f), im = new Image();
+    im.onload = () => { pintar(im, im.naturalWidth, im.naturalHeight, false); URL.revokeObjectURL(u); };
+    im.onerror = () => { URL.revokeObjectURL(u); $("#camMsg").textContent = "No se ha podido abrir la foto. Prueba otra vez."; };
+    im.src = u;
+  };
+  $("#flip").onclick = () => { frente = !frente; camara(); };
+  $("#retry").onclick = camara;
+  $("#send").onclick = async () => {
+    if (s6.classList.contains("busy")) return;
+    s6.classList.add("busy");
+    $("#send").textContent = "Subiendo…";
+    try {
+      const blob = await new Promise((ok, no) => lienzo.toBlob(b => (b ? ok(b) : no(new Error("foto"))), "image/jpeg", 0.85));
+      if (DEMO) await new Promise(r => setTimeout(r, 900));
+      else {
+        // igual que al apuntar una bebida en la app: foto al almacén y fila en «bebidas»
+        const ruta = `${YO}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
+        const sub = await SB.storage.from("fotos").upload(ruta, blob, { contentType: "image/jpeg" });
+        if (sub.error) throw sub.error;
+        const { error } = await SB.from("bebidas").insert({
+          quien: D.mote, tipo: beb[0], variante: beb[1], cantidad: 1, descripcion: "Photocall " + YEAR,
+          foto_url: SB.storage.from("fotos").getPublicUrl(ruta).data.publicUrl,
+        });
+        if (error) throw error;
+      }
+      estado("sent");
+    } catch (e) {
+      console.error(e);
+      s6.classList.remove("busy");
+      $("#send").textContent = "No se pudo · Reintentar";
+    }
+  };
+  document.addEventListener("visibilitychange", () => {
+    if (cur !== ULT || !s6.classList.contains("live")) return;
+    if (document.hidden) parar(); else camara();
+  });
+
   // ---------- Controles: tocar a la derecha avanza, a la izquierda vuelve ----------
   app.addEventListener("pointerup", e => {
     if (cur < 0 || e.target.closest("a,button")) return;
     if (cur === 2 && !roto) return golpe(e.clientX, e.clientY);
     const r = app.getBoundingClientRect();
+    if (cur === ULT && s6.classList.contains("busy")) return;
     if (e.clientX - r.left < r.width * 0.3) ir(Math.max(0, cur - 1));
-    else if (cur < escenas.length - 1) ir(cur + 1);
+    else if (cur < ULT) ir(cur + 1);
   });
   addEventListener("keydown", e => {
     if (cur < 0) return;
     if (e.key === "ArrowLeft") ir(Math.max(0, cur - 1));
     if (e.key === "ArrowRight" || e.key === " ") {
       if (cur === 2 && !roto) { const r = $("#arena").getBoundingClientRect(); golpe(r.left + r.width / 2, r.top + r.height / 2); }
-      else if (cur < escenas.length - 1) ir(cur + 1);
+      else if (cur < ULT) ir(cur + 1);
     }
   });
   $("#again").onclick = () => ir(0);
