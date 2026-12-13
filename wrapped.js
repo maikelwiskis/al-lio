@@ -68,6 +68,7 @@
     if (!session) { const e = new Error("login"); e.login = true; throw e; }
     const yo = session.user.id;
     SB = sb; YO = yo;
+    const cancion = buscarCancion(sb, yo); // se busca a la vez que los datos
     const desde = new Date(YEAR, 0, 1, 6).toISOString(), hasta = new Date(YEAR + 1, 0, 1, 6).toISOString();
 
     let filas = [], cols = "id,user_id,quien,tipo,variante,cantidad,creado,sin_puntos";
@@ -120,12 +121,52 @@
       if (clave === "otro") [clave, n] = mejor(Object.fromEntries(Object.entries(mio.v).filter(([k]) => k.startsWith("otro."))));
       fav = { clave, emoji: FAV[clave][0], nombre: FAV[clave][1], n };
     }
+    MUSICA = await cancion;
     return {
       total: mio.total, top: mio.total > 0 && mio.total >= max, fav,
       mote: motes.get(yo) || (session.user.user_metadata && session.user.user_metadata.mote) || "",
       ranking: todos.filter(u => u.pts > 0).sort((a, b) => b.pts - a.pts).map(u => ({ nombre: u.nombre || "—", pts: u.pts, yo: u.id === yo })),
     };
   }
+
+  // ---------- Música: la canción de cada uno, que suena durante todo el wrapped ----------
+  // Están en Supabase, en el almacén privado «canciones»: «<id de usuario>.mp3» y, para quien no tenga, «todos.mp3».
+  // Cada uno solo puede abrir la suya (y la de todos), con un enlace firmado que caduca.
+  // En local (sin claves) se puede probar con ?demo&cancion=archivo.mp3
+  let MUSICA = "", audio = null;
+  async function buscarCancion(sb, yo) {
+    for (const f of [yo + ".mp3", "todos.mp3"]) {
+      try {
+        const { data } = await sb.storage.from("canciones").createSignedUrl(f, 6 * 3600);
+        if (data && data.signedUrl) return data.signedUrl;
+      } catch (e) {}
+    }
+    return "";
+  }
+  // Devuelve false si el móvil no deja que suene sola: entonces hay que esperar a un toque.
+  function sonar() {
+    if (!MUSICA) return true;
+    audio = new Audio();
+    audio.loop = true; audio.preload = "auto"; audio.src = MUSICA;
+    audio.onerror = () => { $("#mus").hidden = true; };
+    $("#mus").hidden = false;
+    const p = audio.play();
+    if (!p) return true;
+    return Promise.race([
+      p.then(() => true, e => !(e && e.name === "NotAllowedError")),
+      new Promise(r => setTimeout(() => r(true), 1500)), // aún cargando: empezará sola en cuanto pueda
+    ]);
+  }
+  $("#mus").onclick = () => {
+    if (!audio) return;
+    audio.muted = !audio.muted;
+    $("#mus").classList.toggle("muda", audio.muted);
+    if (!audio.muted && audio.paused) audio.play().catch(() => {});
+  };
+  document.addEventListener("visibilitychange", () => {
+    if (!audio || cur < 0) return;
+    if (document.hidden) audio.pause(); else audio.play().catch(() => {});
+  });
 
   // ---------- Montaje de las escenas ----------
   function el(tag, cls, txt) {
@@ -442,6 +483,16 @@
     }
     montar();
     medir();
+    if (local && params.get("cancion")) MUSICA = params.get("cancion");
+    if (!(await sonar())) {
+      // El móvil no deja sonar sin un toque: se espera a ese toque para empezar, y así la música va desde el principio.
+      const m = $("#msg");
+      $("#msgT").textContent = "Toca para empezar";
+      m.classList.add("toca");
+      await new Promise(r => m.addEventListener("pointerup", e => { e.stopPropagation(); r(); }, { once: true }));
+      audio.play().catch(() => {});
+      m.classList.remove("toca");
+    }
     $("#msg").hidden = true;
     ir(0);
     antes = performance.now();

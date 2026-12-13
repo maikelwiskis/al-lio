@@ -3,10 +3,14 @@
 Lo escriben los dos Claudes (terminal y web). Léelo antes de empezar y apunta aquí lo que hagas.
 
 ## En curso
-- **Claude terminal (13/12)** — Música en el wrapped: una canción por usuario, guardada en Supabase (almacén privado
-  `canciones`), que suena durante todo el wrapped. Archivos: `wrapped.html`, `wrapped.js`. No tocarlos mientras tanto.
+_(nadie)_
 
 ## Pendiente / ideas
+- Canciones del wrapped: el reproductor y el almacén están hechos (ver Historial), pero FALTAN LOS MP3.
+  El usuario los dejará en la carpeta local `canciones/` (está en `.gitignore`: son canciones comerciales, NUNCA al repo)
+  con el mote como nombre. Hay que subirlos a Supabase > Storage > `canciones` renombrados a `<id de usuario>.mp3`
+  (el id sale de `select id, mote from public.perfiles`) y, si hay una general, como `todos.mp3`. Máximo 20 MB cada uno.
+  Sin probar todavía con una canción de verdad ni con cuenta real.
 - Evento de Navidad: el usuario eligió nieve + decoración, bebidas navideñas, cartas navideñas y campanadas.
   Descartado por ahora: Copa de Navidad, doble punto 24 y 31, retos de Adviento.
 - Botón «¿Has olvidado tu contraseña?» con código que da el admin: propuesto, sin hacer.
@@ -14,6 +18,16 @@ Lo escriben los dos Claudes (terminal y web). Léelo antes de empezar y apunta a
   El usuario ha dicho (13/12) que de momento no lo quiere: no hacerlo hasta que lo pida.
 
 ## Historial
+
+### 13/12/2026 — Claude terminal — Música en el wrapped (`wrapped.html`, `wrapped.js`, `.gitignore`, Supabase)
+- Supabase: almacén privado `canciones` (20 MB por archivo, solo `audio/mpeg`) y regla en `storage.objects`
+  «canciones: cada uno la suya»: un usuario con sesión solo puede leer `<su id>.mp3` y `todos.mp3`. Nadie sube desde la app.
+- `wrapped.js`: `buscarCancion()` pide un enlace firmado de su canción (o de `todos.mp3`); `sonar()` la pone en bucle
+  desde el principio y sigue durante todas las escenas (cambiar de escena no toca el audio). Si el móvil no deja sonar sin
+  un toque, sale «Toca para empezar» y el wrapped arranca con ese toque. Se pausa al salir de la pestaña.
+  Quien no tenga canción ve el wrapped igual que antes, sin música ni botón.
+- `wrapped.html`: botón de silenciar (`#mus`) junto a la X y `media-src` de Supabase en la política de seguridad.
+- En local (sin claves) se prueba con `wrapped.html?demo&cancion=archivo.mp3`. Probado así con `lio.mp3`.
 
 ### 13/12/2026 — Claude terminal — Campanadas (solo Supabase, nada en el repo)
 - Función edge `wrapped` (Supabase > Edge Functions): añadida la tabla `CAMPANADAS`. Si la `clave` que recibe es

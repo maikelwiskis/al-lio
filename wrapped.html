@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0E0E10">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -219,6 +219,13 @@ h1{font-size:calc(var(--u)*9.2);line-height:1.08;font-weight:800;letter-spacing:
 /* Carga y avisos */
 .msg{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*5);padding:calc(var(--u)*10);text-align:center;background:#0E0E10;font-size:calc(var(--u)*4.6);font-weight:600;line-height:1.4}
 .msg[hidden]{display:none}
+.msg.toca{cursor:pointer}
+.mus{position:absolute;z-index:21;top:calc(env(safe-area-inset-top,0px) + var(--u)*5);right:calc(var(--u)*13);width:calc(var(--u)*10);height:calc(var(--u)*10);display:grid;place-items:center;padding:0;border:0;background:none;color:#fff;opacity:.85;cursor:pointer}
+.mus[hidden]{display:none}
+.mus svg{width:calc(var(--u)*5.6);height:calc(var(--u)*5.6)}
+.mus .off{display:none}
+.mus.muda .off{display:inline}
+.mus.muda .on{display:none}
 .msg .big{font-size:calc(var(--u)*16);animation:pulse 1s ease-in-out infinite alternate}
 .msg a{font-size:calc(var(--u)*4);font-weight:800;padding:.85em 1.4em;border-radius:99px;background:#E9AC45;color:#111;text-decoration:none}
 @media (prefers-reduced-motion:reduce){.bub,.fh,.rays,.s2::before,.s2::after{animation:none}}
@@ -243,6 +250,7 @@ h1{font-size:calc(var(--u)*9.2);line-height:1.08;font-weight:800;letter-spacing:
 <div id="app">
   <div class="bars" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
   <a class="x" href="./" aria-label="Cerrar">×</a>
+  <button type="button" class="mus" id="mus" aria-label="Quitar o poner la música" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="on" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="off" d="m16 9 5 6m0-6-5 6"/></svg></button>
   <div class="tag" id="tag" hidden>PRUEBA</div>
 
   <section class="sc s1">
