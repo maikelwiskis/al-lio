@@ -3,12 +3,17 @@
 Lo escriben los dos Claudes (terminal y web). Léelo antes de empezar y apunta aquí lo que hagas.
 
 ## En curso
-- **Claude terminal (13/12)** — Avisos de campanadas (31/12 23:45 y 1/1 00:01): solo Supabase (tareas programadas),
-  no toca archivos del repo. El resto del evento de Navidad ya está publicado (ver Historial).
+_(nadie)_
 
 ## Pendiente / ideas
 - Evento de Navidad: el usuario eligió nieve + decoración, bebidas navideñas, cartas navideñas y campanadas.
   Descartado por ahora: Copa de Navidad, doble punto 24 y 31, retos de Adviento.
+- Campanadas SIN HACER (13/12, Claude terminal). El usuario quiere dos avisos a todos:
+  31/12 a las 23:45 «2026 se va...despídelo bebiendo» y 1/1/2027 a las 00:01 «Feliz año nuevo a todos, beodos de mierda»
+  (hora peninsular = 22:45 y 23:01 UTC del 31/12). Lo que hay en Supabase: `public.avisar()` (sin argumentos, llama a la
+  función edge `avisos`), `public.avisar_wrapped(p_mote, p_clave)` (llama a la función edge `wrapped`, mensaje fijo) y la
+  tarea pg_cron `wrapped-2026` (`30 21 31 12 *`). No hay todavía forma de mandar un texto libre a todos: hace falta
+  una función edge que acepte título y texto, más dos tareas pg_cron. Pendiente de que el usuario decida cómo hacerlo.
 - Botón «¿Has olvidado tu contraseña?» con código que da el admin: propuesto, sin hacer.
   Mientras tanto, las contraseñas se resetean con SQL (contraseñas temporales) en Supabase.
   El usuario ha dicho (13/12) que de momento no lo quiere: no hacerlo hasta que lo pida.
