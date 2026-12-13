@@ -23,6 +23,29 @@
     estadio: ["Las puertas del Nuevo Colombino...", "Toca para abrirlas"],
     feria: ["La Puerta de Hierros de la Feria...", "Toca para abrirla"],
   };
+  // Tu tipo de borracho: dibujo de la medalla (emoji, o «vino»/«coco» que son dibujos propios), título y frase.
+  // Quien no esté en la lista recibe una según su bebida favorita.
+  const MEDALLAS = [
+    [/^pablop/, "👻", "La jiña de la curva", "El que no ha subio ni la mitad de lo que ha bebido"],
+    [/^calvo/, "🦉", "El búho de los cubatas", "Un etiliómetro tiembla al verte"],
+    [/^marcos?/, "vino", "El sumiller de Fertiberia", "80 metros de torre y el cabrón solo sube a beber"],
+    [/^javi/, "coco", "El etarra del malibú", "No le gusta la cerveza pero casi bebe más que Pablo"],
+    [/^panzon/, "🍺", "El gambrinus de Badajoz", "El Extretapas ha cerrado porque se hincó el barril entero de cerveza"],
+  ];
+  const MED_FAV = {
+    cerveza: ["🍺", "Leyenda de terraza", "Tu segunda casa tiene toldo y sillas de aluminio"],
+    cubata: ["🍹", "Criatura de la madrugada", "Hasta que no encienden las luces no te vas"],
+    vino: ["🍷", "Paladar de bodega", "Dices que notas la madera. No notas nada."],
+    "otro.chupito": ["🥃", "La última ronda eterna", "«El último y nos vamos», siete veces por noche"],
+    "otro.otra": ["🥂", "Vermut de domingo", "Lo tuyo empieza a la una y acaba cuando acaba"],
+    "otro.sin": ["🧃", "Chófer oficial del grupo", "Alguien tenía que acordarse de todo"],
+    "": ["💧", "Agente infiltrado del agua", "No sabemos muy bien qué haces aquí"],
+  };
+  // dibujo para la medalla y emojis equivalentes para la tarjeta final
+  const DIBUJOS = {
+    vino: ['<svg viewBox="0 0 100 100"><g transform="rotate(-56 50 78)"><path d="M50 100V64" stroke="#8A5A2B" stroke-width="4.5" stroke-linecap="round"/><path d="M42.5 66H57.5V56Q57.5 47 50 45Q42.5 47 42.5 56Z" fill="#AEB7C2" stroke="#6E7783" stroke-width="1.2"/></g><g transform="rotate(56 50 78)"><path d="M50 100V52" stroke="#8A5A2B" stroke-width="4.5" stroke-linecap="round"/><path d="M31 61Q50 43 69 61" fill="none" stroke="#8E98A4" stroke-width="5.5" stroke-linecap="round"/></g><path d="M41 30Q41 19 46.5 16.5V7H53.5V16.5Q59 19 59 30V58Q59 62 55 62H45Q41 62 41 58Z" fill="#5A1230"/><rect x="43.5" y="36" width="13" height="14" rx="1" fill="#F3E6C8"/><rect x="45.8" y="3.5" width="8.4" height="5" rx="1" fill="#C9A227"/><path d="M44.5 22V30" stroke="#fff" stroke-opacity=".35" stroke-width="1.6" stroke-linecap="round"/></svg>', "🍷⛏️"],
+    coco: ['<svg viewBox="0 0 100 100"><path d="M63 33Q70 16 84 19" fill="none" stroke="#2B2B2B" stroke-width="3.6" stroke-linecap="round"/><path d="M84 19 87 9 90 16 98 13 93 20 99 26 91 25 89 33 86 26 78 28Z" fill="#FFB300" stroke="#FF5722" stroke-width="1.4" stroke-linejoin="round"/><rect x="54" y="27" width="15" height="10" rx="2" transform="rotate(28 61 32)" fill="#3A3A3A"/><circle cx="49" cy="61" r="31" fill="#6B3F1D"/><path d="M24 50Q34 38 49 36M21 64Q22 76 31 84M56 34Q72 40 77 54M70 84Q77 76 79 64M40 90Q50 93 60 90" fill="none" stroke="#8A5A2B" stroke-width="2.2" stroke-linecap="round"/><circle cx="40" cy="52" r="4.6" fill="#2A1608"/><circle cx="58" cy="52" r="4.6" fill="#2A1608"/><circle cx="49" cy="66" r="4.6" fill="#2A1608"/><path d="M28 48Q34 40 42 38" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/></svg>', "🥥💣"],
+  };
   const NFOTOS = 10, PASO = 560; // pase de fotos: cuántas como mucho y cuánto dura cada una (ms)
   // Photocall: lo que se puede estar bebiendo y el apodo de cada uno (según su mote, sin tildes ni espacios).
   const BEBS = [["cubata", "normal", "🍹", "Cubata"], ["cerveza", "cana", "🍺", "Cerveza"], ["vino", "copa", "🍷", "Vino"], ["otro", "chupito", "🥃", "Chupito"], ["otro", "otra", "🥂", "Otra cosa"], ["otro", "sin", "🧃", "Sin alcohol"]];
@@ -292,6 +315,7 @@
     const sello = !D.total ? "Abstemio del año" : D.top ? "Eres el mayor borracho" : D.pos === D.n && D.n >= 3 ? "Aficionado"
       : D.pos === 2 ? "Subcampeón de barra" : D.pos === 3 ? "Bronce en cirrosis" : D.pos <= Math.ceil(D.n / 2) ? "Menudo borracho" : "Te falta fondo";
     $("#stamp").textContent = sello;
+    D.sello = sello;
     if (D.cada) {
       const h = D.cada, c = h < 1 ? Math.max(1, Math.round(h * 60)) + " minutos" : h < 48 ? (Math.round(h) === 1 ? "hora" : Math.round(h) + " horas") : Math.round(h / 24) + " días";
       $("#cada").textContent = "Sale a una cada " + c + (h < 24 ? ", durmiendo incluido" : "");
@@ -312,6 +336,14 @@
     const fc = $("#favcount");
     if (f.n) { fc.textContent = "Te has tomado "; fc.append(el("b", null, num(f.n))); }
     else fc.textContent = "Este año no has apuntado ni una";
+
+    // tu tipo de borracho
+    const mx = MEDALLAS.find(x => x[0].test(mm));
+    const md = mx ? mx.slice(1) : MED_FAV[D.fav ? D.fav.clave : ""] || MED_FAV[""];
+    med = { emoji: DIBUJOS[md[0]] ? DIBUJOS[md[0]][1] : md[0], titulo: md[1], frase: md[2] };
+    if (DIBUJOS[md[0]]) $("#emb").innerHTML = DIBUJOS[md[0]][0]; else $("#emb").textContent = md[0];
+    $("#mt").textContent = md[1];
+    $("#ms").textContent = "«" + md[2] + "»";
 
     // 4 · top de puntos (como mucho 9 filas; si no entras, sales al final)
     const lista = $("#rank"), MAX = 9;
@@ -377,11 +409,25 @@
       $("#bebs").append(bt);
     }
 
-    durs = [8200, 10000, 0, 1500 + filas.length * 280 + (pq ? 7500 : 5000), 9000, 0];
+    durs = [8200, 10000, 0, 1500 + filas.length * 280 + (pq ? 7500 : 5000), 17000, 9000, 0];
   }
 
   // ---------- La bebida favorita, vestida según el tema ----------
-  let tema = "caja";
+  let tema = "caja", med = { emoji: "🏅", titulo: "", frase: "" };
+
+  // ---------- El profesor escribe su frase y, al abrirse la bola, vibra el móvil ----------
+  let oakN = 0, oakT = 0;
+  function profesor() {
+    const mio = ++oakN, p = $("#dlgT"), txt = "Tu tipo de borracho ha sido...";
+    clearInterval(oakT);
+    p.textContent = "";
+    let i = 0;
+    setTimeout(() => {
+      if (mio !== oakN) return;
+      oakT = setInterval(() => { if (mio !== oakN || i >= txt.length) return clearInterval(oakT); p.textContent = txt.slice(0, ++i); }, 55);
+    }, 1100);
+    setTimeout(() => { try { mio === oakN && cur === 4 && navigator.vibrate && navigator.vibrate([40, 40, 140]); } catch (e) {} }, 7650);
+  }
   // el escudo del Recre es una imagen (wrapped-recre.png)
   const ESCUDO = `<image href="wrapped-recre.png" x="19.9" y="-26.6" width="16.2" height="24.1"/>`;
   const FACHADAS = {
@@ -481,9 +527,9 @@
       h.append("Por un ", el("em", null, YEAR + 1), " con mucha más bebida y rodeados de tus amigos");
       if (ok.length >= 3) { h.style.animation = "none"; void h.offsetWidth; h.style.animation = ""; }
     };
-    durs[4] = 9000;
+    durs[5] = 9000;
     if (ok.length < 3) return fin();
-    durs[4] += 700 + ok.length * PASO + 600;
+    durs[5] += 700 + ok.length * PASO + 600;
     h.textContent = "Tu " + YEAR + " en fotos";
     // dos columnas y las filas que hagan falta, con algo de desorden; se barajan para que no caigan en fila
     const nf = Math.ceil(ok.length / 2);
@@ -521,7 +567,9 @@
     if (i === 0) setTimeout(() => { try { cur === 0 && navigator.vibrate && navigator.vibrate([30, 40, 60]); } catch (e) {} }, 600);
     if (i === 1 && adivinado) contar();
     if (i === 2) prepararCaja();
-    if (i === 4) pase();
+    oakN++;
+    if (i === 4) profesor();
+    if (i === 5) pase();
     if (i === ULT) camara();
   }
 
@@ -680,6 +728,7 @@
         });
         if (error) throw error;
       }
+      tarjeta();
       estado("sent");
     } catch (e) {
       console.error(e);
@@ -687,6 +736,71 @@
       $("#send").textContent = "No se pudo · Reintentar";
     }
   };
+  // ---------- Tarjeta final: la foto del photocall con el resumen del año, para guardar o compartir ----------
+  function tarjeta() {
+    const c = $("#card"), g = c.getContext("2d"), W = 1080, H = 1920, F = "Inter,system-ui,sans-serif";
+    c.width = W; c.height = H;
+    const caja = (x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
+    const cabe = (t, peso, tam, ancho) => { do g.font = peso + " " + tam + "px " + F; while (g.measureText(t).width > ancho && (tam -= 2) > 20); };
+    const gr = g.createLinearGradient(0, 0, W * 0.5, H);
+    gr.addColorStop(0, "#12062E"); gr.addColorStop(0.5, "#5B1FA6"); gr.addColorStop(1, "#FF5C8A");
+    g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    g.textAlign = "center"; g.textBaseline = "alphabetic";
+    g.fillStyle = "#FFE066"; g.font = "800 40px " + F; g.fillText("MI " + YEAR + " EN AL LÍO", W / 2, 112);
+    g.fillStyle = "#fff"; cabe(D.mote || "Al lío", 900, 92, 960); g.fillText(D.mote || "Al lío", W / 2, 212);
+    // la foto, como una polaroid un poco torcida
+    const fw = 600, fh = 750, fx = (W - fw) / 2, fy = 282;
+    g.save();
+    g.translate(W / 2, fy + fh / 2); g.rotate(-0.035); g.translate(-W / 2, -(fy + fh / 2));
+    g.shadowColor = "rgba(0,0,0,.45)"; g.shadowBlur = 40; g.shadowOffsetY = 16;
+    g.fillStyle = "#fff"; caja(fx - 22, fy - 22, fw + 44, fh + 44, 14); g.fill();
+    g.shadowColor = "transparent";
+    g.drawImage(lienzo, fx, fy, fw, fh);
+    g.restore();
+    // cuatro datos
+    const yo = D.ranking.findIndex(r => r.yo), f = D.fav;
+    const datos = [
+      [num(D.total), D.total === 1 ? "bebida" : "bebidas"],
+      f ? [f.emoji + " " + num(f.n), f.corto] : ["💧", "Agua, por lo visto"],
+      D.total ? [D.pos + ".º de " + D.n, "en bebidas"] : ["—", "en bebidas"],
+      yo < 0 ? ["0", "puntos"] : [pts(D.ranking[yo].pts), "puntos · " + (yo + 1) + ".º"],
+    ];
+    datos.forEach(([v, t], i) => {
+      const x = 40 + (i % 2) * 520, y = 1110 + Math.floor(i / 2) * 200;
+      g.fillStyle = "rgba(255,255,255,.15)"; caja(x, y, 480, 176, 30); g.fill();
+      g.fillStyle = "#fff"; cabe(v, 900, 78, 430); g.fillText(v, x + 240, y + 92);
+      g.fillStyle = "rgba(255,255,255,.86)"; g.font = "600 32px " + F; g.fillText(t, x + 240, y + 144);
+    });
+    // la medalla
+    g.fillStyle = "#FFE066"; caja(40, 1530, 1000, 186, 36); g.fill();
+    g.font = "92px " + F; g.fillStyle = "#1E0A4A";
+    const ancho = Math.min(240, g.measureText(med.emoji).width);
+    g.textAlign = "left"; g.fillText(med.emoji, 72, 1656, 240);
+    const tx = 72 + ancho + 28, tw = 1000 - (tx - 40) - 36;
+    g.font = "700 30px " + F; g.fillText("TIPO DE BORRACHO", tx, 1600);
+    cabe(med.titulo, 900, 58, tw); g.fillText(med.titulo, tx, 1668);
+    // el sello
+    g.textAlign = "center";
+    g.save(); g.translate(W / 2, 1810); g.rotate(-0.05);
+    const s = (D.sello || "").toUpperCase(); cabe(s, 900, 54, 860);
+    const sw = g.measureText(s).width + 80;
+    g.strokeStyle = "#FFE066"; g.lineWidth = 7; caja(-sw / 2, -52, sw, 96, 22); g.stroke();
+    g.fillStyle = "#FFE066"; g.fillText(s, 0, 16);
+    g.restore();
+  }
+  $("#share").onclick = async () => {
+    const blob = await new Promise(r => $("#card").toBlob(r, "image/jpeg", 0.9));
+    if (!blob) return;
+    const file = new File([blob], "al-lio-" + YEAR + ".jpg", { type: "image/jpeg" });
+    try {
+      if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }); return; }
+    } catch (e) { if (e && e.name === "AbortError") return; }
+    // si el móvil no deja compartir imágenes, se descarga
+    const a = document.createElement("a"), u = URL.createObjectURL(blob);
+    a.href = u; a.download = file.name; document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(u), 10000);
+  };
+
   document.addEventListener("visibilitychange", () => {
     if (cur !== ULT || !s6.classList.contains("live")) return;
     if (document.hidden) parar(); else camara();

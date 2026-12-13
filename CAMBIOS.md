@@ -3,7 +3,7 @@
 Lo escriben los dos Claudes (terminal y web). Léelo antes de empezar y apunta aquí lo que hagas.
 
 ## En curso
-- Claude terminal (13/12): wrapped, pantalla nueva «tu tipo de borracho» (profesor, bola y medalla) y tarjeta resumen final. Archivos: `wrapped.html`, `wrapped.js`.
+_(nadie)_
 
 ## Pendiente / ideas
 - Canciones del wrapped: subidas (13/12) a Supabase > Storage > `canciones` las de Panzón gaseoso, Calvo Calvez, Javi,
@@ -18,6 +18,18 @@ Lo escriben los dos Claudes (terminal y web). Léelo antes de empezar y apunta a
   El usuario ha dicho (13/12) que de momento no lo quiere: no hacerlo hasta que lo pida.
 
 ## Historial
+
+### 13/12/2026 — Claude terminal — Wrapped: «tu tipo de borracho» y tarjeta final (`wrapped.html`, `wrapped.js`)
+- Pantalla nueva (`.s7`) entre el ranking y las fotos: ahora son 7 pantallas (el pase de fotos es la 5 y el photocall la 6, contando desde 0).
+  Sale el profesor diciendo «Tu tipo de borracho ha sido...», desaparece, cae una bola roja y blanca, tiembla tres veces y se abre
+  con un destello: dentro hay una medalla con título y frase. Todo va solo (sin tocar) y dura 17 s. Profesor y bola están dibujados
+  a mano en SVG/CSS, no son imágenes oficiales.
+- Medallas por mote (tabla `MEDALLAS`): Pablo P fantasma, Calvo búho, marcos botella de vino con pico y pala (`DIBUJOS.vino`),
+  Javi coco-bomba (`DIBUJOS.coco`) y Panzón cerveza, con los títulos y frases que dictó el usuario.
+  El resto recibe una según su bebida favorita (`MED_FAV`).
+- Tarjeta final: al subir la foto del photocall se pinta `#card` (`tarjeta()`, 1080×1920) con la foto, bebidas, favorita, puesto,
+  puntos, tipo de borracho y sello, y un botón «Compartir mi resumen» (comparte la imagen o, si el móvil no deja, la descarga).
+- Probado solo con datos de prueba (`?demo&mote=...`).
 
 ### 13/12/2026 — Claude terminal — Arranque de las canciones del wrapped (`wrapped.js`)
 - Tabla `ARRANQUE` (por mote): la canción de Calvo empieza en 0:38, la de Javi en 0:37 y la de marcos en 1:05; el resto, desde el principio.

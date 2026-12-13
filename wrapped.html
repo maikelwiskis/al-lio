@@ -259,6 +259,48 @@ h1{font-size:calc(var(--u)*9.2);line-height:1.08;font-weight:800;letter-spacing:
 .s4.on .pique{animation:up .7s var(--dl,3s) both}
 .vacio{margin-top:calc(var(--u)*14);font-size:calc(var(--u)*4.6);opacity:.8}
 
+/* Tu tipo de borracho: el profesor, la bola y la medalla */
+.s7{background:linear-gradient(165deg,#0b1026 0%,#134e4a 60%,#1f9d6b 100%)}
+.oak{position:absolute;left:50%;top:40%;width:calc(var(--u)*64);transform:translate(-50%,-50%);opacity:0;z-index:2}
+.oak svg{display:block;width:100%;filter:drop-shadow(0 calc(var(--u)*3) calc(var(--u)*5) rgba(0,0,0,.4))}
+.dlg{position:absolute;z-index:3;left:calc(var(--u)*6);right:calc(var(--u)*6);top:66%;background:#fff;color:#22223a;border:calc(var(--u)*1) solid #22223a;border-radius:calc(var(--u)*3);box-shadow:inset 0 0 0 calc(var(--u)*.7) #fff,inset 0 0 0 calc(var(--u)*1.3) #9aa3c2,0 calc(var(--u)*2) calc(var(--u)*5) rgba(0,0,0,.35);padding:calc(var(--u)*3.5) calc(var(--u)*4.5) calc(var(--u)*4);text-align:left;min-height:calc(var(--u)*25);opacity:0}
+.dlg b{display:block;font-size:calc(var(--u)*3);font-weight:900;letter-spacing:.12em;color:#C2185B;margin-bottom:calc(var(--u)*1.2)}
+.dlg p{font-size:calc(var(--u)*5.6);font-weight:800;line-height:1.25}
+.s7.on .oak{animation:oakIn .6s .2s both,oakOut .5s 4.5s forwards}
+.s7.on .dlg{animation:fade .4s .8s both,fadeOut .4s 4.5s forwards}
+@keyframes oakIn{from{opacity:0;transform:translate(-50%,-30%)}to{opacity:1;transform:translate(-50%,-50%)}}
+@keyframes oakOut{to{opacity:0;transform:translate(-50%,-50%) scale(.5)}}
+@keyframes fadeOut{to{opacity:0}}
+.mz{position:relative;width:calc(var(--u)*56);height:calc(var(--u)*56);flex:none}
+.ball{position:absolute;left:50%;top:50%;width:calc(var(--u)*34);height:calc(var(--u)*34);margin:calc(var(--u)*-17);opacity:0;filter:drop-shadow(0 calc(var(--u)*2) calc(var(--u)*3) rgba(0,0,0,.45))}
+.ball i{position:absolute;left:0;right:0}
+.ball .t{top:0;height:50%;background:linear-gradient(#ff6a6a,#d51b1b);border-radius:calc(var(--u)*17) calc(var(--u)*17) 0 0;border:calc(var(--u)*1.4) solid #1b1b1b;border-bottom-width:calc(var(--u)*.9)}
+.ball .b{bottom:0;height:50%;background:linear-gradient(#fff,#d5d5d5);border-radius:0 0 calc(var(--u)*17) calc(var(--u)*17);border:calc(var(--u)*1.4) solid #1b1b1b;border-top-width:calc(var(--u)*.9)}
+.ball .c{left:50%;top:50%;right:auto;width:calc(var(--u)*10);height:calc(var(--u)*10);margin:calc(var(--u)*-5);border-radius:50%;background:#fff;border:calc(var(--u)*1.6) solid #1b1b1b;box-shadow:inset 0 0 0 calc(var(--u)*1.1) #fff,inset 0 0 0 calc(var(--u)*1.7) #b5b5b5}
+.s7.on .ball{animation:cae2 .8s 4.8s cubic-bezier(.3,1.5,.5,1) both,tiembla .55s 5.9s 3 ease-in-out,fadeOut .3s 8s forwards}
+.s7.on .ball .t{animation:abreT .4s 7.65s ease-out forwards}
+.s7.on .ball .b{animation:abreB .4s 7.65s ease-out forwards}
+.s7.on .ball .c{animation:fadeOut .15s 7.65s forwards}
+@keyframes cae2{0%{opacity:0;transform:translateY(calc(var(--u)*-90))}60%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes tiembla{0%,100%{transform:none}25%{transform:translateX(calc(var(--u)*-2)) rotate(-18deg)}75%{transform:translateX(calc(var(--u)*2)) rotate(18deg)}}
+@keyframes abreT{to{transform:translateY(-75%) rotate(-22deg)}}
+@keyframes abreB{to{transform:translateY(55%)}}
+.flash{position:absolute;inset:-70%;border-radius:50%;background:radial-gradient(circle,#fff 0%,rgba(255,255,255,.85) 28%,transparent 64%);opacity:0;pointer-events:none;z-index:4}
+.s7.on .flash{animation:flash 1s 7.65s ease-out both}
+@keyframes flash{0%{opacity:0;transform:scale(.15)}30%{opacity:1}100%{opacity:0;transform:scale(1.4)}}
+.medalla{position:absolute;inset:0;display:grid;place-items:center;opacity:0}
+.s7.on .medalla{animation:pop .7s 7.95s cubic-bezier(.2,1.5,.4,1) both}
+.cinta{position:absolute;left:50%;top:calc(var(--u)*-5);width:calc(var(--u)*18);height:calc(var(--u)*24);margin-left:calc(var(--u)*-9);background:linear-gradient(90deg,#C2185B 0 33%,#fff 33% 67%,#3D5AFE 67%);clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)}
+.disco{position:relative;width:calc(var(--u)*40);height:calc(var(--u)*40);margin-top:calc(var(--u)*7);border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff6c2 0%,#f6c93a 46%,#b8860b 100%);box-shadow:inset 0 0 0 calc(var(--u)*1.5) #d9a514,inset 0 0 0 calc(var(--u)*2.3) #fff1a8,0 calc(var(--u)*2) calc(var(--u)*5) rgba(0,0,0,.45);display:grid;place-items:center}
+.emb{font-size:calc(var(--u)*21);line-height:1}
+.emb svg{display:block;width:calc(var(--u)*31);height:calc(var(--u)*31)}
+.mpre{font-size:calc(var(--u)*4.4);font-weight:700;margin-top:calc(var(--u)*6);opacity:0}
+.s7 h1{font-size:calc(var(--u)*8.6);color:#FFE066;margin-top:calc(var(--u)*1.5);opacity:0}
+.msub{font-size:calc(var(--u)*4.6);font-weight:600;font-style:italic;line-height:1.3;margin-top:calc(var(--u)*4);opacity:0;text-wrap:balance}
+.s7.on .mpre{animation:up .6s 8.5s both}
+.s7.on h1{animation:up .6s 8.8s both}
+.s7.on .msub{animation:up .7s 9.8s both}
+
 /* 5 · Brindis final */
 .s5{background:linear-gradient(160deg,#4A0A2B 0%,#C2185B 55%,#FF8A65 100%)}
 .s5 h1{font-size:calc(var(--u)*7.6);position:relative;z-index:4;text-shadow:0 2px calc(var(--u)*4) rgba(60,0,25,.85),0 0 calc(var(--u)*1) rgba(60,0,25,.6)}
@@ -325,7 +367,12 @@ h1{font-size:calc(var(--u)*9.2);line-height:1.08;font-weight:800;letter-spacing:
 .bebs button.on{background:#FFE066;color:#1E0A4A}
 .s6 .acts button.go{background:#fff;color:#C2185B}
 .s6.busy .ctl{pointer-events:none;opacity:.7}
-.ok{font-size:calc(var(--u)*6.4);font-weight:900;line-height:1.15}
+.ok{font-size:calc(var(--u)*5.2);font-weight:900;line-height:1.15}
+#card{display:none;width:calc(var(--u)*47);aspect-ratio:9/16;border-radius:calc(var(--u)*3);box-shadow:0 calc(var(--u)*3) calc(var(--u)*8) rgba(0,0,0,.5);flex:none}
+.s6.sent #card{display:block;animation:up .7s both}
+.s6.sent h1,.s6.sent .apodo,.s6.sent .frame{display:none}
+.s6 .ctl.sent{min-height:0;gap:calc(var(--u)*2.5)}
+.s6 .acts button.wide{background:#FFE066;color:#1E0A4A}
 .ok small{display:block;font-size:.6em;font-weight:600;opacity:.85;margin-top:.4em}
 
 /* Carga y avisos */
@@ -360,7 +407,7 @@ h1{font-size:calc(var(--u)*9.2);line-height:1.08;font-weight:800;letter-spacing:
 </svg>
 
 <div id="app">
-  <div class="bars" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+  <div class="bars" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
   <a class="x" href="./" aria-label="Cerrar">×</a>
   <button type="button" class="mus" id="mus" aria-label="Quitar o poner la música" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="on" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="off" d="m16 9 5 6m0-6-5 6"/></svg></button>
   <div class="tag" id="tag" hidden>PRUEBA</div>
@@ -421,6 +468,32 @@ h1{font-size:calc(var(--u)*9.2);line-height:1.08;font-weight:800;letter-spacing:
     <p class="pique" id="pique"></p>
   </section>
 
+  <section class="sc s7">
+    <div class="oak" aria-hidden="true"><svg viewBox="0 0 200 240">
+      <path d="M14 240Q14 172 66 160L100 178 134 160Q186 172 186 240Z" fill="#F4F6FA" stroke="#C5CCDB" stroke-width="2"/>
+      <path d="M74 160 100 226 126 160Z" fill="#B23A48"/>
+      <path d="M66 160 100 226 90 240H64ZM134 160 100 226 110 240H136Z" fill="#E1E6F0" stroke="#C5CCDB" stroke-width="1.5"/>
+      <rect x="86" y="130" width="28" height="38" rx="9" fill="#E3B086"/>
+      <ellipse cx="57" cy="104" rx="7" ry="11" fill="#EDBE95"/><ellipse cx="143" cy="104" rx="7" ry="11" fill="#EDBE95"/>
+      <ellipse cx="100" cy="98" rx="42" ry="48" fill="#F3C9A2"/>
+      <g fill="#9A9A9A"><path d="M55 102Q44 42 100 38Q156 42 145 102L140 84Q137 67 122 60Q110 70 96 62Q84 73 67 66Q60 76 60 86Z"/><path d="M56 98 38 86 52 79 40 64 60 62Z"/><path d="M144 98 162 86 148 79 160 64 140 62Z"/></g>
+      <path d="M68 89 92 84M108 84 132 89" stroke="#5E5E5E" stroke-width="6.5" stroke-linecap="round"/>
+      <ellipse cx="82" cy="101" rx="4" ry="5.5" fill="#222"/><ellipse cx="118" cy="101" rx="4" ry="5.5" fill="#222"/>
+      <path d="M100 102 96 117 103 118" fill="none" stroke="#C98F66" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M84 127Q100 139 116 127" fill="none" stroke="#7A3B2A" stroke-width="3" stroke-linecap="round"/>
+      <path d="M66 108 72 111M134 108 128 111M88 144Q100 150 112 144" fill="none" stroke="#D9A47A" stroke-width="2" stroke-linecap="round"/>
+    </svg></div>
+    <div class="dlg"><b>PROFESOR OAK</b><p id="dlgT"></p></div>
+    <div class="mz">
+      <div class="medalla"><div class="rays"></div><div class="cinta"></div><div class="disco"><span class="emb" id="emb"></span></div></div>
+      <div class="ball"><i class="t"></i><i class="b"></i><i class="c"></i></div>
+      <div class="flash"></div>
+    </div>
+    <p class="mpre">Tu tipo de borracho ha sido...</p>
+    <h1 id="mt"></h1>
+    <p class="msub" id="ms"></p>
+  </section>
+
   <section class="sc s5">
     <div class="pila" id="pila"></div>
     <h1 id="s5t"></h1>
@@ -455,8 +528,10 @@ h1{font-size:calc(var(--u)*9.2);line-height:1.08;font-weight:800;letter-spacing:
       <div class="bebs" id="bebs"></div>
       <div class="acts"><button type="button" id="retry">Repetir</button><button type="button" class="go" id="send">Subir a Al lío</button></div>
     </div>
+    <canvas id="card"></canvas>
     <div class="ctl sent">
-      <p class="ok">¡Subida! 🥂<small>Ya está en Al lío con las de todos</small></p>
+      <p class="ok">¡Foto subida! 🥂<small>Y este es tu resumen del año</small></p>
+      <div class="acts"><button type="button" class="wide" id="share">Compartir mi resumen</button></div>
       <div class="acts"><button type="button" id="again">Ver otra vez</button><a href="./">Volver a Al lío</a></div>
     </div>
     <input type="file" id="camFile" accept="image/*" capture="user" hidden>
