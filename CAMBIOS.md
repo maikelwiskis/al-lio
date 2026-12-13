@@ -3,7 +3,7 @@
 Lo escriben los dos Claudes (terminal y web). Léelo antes de empezar y apunta aquí lo que hagas.
 
 ## En curso
-- Claude terminal (13/12): mejoras del wrapped (saludo, adivinar el número, sellos, sobres/puertas por persona, pique en el ranking, pase de fotos). Archivos: `wrapped.html`, `wrapped.js`, `.gitignore`.
+- Claude terminal (13/12): botón de puritos junto al mapa + pestaña «Puritos» en el ranking. Toca `index.html` y una tabla nueva `puritos` en Supabase.
 
 ## Pendiente / ideas
 - Canciones del wrapped: subidas (13/12) a Supabase > Storage > `canciones` las de Panzón gaseoso, Calvo Calvez, Javi,
@@ -18,6 +18,24 @@ Lo escriben los dos Claudes (terminal y web). Léelo antes de empezar y apunta a
   El usuario ha dicho (13/12) que de momento no lo quiere: no hacerlo hasta que lo pida.
 
 ## Historial
+
+### 13/12/2026 — Claude terminal — Mejoras del wrapped (`wrapped.html`, `wrapped.js`, `.gitignore`)
+- 1 Brindis: saluda por el mote, «Entre todos, N bebidas» y vibración al chocar las jarras.
+- 2 Número: antes hay que apostar cuántas llevas (deslizador + «A ver…»; la escena espera, como la caja). Luego sale el número,
+  por cuánto has fallado, «una cada X horas» y un sello según el puesto por bebidas (1.º, 2.º, 3.º, mitad alta, mitad baja, último, cero).
+- 3 Favorita: debajo salen la 2.ª y 3.ª bebida y un título de grupo («Nadie ha bebido más X que tú» o quién te gana).
+  La apertura cambia según el mote (tabla `TEMAS`): sobre de cartas (Calvo y Pablo P), sobre de fútbol con carta dorada (Panzón),
+  puertas del Nuevo Colombino con los colores del Recre (marcos) y Puerta de Hierros de la Feria de Albacete con Pincho, luces,
+  noria y redondeles (Javi). El resto sigue rompiendo la caja. Todo dibujado a mano en CSS/SVG (`vestir()`, `FACHADAS`):
+  no hay logos ni imágenes de terceros en el repo (el escudo es una versión simplificada propia).
+- 4 Ranking: frase de pique debajo («Te han faltado N puntos para pillar a X: N cubatas»).
+- 5 Foto final: antes pasa rápido hasta 10 fotos tuyas del año (0,65 s cada una, con el mes), con enlaces firmados como en la app.
+  Con menos de 3 fotos se salta. La CSP de `wrapped.html` ahora deja cargar imágenes de `*.supabase.co`.
+- Los cálculos están en `calcular()`, que usan tanto los datos reales como los de prueba.
+  Prueba en local: `wrapped.html?demo&mote=Javi&puesto=1..6&fav=cerveza|cubata|vino&tema=caja|cartas|futbol|estadio|feria`.
+- Carpeta `prueba wrappeds/` (en `.gitignore`, solo en el ordenador del usuario): un vídeo de prueba por persona, con datos inventados.
+- Probado solo con datos de prueba. Sin probar con cuenta real: el pase de fotos y los números de verdad.
+- Pendiente: decidir pantallas nuevas (noche más gorda, premios del grupo, tipo de borracho…) y apodos de Gema, Irene, JP, Luisa y maria.
 
 ### 13/12/2026 — Claude terminal — Música en el wrapped (`wrapped.html`, `wrapped.js`, `.gitignore`, Supabase)
 - Supabase: almacén privado `canciones` (20 MB por archivo, solo `audio/mpeg`) y regla en `storage.objects`

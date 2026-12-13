@@ -1,4 +1,5 @@
 // Wrapped de Al lío: resumen del año en 5 escenas, como unas stories, y un photocall al final.
+// Con ?demo se puede elegir &mote=, &puesto=1..6, &fav=cerveza|cubata|vino|otro.chupito… y &tema=caja|cartas|futbol|estadio|feria
 // Con ?demo (o abierto como archivo suelto, sin claves) usa datos inventados.
 (() => {
   const YEAR = 2026;
@@ -6,10 +7,24 @@
   const TIPOS = ["cubata", "cerveza", "vino", "otro"];
   const VARS = { cubata: ["normal", "suave"], cerveza: ["cana", "pinta"], vino: ["copa"], otro: ["chupito", "otra", "sin"] };
   const PTS = { "cubata.normal": 4, "cubata.suave": 2, "cerveza.cana": 2, "cerveza.pinta": 3, "vino.copa": 1, "otro.chupito": 2, "otro.otra": 1, "otro.sin": 0 };
+  // emoji, nombre largo, nombre corto y cómo se dice en «nadie ha bebido más ... que tú»
   const FAV = {
-    cerveza: ["🍺", "La cerveza"], cubata: ["🍹", "El cubata"], vino: ["🍷", "El vino"],
-    "otro.chupito": ["🥃", "Los chupitos"], "otro.otra": ["🥂", "Sidras, vermuts y demás"], "otro.sin": ["🧃", "Lo sin alcohol"],
+    cerveza: ["🍺", "La cerveza", "Cerveza", "cerveza"], cubata: ["🍹", "El cubata", "Cubata", "cubatas"], vino: ["🍷", "El vino", "Vino", "vino"],
+    "otro.chupito": ["🥃", "Los chupitos", "Chupito", "chupitos"], "otro.otra": ["🥂", "Sidras, vermuts y demás", "Vermut y cía", "sidras y vermuts"],
+    "otro.sin": ["🧃", "Lo sin alcohol", "Sin alcohol", "cosas sin alcohol"],
   };
+  // La escena de la bebida favorita cambia según quién la abra (por su mote, sin tildes ni espacios):
+  // sobre de cartas, sobre de fútbol, puertas del estadio o puerta de la feria. El resto rompe la caja.
+  const TEMAS = [[/^calvo|^pablop/, "cartas"], [/^panzon/, "futbol"], [/^marcos?/, "estadio"], [/^javi/, "feria"]];
+  const TEXTOS = {
+    caja: ["¿Qué hay en la caja?", "Toca la pantalla para romperla"],
+    cartas: ["Te ha tocado un sobre...", "Toca para abrirlo"],
+    futbol: ["Un sobre de oro para ti...", "Toca para abrirlo"],
+    estadio: ["Las puertas del Nuevo Colombino...", "Toca para abrirlas"],
+    feria: ["La Puerta de Hierros de la Feria...", "Toca para abrirla"],
+  };
+  const MESES = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+  const NFOTOS = 10, PASO = 650; // pase de fotos: cuántas como mucho y cuánto dura cada una (ms)
   // Photocall: lo que se puede estar bebiendo y el apodo de cada uno (según su mote, sin tildes ni espacios).
   const BEBS = [["cubata", "normal", "🍹", "Cubata"], ["cerveza", "cana", "🍺", "Cerveza"], ["vino", "copa", "🍷", "Vino"], ["otro", "chupito", "🥃", "Chupito"], ["otro", "otra", "🥂", "Otra cosa"], ["otro", "sin", "🧃", "Sin alcohol"]];
   const APODOS = [
@@ -27,6 +42,8 @@
   const num = n => n.toLocaleString("es-ES");
   const pts = n => (Math.round(2 * n) / 2).toLocaleString("es-ES");
   const rnd = (a, b) => a + Math.random() * (b - a);
+  const limpio = s => (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
+  const puntos = n => pts(n) + (n === 1 ? " punto" : " puntos");
   const params = new URLSearchParams(location.search);
   const sinClaves = typeof SUPABASE_URL === "undefined";
   // Sorpresa: hasta el 31 de diciembre a las 22:30 (hora peninsular) esta página no existe para nadie.
@@ -49,16 +66,62 @@
   medir();
 
   // ---------- Datos ----------
-  function demo() {
-    const mayor = params.get("demo") === "mayor";
-    const gente = [["Javi", 1240, 402], ["Lucía", 1105, 371], ["Tú", 980, 312], ["Dani", 760.5, 255], ["Marta", 540, 198], ["Sergio", 215, 84]];
-    if (mayor) { gente[2][1] = 1310; gente[2][2] = 431; }
-    const yo = gente[2];
+  // Con la lista de gente (bebidas y puntos de cada uno) saca todo lo que enseña el wrapped de «yo».
+  const porCat = u => Object.fromEntries(Object.keys(FAV).map(k => [k, (k.includes(".") ? u.v[k] : u.t[k]) || 0]));
+  function calcular(todos, yo, x) {
+    const mio = todos.find(u => u.id === yo) || { total: 0, pts: 0, t: {}, v: {} };
+    const gente = todos.filter(u => u.total > 0);
+    const pos = 1 + gente.filter(u => u.total > mio.total).length;
+    const mc = porCat(mio);
+    const mejor = o => Object.entries(o).sort((a, b) => b[1] - a[1])[0];
+    let fav = null, podio = [], titulo = "";
+    if (mio.total) {
+      let [clave, n] = mejor(mio.t);
+      if (clave === "otro") [clave, n] = mejor(Object.fromEntries(Object.entries(mio.v).filter(([k]) => k.startsWith("otro."))));
+      fav = { clave, emoji: FAV[clave][0], nombre: FAV[clave][1], corto: FAV[clave][2], n };
+      const resto = Object.entries(mc).filter(([k, c]) => c > 0 && k !== clave).sort((a, b) => b[1] - a[1]);
+      podio = resto.slice(0, 2).map(([k, c]) => ({ emoji: FAV[k][0], nombre: FAV[k][2], n: c }));
+      // ¿en qué manda en el grupo? primero se mira su favorita y luego el resto, de más a menos
+      const lider = k => gente.map(u => ({ u, n: porCat(u)[k] })).sort((a, b) => b.n - a.n)[0];
+      const suya = [clave, ...resto.map(r => r[0])].find(k => lider(k).n <= mc[k]);
+      if (gente.length > 1 && suya) titulo = (suya === clave ? "👑 Nadie ha bebido más " : "👑 Y nadie ha bebido más ") + FAV[suya][3] + " que tú";
+      else if (gente.length > 1) { const l = lider(clave); titulo = (l.u.nombre || "Alguien") + " te gana en esto: " + num(l.n); }
+    }
     return {
-      total: yo[2], top: mayor, mote: params.get("mote") || "Panzón",
-      fav: { clave: "cerveza", emoji: "🍺", nombre: "La cerveza", n: Math.round(yo[2] * 0.6) },
-      ranking: gente.map(g => ({ nombre: g[0], pts: g[1], yo: g === yo })).sort((a, b) => b.pts - a.pts),
+      total: mio.total, pos, n: gente.length, top: mio.total > 0 && pos === 1, fav, podio, titulo,
+      grupo: todos.reduce((s, u) => s + u.total, 0), cada: mio.total ? x.horas / mio.total : 0,
+      mote: x.mote, ptsCubata: x.ptsCubata || 4, fotos: x.fotos || [],
+      ranking: todos.filter(u => u.pts > 0).sort((a, b) => b.pts - a.pts).map(u => ({ nombre: u.nombre || "—", pts: u.pts, yo: u.id === yo })),
     };
+  }
+
+  function demo() {
+    const puesto = Math.max(1, Math.min(6, parseInt(params.get("puesto")) || 3));
+    const claves = Object.keys(FAV), fk = claves.includes(params.get("fav")) ? params.get("fav") : "cerveza";
+    const mote = params.get("mote") || "Panzón";
+    const base = [["Lucía", 402], ["Dani", 371], ["Marta", 312], ["Sergio", 255], ["Nuria", 198], ["Íker", 84]];
+    const todos = base.map(([nombre, total], i) => {
+      const yo = i === puesto - 1, u = { id: yo ? "yo" : "u" + i, nombre: yo ? mote : nombre, total: 0, pts: 0, t: {}, v: {} };
+      const k0 = yo ? fk : claves[(i + 1) % 4], r = claves.filter(k => k !== k0);
+      [[k0, 0.58], [r[0], 0.24], [r[1], 0.12], [r[2], 0.06]].forEach(([k, p]) => {
+        const n = Math.round(total * p), tipo = k.split(".")[0], kk = k.includes(".") ? k : tipo + "." + VARS[tipo][0];
+        u.total += n; u.pts += n * PTS[kk]; u.t[tipo] = (u.t[tipo] || 0) + n; u.v[kk] = (u.v[kk] || 0) + n;
+      });
+      return u;
+    });
+    // fotos inventadas para el pase
+    const fotos = [];
+    for (let i = 0; i < NFOTOS; i++) {
+      const c = document.createElement("canvas"), g = c.getContext("2d"), h = (i * 47) % 360;
+      c.width = c.height = 480;
+      const gr = g.createLinearGradient(0, 0, 480, 480);
+      gr.addColorStop(0, `hsl(${h} 75% 58%)`); gr.addColorStop(1, `hsl(${(h + 70) % 360} 75% 32%)`);
+      g.fillStyle = gr; g.fillRect(0, 0, 480, 480);
+      g.textAlign = "center"; g.font = "190px serif"; g.fillText(["🍻", "🍹", "🎉", "🍷", "🥳", "🍺", "🥃", "💃", "🥂", "🕺"][i % 10], 240, 290);
+      g.font = "800 34px Inter,system-ui,sans-serif"; g.fillStyle = "#fff"; g.fillText("Foto de prueba " + (i + 1), 240, 420);
+      fotos.push({ u: c.toDataURL("image/jpeg", 0.7), mes: MESES[Math.min(11, Math.floor((i * 12) / NFOTOS))] });
+    }
+    return calcular(todos, "yo", { mote, fotos, horas: 8300, ptsCubata: 4 });
   }
 
   async function cargar() {
@@ -71,7 +134,7 @@
     const cancion = buscarCancion(sb, yo); // se busca a la vez que los datos
     const desde = new Date(YEAR, 0, 1, 6).toISOString(), hasta = new Date(YEAR + 1, 0, 1, 6).toISOString();
 
-    let filas = [], cols = "id,user_id,quien,tipo,variante,cantidad,creado,sin_puntos";
+    let filas = [], cols = "id,user_id,quien,tipo,variante,cantidad,creado,foto_url,sin_puntos";
     for (let i = 0; ; i += 1000) {
       const { data, error } = await sb.from("bebidas").select(cols)
         .gte("creado", desde).lt("creado", hasta).order("creado").order("id").range(i, i + 999);
@@ -110,23 +173,27 @@
       u.t[tipo] = (u.t[tipo] || 0) + n;
       u.v[k] = (u.v[k] || 0) + n;
     }
-    const todos = [...por.values()];
-    const mio = por.get(yo) || { total: 0, t: {}, v: {} };
-    const max = Math.max(0, ...todos.map(u => u.total));
-
-    let fav = null;
-    const mejor = o => Object.entries(o).sort((a, b) => b[1] - a[1])[0];
-    if (mio.total) {
-      let [clave, n] = mejor(mio.t);
-      if (clave === "otro") [clave, n] = mejor(Object.fromEntries(Object.entries(mio.v).filter(([k]) => k.startsWith("otro."))));
-      fav = { clave, emoji: FAV[clave][0], nombre: FAV[clave][1], n };
-    }
     MUSICA = await cancion;
-    return {
-      total: mio.total, top: mio.total > 0 && mio.total >= max, fav,
+    const ini = new Date(YEAR, 0, 1, 6).getTime(), fin = Math.min(Date.now(), new Date(YEAR + 1, 0, 1, 6).getTime());
+    return calcular([...por.values()], yo, {
       mote: motes.get(yo) || (session.user.user_metadata && session.user.user_metadata.mote) || "",
-      ranking: todos.filter(u => u.pts > 0).sort((a, b) => b.pts - a.pts).map(u => ({ nombre: u.nombre || "—", pts: u.pts, yo: u.id === yo })),
-    };
+      ptsCubata: reglas["cubata.normal"], horas: Math.max(1, (fin - ini) / 36e5),
+      fotos: await misFotos(sb, filas.filter(f => f.user_id === yo && f.foto_url)),
+    });
+  }
+
+  // Tus fotos del año para el pase rápido: como mucho NFOTOS, repartidas por todo el año.
+  // Son privadas: se abren con enlaces firmados, igual que en la app.
+  async function misFotos(sb, filas) {
+    try {
+      const ruta = u => { const i = u.indexOf("/storage/v1/object/public/fotos/"); return i < 0 ? null : decodeURIComponent(u.slice(i + 32).split("?")[0]); };
+      let con = filas.map(f => ({ r: ruta(f.foto_url), mes: MESES[new Date(new Date(f.creado).getTime() - H6).getMonth()] })).filter(f => f.r && !/\.(mp4|mov|webm)$/i.test(f.r));
+      if (con.length > NFOTOS) con = Array.from({ length: NFOTOS }, (_, i) => con[Math.round((i * (con.length - 1)) / (NFOTOS - 1))]);
+      if (!con.length) return [];
+      const { data } = await sb.storage.from("fotos").createSignedUrls(con.map(f => f.r), 6 * 3600);
+      const url = new Map((data || []).filter(d => d && d.signedUrl).map(d => [d.path, d.signedUrl]));
+      return con.filter(f => url.has(f.r)).map(f => ({ u: url.get(f.r), mes: f.mes }));
+    } catch (e) { return []; }
   }
 
   // ---------- Música: la canción de cada uno, que suena durante todo el wrapped ----------
@@ -201,15 +268,35 @@
     for (let i = 0; i < 12; i++) { const d = el("i"); d.style.cssText = `--a:${rnd(-80, 80)}deg;--d:${rnd(12, 30)}`; clink.append(d); }
     for (let i = 0; i < 7; i++) { const r = el("s"); r.style.setProperty("--a", -75 + i * 25 + "deg"); clink.append(r); }
 
-    // 2 · tu número
+    $("#hola").textContent = (D.mote ? D.mote + ", este " : "Este ") + YEAR + " hemos bebido mucho...";
+    if (D.grupo > D.total) {
+      const g = $("#grupo");
+      g.append("Entre todos, ", el("b", null, num(D.grupo)), " bebidas");
+      g.hidden = false;
+    }
+
+    // 2 · tu número (primero se apuesta cuántas; luego sale el de verdad)
     $("#unit").textContent = D.total === 1 ? "bebida" : "bebidas";
     $("#num").classList.toggle("long", String(D.total).length > 3);
-    $("#stamp").textContent = D.top ? "Eres el mayor borracho" : "Menudo borracho";
+    if (D.total > 900) gr.max = 3000;
+    const sello = !D.total ? "Abstemio del año" : D.top ? "Eres el mayor borracho" : D.pos === D.n && D.n >= 3 ? "Aficionado"
+      : D.pos === 2 ? "Subcampeón de barra" : D.pos === 3 ? "Bronce en cirrosis" : D.pos <= Math.ceil(D.n / 2) ? "Menudo borracho" : "Te falta fondo";
+    $("#stamp").textContent = sello;
+    if (D.cada) {
+      const h = D.cada, c = h < 1 ? Math.max(1, Math.round(h * 60)) + " minutos" : h < 48 ? (Math.round(h) === 1 ? "hora" : Math.round(h) + " horas") : Math.round(h / 24) + " días";
+      $("#cada").textContent = "Sale a una cada " + c + (h < 24 ? ", durmiendo incluido" : "");
+      $("#cada").hidden = false;
+    }
     $("#stamp").classList.toggle("top", D.top);
     $("#crown").hidden = !D.top;
 
-    // 3 · la caja
-    const f = D.fav || { emoji: "💧", nombre: "El agua, por lo visto", n: 0 };
+    // 3 · la caja (o el sobre, o las puertas)
+    const f = D.fav || { emoji: "💧", nombre: "El agua, por lo visto", corto: "Agua", n: 0 };
+    const mm = limpio(D.mote), pide = DEMO && params.get("tema");
+    tema = TEXTOS[pide] ? pide : (TEMAS.find(x => x[0].test(mm)) || [])[1] || "caja";
+    vestir(f);
+    for (const p of D.podio) { const s = el("span", null, p.emoji + " " + p.nombre + " "); s.append(el("b", null, num(p.n))); $("#podio").append(s); }
+    $("#titulo").textContent = D.titulo;
     $("#emo").textContent = f.emoji;
     $("#favname").textContent = f.nombre;
     const fc = $("#favcount");
@@ -225,7 +312,7 @@
       if (mia && mia.pos > MAX) filas.push({ gap: true }, mia);
     }
     const reales = filas.filter(r => !r.gap).length;
-    lista.style.setProperty("--rh", `calc(var(--u)*${Math.min(11, 92 / Math.max(reales, 1)).toFixed(2)})`);
+    lista.style.setProperty("--rh", `calc(var(--u)*${Math.min(11, 80 / Math.max(reales, 1)).toFixed(2)})`);
     const tope = D.ranking.length ? D.ranking[0].pts : 1;
     filas.forEach((r, i) => {
       // aparecen de abajo arriba, para dejar al primero para el final
@@ -239,6 +326,17 @@
       lista.append(li);
     });
     if (!filas.length) lista.replaceWith(el("p", "vacio", "Este año nadie ha sumado puntos. Qué formales."));
+    // el pique: lo que te ha faltado para pillar al de arriba (o lo que le sacas al segundo)
+    const yi = D.ranking.findIndex(r => r.yo), R = D.ranking;
+    let pq = "";
+    if (yi < 0) pq = R.length ? "Tú no has sumado ni un punto. ¿A qué has venido?" : "";
+    else if (!yi) pq = R[1] ? (R[0].pts > R[1].pts ? `Le has sacado ${puntos(R[0].pts - R[1].pts)} a ${R[1].nombre}. Intratable.` : `Empatas con ${R[1].nombre}: esto se decide a chupitos`) : "";
+    else {
+      const d = R[yi - 1].pts - R[yi].pts, c = Math.ceil(d / D.ptsCubata);
+      pq = d > 0 ? `Te han faltado ${puntos(d)} para pillar a ${R[yi - 1].nombre}: ${c === 1 ? "un cubata" : c + " cubatas"}` : `Empatas con ${R[yi - 1].nombre}: esto se decide a chupitos`;
+    }
+    $("#pique").textContent = pq;
+    $("#pique").style.setProperty("--dl", (1.5 + filas.length * 0.28 + 0.9).toFixed(2) + "s");
 
     // 5 · corazones flotando y la foto (si aún no está subida, se queda el hueco)
     const s5 = $(".s5");
@@ -252,10 +350,11 @@
     img.onload = () => (img.hidden = false);
     img.onerror = () => { if (++k < FOTOS.length) img.src = FOTOS[k]; };
     img.src = FOTOS[0];
+    // tus fotos del año se van cargando ya, para que el pase no tenga esperas
+    for (const ft of D.fotos) { const im = new Image(); im.onload = () => { ft.ok = true; }; im.src = ft.u; }
 
     // 6 · photocall
-    const m = (D.mote || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
-    apodo = (APODOS.find(a => a[0].test(m)) || [])[1] || "";
+    apodo = (APODOS.find(a => a[0].test(mm)) || [])[1] || "";
     $("#apodo").textContent = apodo;
     $("#apodo").hidden = !apodo;
     const fk = D.fav ? D.fav.clave : "";
@@ -267,7 +366,122 @@
       $("#bebs").append(bt);
     }
 
-    durs = [6500, 7500, 0, 1500 + filas.length * 280 + 5000, 9000, 0];
+    durs = [8200, 10000, 0, 1500 + filas.length * 280 + (pq ? 7500 : 5000), 9000, 0];
+  }
+
+  // ---------- La bebida favorita, vestida según el tema ----------
+  let tema = "caja";
+  const ESCUDO = `<g transform="translate(28 -15.5) scale(1.25)"><path d="M-4.2-6.2-4.9-10-2.2-8.2 0-11.2 2.2-8.2 4.9-10 4.2-6.2Z" fill="#FFC107"/><path d="M-3.4-6.6Q0-9.4 3.4-6.6Z" fill="#A31515"/><circle cy="-11.6" r=".8" fill="#FFC107"/><path d="M-5-4.6Q0-3.2 5-4.6L6.8-.4Q6 2 5.4 4.4L0 8.2-5.4 4.4Q-6 2-6.8-.4Z" fill="#fff" stroke="#0B2D7E" stroke-width="1" stroke-linejoin="round"/><circle cy="1" r="3.5" fill="none" stroke="#FFC107" stroke-width=".9"/><text y="2.1" text-anchor="middle" font-size="2.7" fill="#0B2D7E" letter-spacing="-.1">RCH</text></g>`;
+  const FACHADAS = {
+    estadio: `<svg class="fach" viewBox="-16 -27 88 83" aria-hidden="true"><defs><pattern id="alb" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#fff"/><rect width="4" height="8" fill="#0B3A9C"/></pattern></defs>
+      <g stroke="#dfe5f3" stroke-width="1"><path d="M-11-3V-21M67-3V-21"/></g>
+      <g fill="#f4f7ff" stroke="#9fb0d6" stroke-width=".4"><rect x="-15.5" y="-26" width="9" height="6" rx="1"/><rect x="62.5" y="-26" width="9" height="6" rx="1"/></g>
+      <g fill="#FFE98A"><circle cx="-13" cy="-24.3" r=".8"/><circle cx="-11" cy="-24.3" r=".8"/><circle cx="-9" cy="-24.3" r=".8"/><circle cx="-13" cy="-21.9" r=".8"/><circle cx="-11" cy="-21.9" r=".8"/><circle cx="-9" cy="-21.9" r=".8"/><circle cx="65" cy="-24.3" r=".8"/><circle cx="67" cy="-24.3" r=".8"/><circle cx="69" cy="-24.3" r=".8"/><circle cx="65" cy="-21.9" r=".8"/><circle cx="67" cy="-21.9" r=".8"/><circle cx="69" cy="-21.9" r=".8"/></g>
+      <path d="M-16-8H72L70-4H-14Z" fill="#cdd3df"/><path d="M-16-8H72V-9.2H-16Z" fill="#eef1f7"/>
+      <path fill-rule="evenodd" d="M-14-4H70V48H-14ZM6 8H50V48H6Z" fill="url(#alb)"/>
+      <path d="M6 8H50V48H6Z" fill="none" stroke="#0B2D7E" stroke-width="1.2"/>
+      <rect x="1" y="-1.5" width="54" height="8" rx="1.2" fill="#0B2D7E"/>
+      <text x="28" y="4.1" text-anchor="middle" font-size="4" fill="#fff" textLength="47" lengthAdjust="spacingAndGlyphs">NUEVO COLOMBINO</text>
+      ${ESCUDO}
+      <rect x="-16" y="48" width="88" height="8" fill="#39415a"/><path d="M-16 48H72" stroke="#fff" stroke-opacity=".35" stroke-width=".5"/></svg>`,
+    feria: `<svg class="fach" viewBox="-16 -27 88 83" aria-hidden="true">
+      <path d="M-4-6-10 26M-4-6 2 26" stroke="#8d8fb5" stroke-width="1"/>
+      <g class="noria"><circle cx="-4" cy="-6" r="13" fill="none" stroke="#FF5C8A" stroke-width=".9"/><circle cx="-4" cy="-6" r="9" fill="none" stroke="#7CF5D2" stroke-width=".5"/>
+        <g stroke="#FFD75E" stroke-width=".5"><path d="M-17-6H9M-4-19V7M-13.2-15.2 5.2 3.2M-13.2 3.2 5.2-15.2"/></g>
+        <g><circle cx="-17" cy="-6" r="1.7" fill="#FF5C8A"/><circle cx="9" cy="-6" r="1.7" fill="#7CF5D2"/><circle cx="-4" cy="-19" r="1.7" fill="#FFD75E"/><circle cx="-4" cy="7" r="1.7" fill="#6FB4FF"/><circle cx="-13.2" cy="-15.2" r="1.7" fill="#7CF5D2"/><circle cx="5.2" cy="3.2" r="1.7" fill="#FF5C8A"/><circle cx="-13.2" cy="3.2" r="1.7" fill="#FFD75E"/><circle cx="5.2" cy="-15.2" r="1.7" fill="#6FB4FF"/></g></g>
+      <g fill="#E9C58C"><rect x="-16" y="25" width="17" height="23"/><rect x="55" y="25" width="17" height="23"/></g>
+      <g fill="#B5532A"><path d="M-17 25-12 20H-2L2 25Z"/><path d="M54 25 58 20H68L73 25Z"/><path d="M-3-4 3-9H53L59-4Z"/><path d="M16.5-19 28-25.5 39.5-19Z"/></g>
+      <g fill="#2a1508"><path d="M-12 48V38a4.5 4.5 0 0 1 9 0V48Z"/><path d="M59 48V38a4.5 4.5 0 0 1 9 0V48Z"/></g>
+      <rect x="19" y="-19" width="18" height="10" fill="#F2D7A0"/><circle cx="28" cy="-14" r="2.6" fill="#FFD75E"/>
+      <path fill-rule="evenodd" d="M0-4H56V48H0ZM8 48V28a20 20 0 0 1 40 0V48Z" fill="#F2D7A0"/>
+      <path class="luz" d="M5.5 48V28a22.5 22.5 0 0 1 45 0V48"/>
+      <path class="luz f" d="M-12 38a4.5 4.5 0 0 1 9 0M59 38a4.5 4.5 0 0 1 9 0M19-9V-19H37V-9"/>
+      <text class="rot" x="28" y="2.4" text-anchor="middle" font-size="4.4" textLength="34" lengthAdjust="spacingAndGlyphs">ALBACETE</text>
+      <text class="rot" x="-7.5" y="31.5" text-anchor="middle" font-size="3.6">FERIA</text><text class="rot" x="63.5" y="31.5" text-anchor="middle" font-size="3.6">${YEAR}</text>
+      <rect x="-16" y="48" width="88" height="8" fill="#150f2b"/>
+      <path d="M52.3 52 53.5 52 53.2-24 52.6-24Z" fill="#f2f2f2"/><circle cx="52.9" cy="-24.6" r="1.3" fill="#FF3B5C"/>
+      <g class="luz f"><path d="M52.9-24Q14-21-16-25"/><path d="M52.9-24Q16-14-16-12"/><path d="M52.9-24Q22-6-16 2"/><path d="M52.9-24Q64-18 72-17"/><path d="M52.9-24Q63-10 72-5"/><path d="M52.9-24Q60 0 72 9"/></g></svg>`,
+  };
+  function vestir(f) {
+    const s3 = $(".s3"), box = $("#box"), arena = $("#arena"), emo = $("#emo");
+    s3.classList.add("t-" + tema);
+    $("#s3h").textContent = TEXTOS[tema][1];
+    if (tema === "caja") return;
+    if (tema === "cartas" || tema === "futbol") {
+      box.className = "box pack";
+      box.innerHTML = `<div class="pk-top"></div><div class="pk-body"><span class="pk-logo">AL LÍO</span><span class="pk-ic">${tema === "futbol" ? "⚽" : "⚡"}</span><span class="pk-sub">Sobre ${YEAR}</span></div>`;
+      const card = el("div", "card " + (tema === "futbol" ? "fut" : "mon"));
+      if (tema === "futbol") {
+        const r = Math.max(60, Math.min(99, 62 + Math.round(f.n / 6)));
+        const top = el("div", "f-top"), rt = el("div", "f-rt", r), st = el("div", "f-st");
+        rt.append(el("small", null, "BEB")); top.append(rt, emo);
+        [["SED", r], ["AGU", Math.max(50, r - 3)], ["BAR", Math.max(50, r - 6)], ["RIT", Math.max(50, r - 9)], ["RES", 99], ["HÍG", 7]].forEach(([k, v]) => { const d = el("div"); d.append(el("b", null, v), k); st.append(d); });
+        card.append(top, el("div", "f-nm", f.corto), st);
+      } else {
+        const dentro = el("div", "in"), h = el("div", "c-h", f.corto), ps = el("b"), art = el("div", "c-art");
+        ps.append(el("small", null, "PS"), num(f.n)); h.append(ps); art.append(emo);
+        const a1 = el("div", "c-at", "🍻 Otra ronda"), a2 = el("div", "c-at", "💥 Resacón");
+        a1.append(el("b", null, "40")); a2.append(el("b", null, "120"));
+        dentro.append(h, art, a1, a2, el("p", "c-fl", "Muy eficaz contra la sed. Débil contra los lunes."));
+        card.append(dentro);
+      }
+      $(".fav").append(card);
+      return;
+    }
+    box.className = "box gate";
+    box.innerHTML = FACHADAS[tema] + '<div class="hojas"><div class="hoja l"></div><div class="hoja r"></div></div>';
+    arena.prepend(el("div", "hueco"));
+  }
+
+  // ---------- Adivina cuántas llevas ----------
+  const gr = $("#gr");
+  let adivinado = false;
+  const apuesta = () => { $("#gnum").textContent = num(+gr.value); };
+  gr.oninput = apuesta;
+  $("#gm").onclick = () => { gr.value = +gr.value - 1; apuesta(); };
+  $("#gp").onclick = () => { gr.value = +gr.value + 1; apuesta(); };
+  function revelar() {
+    if (adivinado) return;
+    adivinado = true;
+    const g = +gr.value, d = D.total - g, a = Math.abs(d);
+    $("#gres").textContent = !d ? "¡Clavado! Llevas la cuenta mejor que el hígado"
+      : a <= Math.max(3, D.total * 0.05) ? `Decías ${num(g)}: casi lo clavas`
+      : d > 0 ? `Decías ${num(g)}: te has quedado corto por ${num(a)}` : `Decías ${num(g)}: te has venido arriba por ${num(a)}`;
+    $(".s2").classList.remove("q");
+    pasado = 0;
+    contar();
+  }
+  $("#gok").onclick = revelar;
+
+  // ---------- Pase rápido de tus fotos del año, antes de la foto de todos ----------
+  let paseT = 0, paseN = 0;
+  function pase() {
+    clearTimeout(paseT);
+    const mio = ++paseN, h = $("#s5t"), im = $("#pase"), cap = $("#cap5");
+    const ok = D.fotos.filter(f => f.ok);
+    const fin = () => {
+      im.hidden = true;
+      cap.textContent = "Al lío · " + YEAR;
+      h.textContent = "";
+      h.append("Por un ", el("em", null, YEAR + 1), " con mucha más bebida y rodeados de tus amigos");
+      if (ok.length >= 3) { h.style.animation = "none"; void h.offsetWidth; h.style.animation = ""; }
+    };
+    durs[4] = 9000;
+    if (ok.length < 3) return fin();
+    durs[4] += 900 + ok.length * PASO;
+    h.textContent = "Tu " + YEAR + " en fotos";
+    cap.textContent = "";
+    im.hidden = true;
+    let i = 0;
+    const sig = () => {
+      if (mio !== paseN) return;
+      if (i >= ok.length) return fin();
+      im.src = ok[i].u; im.hidden = false; cap.textContent = ok[i].mes;
+      im.classList.remove("zas"); void im.offsetWidth; im.classList.add("zas");
+      i++;
+      paseT = setTimeout(sig, PASO);
+    };
+    paseT = setTimeout(sig, 900);
   }
 
   // ---------- Reproducción ----------
@@ -284,14 +498,17 @@
     escenas[i].classList.add("on");
     barras.forEach((b, j) => (b.style.transform = `scaleX(${j < i || i === ULT ? 1 : 0})`));
     cancelAnimationFrame(cuenta);
-    if (i === 1) contar();
+    paseN++; clearTimeout(paseT);
+    if (i === 0) setTimeout(() => { try { cur === 0 && navigator.vibrate && navigator.vibrate([30, 40, 60]); } catch (e) {} }, 600);
+    if (i === 1 && adivinado) contar();
     if (i === 2) prepararCaja();
+    if (i === 4) pase();
     if (i === ULT) camara();
   }
 
   function paso(t) {
     const dt = Math.min(100, t - antes); antes = t;
-    const d = cur === 2 && !roto ? 0 : durs[cur];
+    const d = (cur === 2 && !roto) || (cur === 1 && !adivinado) ? 0 : durs[cur];
     if (d && !document.hidden) {
       pasado += dt;
       barras[cur].style.transform = `scaleX(${Math.min(1, pasado / d)})`;
@@ -302,6 +519,7 @@
 
   function contar() {
     const n = $("#num"), ini = performance.now() + 900, dur = 2000;
+    cancelAnimationFrame(cuenta);
     n.textContent = "0";
     const f = t => {
       const x = Math.max(0, Math.min(1, (t - ini) / dur));
@@ -316,8 +534,9 @@
     roto = false; golpes = 0;
     $(".s3").classList.remove("done");
     $("#box").classList.remove("broken", "hit");
+    $("#box").style.setProperty("--g", 0);
     $$(".cracks path").forEach(p => p.classList.remove("on"));
-    $("#s3t").textContent = "¿Qué hay en la caja?";
+    $("#s3t").textContent = TEXTOS[tema][0];
     $$(".conf,.chip").forEach(e => e.remove());
   }
 
@@ -325,7 +544,9 @@
     const box = $("#box"), arena = $("#arena"), r = arena.getBoundingClientRect();
     golpes++;
     try { navigator.vibrate && navigator.vibrate(golpes >= GOLPES ? [40, 40, 120] : 25); } catch (e) {}
-    $$(".cracks path")[golpes - 1].classList.add("on");
+    const grieta = $$(".cracks path")[golpes - 1];
+    if (grieta) grieta.classList.add("on");
+    box.style.setProperty("--g", golpes);
     box.classList.remove("hit"); void box.offsetWidth; box.classList.add("hit");
     // astillas desde donde se toca (o desde el centro de la caja si se toca fuera)
     const dentro = x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
@@ -336,12 +557,12 @@
       arena.append(c); setTimeout(() => c.remove(), 750);
     }
     if (golpes < GOLPES) return;
-    roto = true; pasado = 0; durs[2] = 7000;
+    roto = true; pasado = 0; durs[2] = 9500;
     setTimeout(() => {
       box.classList.add("broken");
       $(".s3").classList.add("done");
       $("#s3t").textContent = "Tu bebida favorita";
-      const colores = ["#FFE066", "#FF6FB5", "#fff", "#7CF5D2", "#FFB347"];
+      const colores = tema === "estadio" ? ["#fff", "#0B3A9C", "#fff", "#4f8fe6", "#FFC107"] : tema === "futbol" ? ["#FFE066", "#D4AF37", "#fff", "#F3D56B", "#B8860B"] : ["#FFE066", "#FF6FB5", "#fff", "#7CF5D2", "#FFB347"];
       for (let i = 0; i < 36; i++) {
         const c = el("span", "conf"), a = rnd(0, Math.PI * 2), d = rnd(90, 260);
         c.style.cssText = `background:${colores[i % 5]};--x:${Math.cos(a) * d}px;--y:${Math.sin(a) * d + 60}px;--r:${rnd(-700, 700)}deg;animation-delay:${rnd(0, 0.15)}s`;
@@ -454,7 +675,8 @@
 
   // ---------- Controles: tocar a la derecha avanza, a la izquierda vuelve ----------
   app.addEventListener("pointerup", e => {
-    if (cur < 0 || e.target.closest("a,button")) return;
+    if (cur < 0 || e.target.closest("a,button,input")) return;
+    if (cur === 1 && !adivinado) return; // primero hay que apostar
     if (cur === 2 && !roto) return golpe(e.clientX, e.clientY);
     const r = app.getBoundingClientRect();
     if (cur === ULT && s6.classList.contains("busy")) return;
@@ -462,10 +684,11 @@
     else if (cur < ULT) ir(cur + 1);
   });
   addEventListener("keydown", e => {
-    if (cur < 0) return;
+    if (cur < 0 || e.target.closest("input")) return;
     if (e.key === "ArrowLeft") ir(Math.max(0, cur - 1));
     if (e.key === "ArrowRight" || e.key === " ") {
-      if (cur === 2 && !roto) { const r = $("#arena").getBoundingClientRect(); golpe(r.left + r.width / 2, r.top + r.height / 2); }
+      if (cur === 1 && !adivinado) revelar();
+      else if (cur === 2 && !roto) { const r = $("#arena").getBoundingClientRect(); golpe(r.left + r.width / 2, r.top + r.height / 2); }
       else if (cur < ULT) ir(cur + 1);
     }
   });
