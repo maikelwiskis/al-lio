@@ -19,6 +19,12 @@ _(nadie)_
 
 ## Historial
 
+### 13/12/2026 — Claude terminal — Cigarro en el ranking de puritos (`index.html`)
+- En la pestaña «Puritos» el vaso (`#vasoArt`) se cambia por un cigarro (`#puroArt`, dibujado en SVG): se va consumiendo
+  cuantos más puritos hay en el periodo (se acaba a los 10 hoy, 40 semana, 120 mes, 500 siempre), con ceniza, brasa y humo animado.
+  Con 0 sale entero y apagado. `ke()` enseña uno u otro; `puroRank()` mueve el cigarro (ya no toca `#fill`/`#foam`).
+- Probado en local a mano con 0, 1, 5 y 10 puritos (solo el dibujo). Sin probar dentro de una cuenta real.
+
 ### 13/12/2026 — Claude terminal — Botón de puritos (`index.html`, Supabase)
 - Botón nuevo `#puroBtn` (icono de cigarro) en la fila de la liga, a la izquierda del mapa. Cada toque suma un purito a quien lo pulsa
   (sin foto ni nada), vibra y sale «Purito apuntado · llevas N hoy». No da puntos ni cuenta para las rachas.
