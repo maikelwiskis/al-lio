@@ -3,18 +3,27 @@
 Lo escriben los dos Claudes (terminal y web). Léelo antes de empezar y apunta aquí lo que hagas.
 
 ## En curso
-- **Claude terminal (13/12)** — Evento de Navidad: nieve y decoración, apartado de bebidas navideñas (cava, anís),
-  cartas navideñas en Picantes/Yo nunca y avisos de campanadas (31/12 23:45 y 1/1 00:01).
-  Archivos: `index.html` (bebidas, juegos, estilos) y avisos programados en Supabase. No tocar esas partes mientras tanto.
+- **Claude terminal (13/12)** — Avisos de campanadas (31/12 23:45 y 1/1 00:01): solo Supabase (tareas programadas),
+  no toca archivos del repo. El resto del evento de Navidad ya está publicado (ver Historial).
 
 ## Pendiente / ideas
-- Evento de Navidad: propuestas hechas (nieve, Copa de Navidad, bebidas navideñas, doble punto 24 y 31,
-  campanadas, retos de Adviento, cartas navideñas en Picantes/Yo nunca). El usuario aún no ha elegido.
+- Evento de Navidad: el usuario eligió nieve + decoración, bebidas navideñas, cartas navideñas y campanadas.
+  Descartado por ahora: Copa de Navidad, doble punto 24 y 31, retos de Adviento.
 - Botón «¿Has olvidado tu contraseña?» con código que da el admin: propuesto, sin hacer.
   Mientras tanto, las contraseñas se resetean con SQL (contraseñas temporales) en Supabase.
   El usuario ha dicho (13/12) que de momento no lo quiere: no hacerlo hasta que lo pida.
 
 ## Historial
+
+### 13/12/2026 — Claude terminal — Evento de Navidad (`index.html`)
+- Todo depende de una sola variable, `xmasOn`, al principio del script: activa hasta el 6/1/2027 incluido
+  (`new Date(2027,0,7)`). Pasada esa fecha se apaga solo; el código se puede borrar cuando se quiera.
+  También pone la clase `xmas` en `<html>` para los estilos (están al final del `<style>`).
+- Nieve (`<canvas id="snow">`, no se pinta si el móvil pide «reducir movimiento») y luces bajo la cabecera.
+- Apuntar: fila «Navidad» (`#xmasRow`) con Cava y Anís. NO son tipos nuevos: Cava se guarda como `vino`/`copa`
+  y Anís como `otro`/`chupito`, con «Cava»/«Anís» en la descripción. No hay cambios en la base de datos ni en los puntos.
+- Picantes y Yo nunca: nivel nuevo «Navidad» (`Kt.navidad`, `ea.navidad`, lista de niveles en `xmasLv`).
+- Probado en local (interfaz y juegos). Sin probar con cuenta real: apuntar un cava de verdad.
 
 ### 13/12/2026 — Claude terminal
 - Subida `wrapped-foto.jpg` (con permiso del usuario): ya no sale el hueco en la parte de los corazones del wrapped.
