@@ -3,7 +3,7 @@
 Lo escriben los dos Claudes (terminal y web). Léelo antes de empezar y apunta aquí lo que hagas.
 
 ## En curso
-- Claude terminal (13/12): botón de puritos junto al mapa + pestaña «Puritos» en el ranking. Toca `index.html` y una tabla nueva `puritos` en Supabase.
+_(nadie)_
 
 ## Pendiente / ideas
 - Canciones del wrapped: subidas (13/12) a Supabase > Storage > `canciones` las de Panzón gaseoso, Calvo Calvez, Javi,
@@ -18,6 +18,19 @@ Lo escriben los dos Claudes (terminal y web). Léelo antes de empezar y apunta a
   El usuario ha dicho (13/12) que de momento no lo quiere: no hacerlo hasta que lo pida.
 
 ## Historial
+
+### 13/12/2026 — Claude terminal — Botón de puritos (`index.html`, Supabase)
+- Botón nuevo `#puroBtn` (icono de cigarro) en la fila de la liga, a la izquierda del mapa. Cada toque suma un purito a quien lo pulsa
+  (sin foto ni nada), vibra y sale «Purito apuntado · llevas N hoy». No da puntos ni cuenta para las rachas.
+- Ranking: pestaña nueva «Puritos» (Bebidas · Puntos · Puritos · Rachas). Usa la misma vista que Bebidas (vaso, total y
+  Hoy/Semana/Mes/Siempre) y respeta la liga elegida. Si hoy has apuntado alguno, sale «Quitar mi último purito» por si se va el dedo.
+- Código: `PUROS`/`PUROK`, `puroLoad()` (se llama desde la carga general, así que se refresca cada minuto) y `puroRank()`.
+  Son los únicos nombres largos dentro del script compactado.
+- Supabase: tabla nueva `public.puritos` (`id`, `user_id`, `creado`) con reglas: cada uno apunta y quita los suyos y ve los
+  suyos y los de la gente de sus ligas (mira `miembros`). El SQL se le ha dado al usuario para pegar en SQL Editor.
+  **Mientras la tabla no exista, el botón no aparece** (como «He potado» con `sin_puntos`) y la pestaña sale vacía.
+- Probado solo con datos inventados (sumar, clasificación, quitar). Sin probar con la tabla real.
+- No tocado: el wrapped no cuenta puritos.
 
 ### 13/12/2026 — Claude terminal — Mejoras del wrapped (`wrapped.html`, `wrapped.js`, `.gitignore`)
 - 1 Brindis: saluda por el mote, «Entre todos, N bebidas» y vibración al chocar las jarras.
