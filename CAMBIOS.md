@@ -3,7 +3,7 @@
 Lo escriben los dos Claudes (terminal y web). Léelo antes de empezar y apunta aquí lo que hagas.
 
 ## En curso
-_(nadie)_
+- Claude terminal (13/12): mejoras del wrapped (saludo, adivinar el número, sellos, sobres/puertas por persona, pique en el ranking, pase de fotos). Archivos: `wrapped.html`, `wrapped.js`, `.gitignore`.
 
 ## Pendiente / ideas
 - Canciones del wrapped: subidas (13/12) a Supabase > Storage > `canciones` las de Panzón gaseoso, Calvo Calvez, Javi,
