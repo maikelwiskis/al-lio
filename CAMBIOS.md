@@ -8,17 +8,25 @@ _(nadie)_
 ## Pendiente / ideas
 - Evento de Navidad: el usuario eligió nieve + decoración, bebidas navideñas, cartas navideñas y campanadas.
   Descartado por ahora: Copa de Navidad, doble punto 24 y 31, retos de Adviento.
-- Campanadas SIN HACER (13/12, Claude terminal). El usuario quiere dos avisos a todos:
-  31/12 a las 23:45 «2026 se va...despídelo bebiendo» y 1/1/2027 a las 00:01 «Feliz año nuevo a todos, beodos de mierda»
-  (hora peninsular = 22:45 y 23:01 UTC del 31/12). Lo que hay en Supabase: `public.avisar()` (sin argumentos, llama a la
-  función edge `avisos`), `public.avisar_wrapped(p_mote, p_clave)` (llama a la función edge `wrapped`, mensaje fijo) y la
-  tarea pg_cron `wrapped-2026` (`30 21 31 12 *`). No hay todavía forma de mandar un texto libre a todos: hace falta
-  una función edge que acepte título y texto, más dos tareas pg_cron. Pendiente de que el usuario decida cómo hacerlo.
 - Botón «¿Has olvidado tu contraseña?» con código que da el admin: propuesto, sin hacer.
   Mientras tanto, las contraseñas se resetean con SQL (contraseñas temporales) en Supabase.
   El usuario ha dicho (13/12) que de momento no lo quiere: no hacerlo hasta que lo pida.
 
 ## Historial
+
+### 13/12/2026 — Claude terminal — Campanadas (solo Supabase, nada en el repo)
+- Función edge `wrapped` (Supabase > Edge Functions): añadida la tabla `CAMPANADAS`. Si la `clave` que recibe es
+  `campanadas-2345` o `campanadas-0001`, manda ese mensaje (título «Al lío», abre la app) en vez del aviso del wrapped.
+  El aviso del wrapped no cambia. Para cambiar los textos, se editan ahí y se pulsa «Deploy updates».
+  - 23:45 del 31/12: «2026 se va... despídelo bebiendo»
+  - 00:01 del 1/1/2027: «Feliz año nuevo a todos, beodos de mierda»
+- Dos tareas pg_cron nuevas (se borran solas al ejecutarse), en UTC:
+  `campanadas-2345` → `45 22 31 12 *` y `campanadas-0001` → `1 23 31 12 *`.
+  Cada una hace `select public.avisar_wrapped(null, '<clave>')` (mote nulo = a todos). Sigue estando `wrapped-2026` (22:30).
+- Probado sin enviar a nadie: con un mote inexistente la función contesta 404 «no existe ese mote» (arranca bien).
+  Sin probar: el envío real a un móvil. Para probarlo con una persona:
+  `select public.avisar_wrapped('<mote exacto>', 'campanadas-2345');`
+- Para cancelarlos: `select cron.unschedule('campanadas-2345'); select cron.unschedule('campanadas-0001');`
 
 ### 13/12/2026 — Claude terminal — Evento de Navidad (`index.html`)
 - Todo depende de una sola variable, `xmasOn`, al principio del script: activa hasta el 6/1/2027 incluido
