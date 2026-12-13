@@ -70,10 +70,12 @@
     SB = sb; YO = yo;
     const desde = new Date(YEAR, 0, 1, 6).toISOString(), hasta = new Date(YEAR + 1, 0, 1, 6).toISOString();
 
-    let filas = [];
+    let filas = [], cols = "id,user_id,quien,tipo,variante,cantidad,creado,sin_puntos";
     for (let i = 0; ; i += 1000) {
-      const { data, error } = await sb.from("bebidas").select("id,user_id,quien,tipo,variante,cantidad,creado")
+      const { data, error } = await sb.from("bebidas").select(cols)
         .gte("creado", desde).lt("creado", hasta).order("creado").order("id").range(i, i + 999);
+      // Si la columna de «he potado» aún no existe en Supabase, se sigue sin ella.
+      if (error && !i && cols.endsWith(",sin_puntos")) { cols = cols.slice(0, -11); i -= 1000; continue; }
       if (error) throw error;
       filas = filas.concat(data || []);
       if (!data || data.length < 1000) break;
@@ -103,7 +105,7 @@
       if (!u) por.set(f.user_id, (u = { id: f.user_id, nombre: f.quien, total: 0, pts: 0, t: {}, v: {} }));
       u.nombre = motes.get(f.user_id) || f.quien || u.nombre;
       u.total += n;
-      u.pts += n * (reglas[k] ?? PTS[k] ?? 0);
+      u.pts += f.sin_puntos ? 0 : n * (reglas[k] ?? PTS[k] ?? 0);
       u.t[tipo] = (u.t[tipo] || 0) + n;
       u.v[k] = (u.v[k] || 0) + n;
     }
