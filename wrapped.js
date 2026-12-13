@@ -372,7 +372,8 @@
 
   // ---------- La bebida favorita, vestida según el tema ----------
   let tema = "caja";
-  const ESCUDO = `<g transform="translate(28 -15.5) scale(1.25)"><path d="M-4.2-6.2-4.9-10-2.2-8.2 0-11.2 2.2-8.2 4.9-10 4.2-6.2Z" fill="#FFC107"/><path d="M-3.4-6.6Q0-9.4 3.4-6.6Z" fill="#A31515"/><circle cy="-11.6" r=".8" fill="#FFC107"/><path d="M-5-4.6Q0-3.2 5-4.6L6.8-.4Q6 2 5.4 4.4L0 8.2-5.4 4.4Q-6 2-6.8-.4Z" fill="#fff" stroke="#0B2D7E" stroke-width="1" stroke-linejoin="round"/><circle cy="1" r="3.5" fill="none" stroke="#FFC107" stroke-width=".9"/><text y="2.1" text-anchor="middle" font-size="2.7" fill="#0B2D7E" letter-spacing="-.1">RCH</text></g>`;
+  // el escudo del Recre es una imagen (wrapped-recre.png)
+  const ESCUDO = `<image href="wrapped-recre.png" x="19.9" y="-26.6" width="16.2" height="24.1"/>`;
   const FACHADAS = {
     estadio: `<svg class="fach" viewBox="-16 -27 88 83" aria-hidden="true"><defs><pattern id="alb" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#fff"/><rect width="4" height="8" fill="#0B3A9C"/></pattern></defs>
       <g stroke="#dfe5f3" stroke-width="1"><path d="M-11-3V-21M67-3V-21"/></g>

@@ -46,7 +46,7 @@ _(nadie)_
   La apertura cambia según el mote (tabla `TEMAS`): sobre de cartas (Calvo y Pablo P), sobre de fútbol con carta dorada (Panzón),
   puertas del Nuevo Colombino con los colores del Recre (marcos) y Puerta de Hierros de la Feria de Albacete con Pincho, luces,
   noria y redondeles (Javi). El resto sigue rompiendo la caja. Todo dibujado a mano en CSS/SVG (`vestir()`, `FACHADAS`):
-  no hay logos ni imágenes de terceros en el repo (el escudo es una versión simplificada propia).
+  el escudo del Recre es el original, en `wrapped-recre.png` (lo pidió el usuario); lo demás no usa imágenes de terceros.
 - 4 Ranking: frase de pique debajo («Te han faltado N puntos para pillar a X: N cubatas»).
 - 5 Foto final: antes caen hasta 10 fotos tuyas del año repartidas por toda la pantalla, unas sobre otras y cada una con su fecha
   (0,56 s cada una; enlaces firmados como en la app); al final queda en el centro, más grande y sin fecha, la foto de todos.
