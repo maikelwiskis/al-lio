@@ -6,13 +6,16 @@ Lo escriben los dos Claudes (terminal y web). Léelo antes de empezar y apunta a
 _(nadie)_
 
 ## Pendiente / ideas
-- `wrapped-foto.jpg` no está subida: en la parte de los corazones del wrapped sale un hueco hasta que se suba.
 - Evento de Navidad: propuestas hechas (nieve, Copa de Navidad, bebidas navideñas, doble punto 24 y 31,
   campanadas, retos de Adviento, cartas navideñas en Picantes/Yo nunca). El usuario aún no ha elegido.
 - Botón «¿Has olvidado tu contraseña?» con código que da el admin: propuesto, sin hacer.
   Mientras tanto, las contraseñas se resetean con SQL (contraseñas temporales) en Supabase.
+  El usuario ha dicho (13/12) que de momento no lo quiere: no hacerlo hasta que lo pida.
 
 ## Historial
+
+### 13/12/2026 — Claude terminal
+- Subida `wrapped-foto.jpg` (con permiso del usuario): ya no sale el hueco en la parte de los corazones del wrapped.
 
 ### 13/12/2026 — Claude web
 - `crear-config.js`: recalcula al publicar las huellas sha256 de la CSP de cada `.html`.
