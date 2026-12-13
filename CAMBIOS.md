@@ -19,6 +19,11 @@ _(nadie)_
 
 ## Historial
 
+### 13/12/2026 — Claude terminal — Arranque de las canciones del wrapped (`wrapped.js`)
+- Tabla `ARRANQUE` (por mote): la canción de Calvo empieza en 0:38, la de Javi en 0:37 y la de marcos en 1:05; el resto, desde el principio.
+  Solo se aplica a la canción propia (no a `todos.mp3`) y, al acabarse, vuelve a ese mismo punto.
+- Probado en local con sus mp3. Los vídeos de `prueba wrappeds/` no se han regrabado (suenan desde el principio).
+
 ### 13/12/2026 — Claude terminal — Cigarro en el ranking de puritos (`index.html`)
 - En la pestaña «Puritos» el vaso (`#vasoArt`) se cambia por un cigarro (`#puroArt`, dibujado en SVG): se va consumiendo
   cuantos más puritos hay en el periodo (se acaba a los 10 hoy, 40 semana, 120 mes, 500 siempre), con ceniza, brasa y humo animado.

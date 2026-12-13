@@ -200,12 +200,15 @@
   // Están en Supabase, en el almacén privado «canciones»: «<id de usuario>.mp3» y, para quien no tenga, «todos.mp3».
   // Cada uno solo puede abrir la suya (y la de todos), con un enlace firmado que caduca.
   // En local (sin claves) se puede probar con ?demo&cancion=archivo.mp3
-  let MUSICA = "", audio = null;
+  // Segundo en el que empieza la canción de cada uno (por mote, sin tildes ni espacios). El resto, desde el principio.
+  // Solo vale para su propia canción, no para la de todos. Al acabarse, vuelve a ese mismo punto.
+  const ARRANQUE = [[/^calvo/, 38], [/^javi/, 37], [/^marcos?/, 65]];
+  let MUSICA = "", SUYA = false, audio = null;
   async function buscarCancion(sb, yo) {
     for (const f of [yo + ".mp3", "todos.mp3"]) {
       try {
         const { data } = await sb.storage.from("canciones").createSignedUrl(f, 6 * 3600);
-        if (data && data.signedUrl) return data.signedUrl;
+        if (data && data.signedUrl) { SUYA = f !== "todos.mp3"; return data.signedUrl; }
       } catch (e) {}
     }
     return "";
@@ -214,7 +217,14 @@
   function sonar() {
     if (!MUSICA) return true;
     audio = new Audio();
-    audio.loop = true; audio.preload = "auto"; audio.src = MUSICA;
+    const m = limpio(D.mote), ini = SUYA ? (ARRANQUE.find(a => a[0].test(m)) || [])[1] || 0 : 0;
+    audio.loop = !ini; audio.preload = "auto"; audio.src = MUSICA;
+    if (ini) {
+      const salta = () => { try { if (audio.currentTime < ini - 1) audio.currentTime = ini; } catch (e) {} };
+      audio.addEventListener("loadedmetadata", salta);
+      audio.addEventListener("ended", () => { audio.currentTime = ini; audio.play().catch(() => {}); });
+      salta();
+    }
     audio.onerror = () => { $("#mus").hidden = true; };
     $("#mus").hidden = false;
     const p = audio.play();
@@ -715,7 +725,7 @@
     }
     montar();
     medir();
-    if (local && params.get("cancion")) MUSICA = params.get("cancion");
+    if (local && params.get("cancion")) { MUSICA = params.get("cancion"); SUYA = true; }
     if (!(await sonar())) {
       // El móvil no deja sonar sin un toque: se espera a ese toque para empezar, y así la música va desde el principio.
       const m = $("#msg");
