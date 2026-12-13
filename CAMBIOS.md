@@ -19,6 +19,12 @@ _(nadie)_
 
 ## Historial
 
+### 13/12/2026 — Claude terminal — Wrapped: retoques de medallas (`wrapped.js`)
+- Pablo P: la curva y el mojón más arriba. Panzón: ahora es un barril con corona, espuma y grifo (ya no una jarra).
+- marcos: sin torre. Javi: sin palmeras; fondo de ikurriña, cinta verde y roja y txapela en el coco.
+- En las de marcos y Javi el texto va en blanco sobre una banda oscura (`banda` en `MED`) para que se lea.
+- Fotos de `prueba wrappeds/` regeneradas.
+
 ### 13/12/2026 — Claude terminal — Wrapped: profesor a toques y medallas propias (`wrapped.html`, `wrapped.js`)
 - La pantalla «tu tipo de borracho» ya no va sola: un toque pasa el diálogo del profesor y deja la bola; otro toque la abre.
   Va por fases (`ponFase()`, clases `f1`/`f2`/`f3` en `.s7`; `tocaProfe()` atiende el toque) y la escena espera como la caja.
