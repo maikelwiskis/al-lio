@@ -31,7 +31,7 @@
     [/^calvo/, "La primera bola de billar que bebe alcohol"],
     [/^marcos?/, "La cirrosis hecha persona, hígado destroyed"],
     [/^pablop/, "Nadie sabe a qué se refiere la P de su nombre"],
-    [/^javi/, "¿El novio de Inés también bebe?"],
+    [/^javi/, "El del medio de Los Chichos pero metrosexual"],
   ];
   const FOTOS = ["wrapped-foto.jpg", "wrapped-foto.jpeg", "wrapped-foto.png", "wrapped-foto.webp"];
 
