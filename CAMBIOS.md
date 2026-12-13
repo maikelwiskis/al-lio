@@ -3,7 +3,8 @@
 Lo escriben los dos Claudes (terminal y web). Léelo antes de empezar y apunta aquí lo que hagas.
 
 ## En curso
-_(nadie)_
+- **Claude terminal (13/12)** — Música en el wrapped: una canción por usuario, guardada en Supabase (almacén privado
+  `canciones`), que suena durante todo el wrapped. Archivos: `wrapped.html`, `wrapped.js`. No tocarlos mientras tanto.
 
 ## Pendiente / ideas
 - Evento de Navidad: el usuario eligió nieve + decoración, bebidas navideñas, cartas navideñas y campanadas.
