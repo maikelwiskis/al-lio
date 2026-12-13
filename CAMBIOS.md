@@ -24,7 +24,7 @@ _(nadie)_
   `campanadas-2345` → `45 22 31 12 *` y `campanadas-0001` → `1 23 31 12 *`.
   Cada una hace `select public.avisar_wrapped(null, '<clave>')` (mote nulo = a todos). Sigue estando `wrapped-2026` (22:30).
 - Probado sin enviar a nadie: con un mote inexistente la función contesta 404 «no existe ese mote» (arranca bien).
-  Sin probar: el envío real a un móvil. Para probarlo con una persona:
+  Probado también el envío real (13/12): los dos avisos llegaron bien al móvil del usuario. Para repetir la prueba con una persona:
   `select public.avisar_wrapped('<mote exacto>', 'campanadas-2345');`
 - Para cancelarlos: `select cron.unschedule('campanadas-2345'); select cron.unschedule('campanadas-0001');`
 
