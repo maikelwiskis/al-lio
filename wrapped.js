@@ -23,14 +23,14 @@
     estadio: ["Las puertas del Nuevo Colombino...", "Toca para abrirlas"],
     feria: ["La Puerta de Hierros de la Feria...", "Toca para abrirla"],
   };
-  // Tu tipo de borracho: dibujo de la medalla (emoji, o «vino»/«coco» que son dibujos propios), título y frase.
-  // Quien no esté en la lista recibe una según su bebida favorita.
+  // Tu tipo de borracho: medalla (una de MED, dibujada a mano), título y frase.
+  // Quien no esté en la lista recibe una dorada con el emoji de su bebida favorita.
   const MEDALLAS = [
-    [/^pablop/, "👻", "La jiña de la curva", "El que no ha subio ni la mitad de lo que ha bebido"],
-    [/^calvo/, "🦉", "El búho de los cubatas", "Un etiliómetro tiembla al verte"],
+    [/^pablop/, "fantasma", "La jiña de la curva", "El que no ha subio ni la mitad de lo que ha bebido"],
+    [/^calvo/, "buho", "El búho de los cubatas", "Un etiliómetro tiembla al verte"],
     [/^marcos?/, "vino", "El sumiller de Fertiberia", "80 metros de torre y el cabrón solo sube a beber"],
     [/^javi/, "coco", "El etarra del malibú", "No le gusta la cerveza pero casi bebe más que Pablo"],
-    [/^panzon/, "🍺", "El gambrinus de Badajoz", "El Extretapas ha cerrado porque se hincó el barril entero de cerveza"],
+    [/^panzon/, "cerveza", "El gambrinus de Badajoz", "El Extretapas ha cerrado porque se hincó el barril entero de cerveza"],
   ];
   const MED_FAV = {
     cerveza: ["🍺", "Leyenda de terraza", "Tu segunda casa tiene toldo y sillas de aluminio"],
@@ -41,11 +41,34 @@
     "otro.sin": ["🧃", "Chófer oficial del grupo", "Alguien tenía que acordarse de todo"],
     "": ["💧", "Agente infiltrado del agua", "No sabemos muy bien qué haces aquí"],
   };
-  // dibujo para la medalla y emojis equivalentes para la tarjeta final
-  const DIBUJOS = {
-    vino: ['<svg viewBox="0 0 100 100"><g transform="rotate(-56 50 78)"><path d="M50 100V64" stroke="#8A5A2B" stroke-width="4.5" stroke-linecap="round"/><path d="M42.5 66H57.5V56Q57.5 47 50 45Q42.5 47 42.5 56Z" fill="#AEB7C2" stroke="#6E7783" stroke-width="1.2"/></g><g transform="rotate(56 50 78)"><path d="M50 100V52" stroke="#8A5A2B" stroke-width="4.5" stroke-linecap="round"/><path d="M31 61Q50 43 69 61" fill="none" stroke="#8E98A4" stroke-width="5.5" stroke-linecap="round"/></g><path d="M41 30Q41 19 46.5 16.5V7H53.5V16.5Q59 19 59 30V58Q59 62 55 62H45Q41 62 41 58Z" fill="#5A1230"/><rect x="43.5" y="36" width="13" height="14" rx="1" fill="#F3E6C8"/><rect x="45.8" y="3.5" width="8.4" height="5" rx="1" fill="#C9A227"/><path d="M44.5 22V30" stroke="#fff" stroke-opacity=".35" stroke-width="1.6" stroke-linecap="round"/></svg>', "🍷⛏️"],
-    coco: ['<svg viewBox="0 0 100 100"><path d="M63 33Q70 16 84 19" fill="none" stroke="#2B2B2B" stroke-width="3.6" stroke-linecap="round"/><path d="M84 19 87 9 90 16 98 13 93 20 99 26 91 25 89 33 86 26 78 28Z" fill="#FFB300" stroke="#FF5722" stroke-width="1.4" stroke-linejoin="round"/><rect x="54" y="27" width="15" height="10" rx="2" transform="rotate(28 61 32)" fill="#3A3A3A"/><circle cx="49" cy="61" r="31" fill="#6B3F1D"/><path d="M24 50Q34 38 49 36M21 64Q22 76 31 84M56 34Q72 40 77 54M70 84Q77 76 79 64M40 90Q50 93 60 90" fill="none" stroke="#8A5A2B" stroke-width="2.2" stroke-linecap="round"/><circle cx="40" cy="52" r="4.6" fill="#2A1608"/><circle cx="58" cy="52" r="4.6" fill="#2A1608"/><circle cx="49" cy="66" r="4.6" fill="#2A1608"/><path d="M28 48Q34 40 42 38" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/></svg>', "🥥💣"],
+  // Cada medalla tiene su forma (chapa de botellín, luna, señal de curva, engranaje, explosión), su cinta y su dibujo.
+  // Van en un lienzo de 200×240 con el centro de la medalla en (100,142).
+  const pico = (n, r1, r2) => { let d = ""; for (let i = 0; i < n * 2; i++) { const a = (Math.PI * i) / n - Math.PI / 2, r = i % 2 ? r2 : r1; d += (i ? "L" : "M") + (100 + r * Math.cos(a)).toFixed(1) + " " + (142 + r * Math.sin(a)).toFixed(1); } return d + "Z"; };
+  const rueda = (n, r1, r2) => { let d = ""; const s = (Math.PI * 2) / n; for (let i = 0; i < n; i++) [[r1, -0.2], [r1, 0.2], [r2, 0.32], [r2, 0.68]].forEach(([r, f], k) => { const a = (i + f) * s - Math.PI / 2; d += (i || k ? "L" : "M") + (100 + r * Math.cos(a)).toFixed(1) + " " + (142 + r * Math.sin(a)).toFixed(1); }); return d + "Z"; };
+  const MED = {
+    oro: { cinta: ["#C2185B", "#3D5AFE"], metal: ["#FFF3B0", "#F2C230", "#A97708"], fondo: ["#FFE98A", "#E0A615"], tinta: "#6B4A00", forma: pico(40, 78, 74), texto: "TIPO DE BORRACHO" },
+    cerveza: { cinta: ["#D32F2F", "#F9A825"], metal: ["#FFF3B0", "#F2C230", "#A97708"], fondo: ["#7A1C12", "#3F0D08"], tinta: "#5E3F00", forma: pico(21, 80, 72), texto: "GAMBRINUS DE BADAJOZ",
+      dibujo: '<g transform="translate(98 146)"><path d="M24-14h8a12 12 0 0 1 12 12v12a12 12 0 0 1-12 12h-8" fill="none" stroke="#FFF6DC" stroke-width="8"/><rect x="-30" y="-24" width="56" height="64" rx="8" fill="#F5A81C" stroke="#FFF6DC" stroke-width="4"/><path d="M-26 6h48v26a4 4 0 0 1-4 4h-40a4 4 0 0 1-4-4Z" fill="#E08A12"/><g fill="#fff"><rect x="-20" y="-6" width="6" height="36" rx="3" opacity=".45"/><rect x="-5" y="-6" width="6" height="36" rx="3" opacity=".3"/><rect x="10" y="-6" width="6" height="36" rx="3" opacity=".2"/><circle cx="-24" cy="-26" r="11"/><circle cx="-7" cy="-33" r="15"/><circle cx="13" cy="-29" r="12"/><circle cx="26" cy="-23" r="8"/><rect x="-32" y="-28" width="62" height="12" rx="6"/><rect x="-29" y="-22" width="9" height="24" rx="4.5"/><rect x="15" y="-22" width="7" height="15" rx="3.5"/><circle cx="-24.5" cy="8" r="4"/></g><g fill="#FFE98A"><circle cx="-10" cy="22" r="2"/><circle cx="4" cy="14" r="1.6"/><circle cx="14" cy="26" r="1.8"/></g></g>' },
+    buho: { cinta: ["#1B2A6B", "#C9CED9"], metal: ["#FFFFFF", "#B9C1D1", "#6F7890"], fondo: ["#27418F", "#0A1233"], tinta: "#2B3350", forma: pico(60, 79, 77), texto: "BÚHO DE LOS CUBATAS",
+      dibujo: '<g transform="translate(96 146)"><g fill="#FFE9A8"><circle cx="-36" cy="-30" r="1.6"/><circle cx="-42" cy="4" r="1.2"/><circle cx="12" cy="-46" r="1.4"/><circle cx="44" cy="-14" r="1.3"/><path d="M36-44a13 13 0 1 0 12 18a10 10 0 1 1-12-18Z"/></g><path d="M-33-18-30-42-16-27ZM17-18 14-42 0-27Z" fill="#6B4022"/><ellipse cx="-8" cy="8" rx="29" ry="35" fill="#7A4B2A"/><ellipse cx="-8" cy="19" rx="17" ry="21" fill="#E0BE93"/><path d="M-16 12l4 4 4-4M-8 12l4 4 4-4M-12 22l4 4 4-4M-16 32l4 4 4-4M-8 32l4 4 4-4" fill="none" stroke="#B98F62" stroke-width="1.6" stroke-linecap="round"/><circle cx="-20" cy="-8" r="12" fill="#fff"/><circle cx="4" cy="-8" r="12" fill="#fff"/><circle cx="-17" cy="-6" r="5.2" fill="#1b1b1b"/><circle cx="1" cy="-5" r="5.2" fill="#1b1b1b"/><path d="M-32-8a12 12 0 0 1 24 0Z" fill="#5C3620"/><path d="M-8-10a12 12 0 0 1 23-3Z" fill="#5C3620"/><path d="M-12 1-8 10-4 1Z" fill="#F5A623"/><path d="M-18 42v5M-12 42v5M-4 42v5M2 42v5" stroke="#F5A623" stroke-width="2.4" stroke-linecap="round"/><path d="M24-6H46L43 30Q43 33 40 33H30Q27 33 27 30Z" fill="#DDF3FF" fill-opacity=".35" stroke="#EAF7FF" stroke-width="2"/><path d="M25.3 6H44.7L43 29Q43 31 41 31H29Q27 31 27 29Z" fill="#4A2412"/><rect x="29" y="9" width="6" height="6" rx="1" fill="#fff" opacity=".7" transform="rotate(12 32 12)"/><rect x="36" y="15" width="6" height="6" rx="1" fill="#fff" opacity=".55" transform="rotate(-14 39 18)"/><circle cx="46" cy="-6" r="6.5" fill="#FFE14D" stroke="#F2B600" stroke-width="1.5"/><path d="M33 28 38-18" stroke="#FF3B5C" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="19" cy="17" rx="8.5" ry="17" transform="rotate(-28 19 17)" fill="#5C3620"/></g>' },
+    fantasma: { cinta: ["#1b1b1b", "#FFC400"], sinAro: true,
+      forma: '<rect x="34" y="76" width="132" height="132" rx="15" transform="rotate(45 100 142)" fill="#FFC400" stroke="#1b1b1b" stroke-width="3"/><rect x="43.5" y="85.5" width="113" height="113" rx="9" transform="rotate(45 100 142)" fill="none" stroke="#1b1b1b" stroke-width="4"/>',
+      dibujo: '<g transform="translate(100 142)"><path d="M-42 46Q-44-8-4-14V-27L24-8-4 11V-1Q-28 6-26 46Z" fill="#1b1b1b"/><path d="M-4 44V4a23 23 0 0 1 46 0V44l-7.7-7.5-7.6 7.5-7.7-7.5-7.7 7.5-7.6-7.5Z" fill="#fff" stroke="#1b1b1b" stroke-width="3.2" stroke-linejoin="round"/><ellipse cx="11" cy="2" rx="3.8" ry="5.4" fill="#1b1b1b"/><ellipse cx="27" cy="2" rx="3.8" ry="5.4" fill="#1b1b1b"/><ellipse cx="19" cy="16" rx="4.6" ry="5.6" fill="#1b1b1b"/><circle cx="4.5" cy="11" r="3" fill="#FF8FB6"/><circle cx="33.5" cy="11" r="3" fill="#FF8FB6"/><path d="M-5 22Q-17 20-17 8M-17 8l-4 3M-17 8l4 2" fill="none" stroke="#1b1b1b" stroke-width="7" stroke-linecap="round"/><path d="M-5 22Q-17 20-17 8" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><g fill="#7A4B2A" stroke="#1b1b1b" stroke-width="1.6"><ellipse cx="-33" cy="58" rx="11" ry="4.6"/><ellipse cx="-33" cy="52" rx="8" ry="4.2"/><ellipse cx="-33" cy="46.500" rx="5" ry="3.6"/></g></g>' },
+    vino: { cinta: ["#5A1230", "#9AA3AD"], metal: ["#F2F5F9", "#AEB7C2", "#5F6875"], fondo: ["#F6E9CF", "#D9BF8F"], tinta: "#2E3640", forma: rueda(12, 81, 71), texto: "SUMILLER DE FERTIBERIA",
+      dibujo: '<g><path d="M131 196 134.500 112h9L147 196Z" fill="#E9EDF2" stroke="#8E98A4" stroke-width="1"/><path d="M134.200 120h9.600l.400 10h-10.400ZM133.400 142h11.200l.500 11h-12.200ZM132.400 166h13.200l.400 11h-14Z" fill="#D32F2F"/><g fill="#fff" opacity=".8"><circle cx="139" cy="104" r="5"/><circle cx="146" cy="97" r="6.500"/><circle cx="156" cy="93" r="5"/></g></g><g transform="translate(46 92)"><g transform="rotate(-56 50 78)"><path d="M50 100V64" stroke="#8A5A2B" stroke-width="4.5" stroke-linecap="round"/><path d="M42.500 66H57.500V56Q57.500 47 50 45Q42.500 47 42.500 56Z" fill="#AEB7C2" stroke="#6E7783" stroke-width="1.2"/></g><g transform="rotate(56 50 78)"><path d="M50 100V52" stroke="#8A5A2B" stroke-width="4.5" stroke-linecap="round"/><path d="M31 61Q50 43 69 61" fill="none" stroke="#7B8591" stroke-width="5.5" stroke-linecap="round"/></g><path d="M41 30Q41 19 46.500 16.500V7H53.500V16.500Q59 19 59 30V58Q59 62 55 62H45Q41 62 41 58Z" fill="#5A1230"/><rect x="43.500" y="36" width="13" height="14" rx="1" fill="#F3E6C8"/><path d="M46 41h8M46 45h8" stroke="#5A1230" stroke-width="1"/><rect x="45.800" y="3.500" width="8.400" height="5" rx="1" fill="#C9A227"/><path d="M44.500 22V30" stroke="#fff" stroke-opacity=".35" stroke-width="1.6" stroke-linecap="round"/></g>' },
+    coco: { cinta: ["#00A7A0", "#FF7A1A"], metal: ["#FFE98A", "#FF9F1C", "#D64510"], fondo: ["#7FE7DD", "#0E9C95"], tinta: "#6B1D00", forma: pico(16, 84, 68), texto: "ETARRA DEL MALIBÚ",
+      dibujo: '<g transform="translate(100 150)"><g fill="#1E8E3E"><path d="M0 4Q-30-40-52-22Q-28-24 0 4Z"/><path d="M0 4Q30-40 52-22Q28-24 0 4Z"/><path d="M0 4Q-44-10-50 14Q-30-2 0 4Z"/><path d="M0 4Q44-10 50 14Q30-2 0 4Z"/></g></g><g transform="translate(51 90)"><path d="M63 33Q70 16 84 19" fill="none" stroke="#2B2B2B" stroke-width="3.6" stroke-linecap="round"/><path d="M84 19 87 9 90 16 98 13 93 20 99 26 91 25 89 33 86 26 78 28Z" fill="#FFE14D" stroke="#FF3D00" stroke-width="1.6" stroke-linejoin="round"/><rect x="54" y="27" width="15" height="10" rx="2" transform="rotate(28 61 32)" fill="#3A3A3A"/><circle cx="49" cy="61" r="31" fill="#6B3F1D"/><path d="M24 50Q34 38 49 36M21 64Q22 76 31 84M56 34Q72 40 77 54M70 84Q77 76 79 64M40 90Q50 93 60 90" fill="none" stroke="#8A5A2B" stroke-width="2.2" stroke-linecap="round"/><circle cx="40" cy="52" r="4.6" fill="#2A1608"/><circle cx="58" cy="52" r="4.6" fill="#2A1608"/><circle cx="49" cy="66" r="4.6" fill="#2A1608"/><path d="M28 48Q34 40 42 38" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/></g>' },
   };
+  function medallaSVG(k) {
+    const m = MED[k] || { ...MED.oro, dibujo: `<text x="100" y="164" text-anchor="middle" font-size="62">${k}</text>` }, id = "md" + (MED[k] ? k : "x");
+    const letra = `font-family="Inter,Arial,Helvetica,sans-serif" font-weight="900" fill="${m.tinta}" text-anchor="middle"`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240" width="400" height="480"><defs><linearGradient id="${id}a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${(m.metal || [])[0]}"/><stop offset=".5" stop-color="${(m.metal || [])[1]}"/><stop offset="1" stop-color="${(m.metal || [])[2]}"/></linearGradient><radialGradient id="${id}b" cx=".4" cy=".32" r=".85"><stop offset="0" stop-color="${(m.fondo || [])[0]}"/><stop offset="1" stop-color="${(m.fondo || [])[1]}"/></radialGradient><path id="${id}t" d="M38 142a62 62 0 0 1 124 0"/><path id="${id}u" d="M31.500 142a68.500 68.500 0 0 0 137 0"/></defs>
+<path d="M56 0H97L121 78H84Z" fill="${m.cinta[0]}"/><path d="M144 0H103L79 78H116Z" fill="${m.cinta[1]}"/><path d="M84 78 100 53 116 78Z" fill="#000" fill-opacity=".28"/>
+${m.sinAro ? m.forma : `<path d="${m.forma}" fill="url(#${id}a)" stroke="${m.metal[2]}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="100" cy="142" r="56" fill="url(#${id}b)" stroke="${m.metal[0]}" stroke-width="2.2"/><circle cx="100" cy="142" r="56" fill="none" stroke="${m.metal[2]}" stroke-width=".8"/>`}
+${m.dibujo}
+${m.texto ? `<text ${letra} font-size="9.300" letter-spacing=".7"><textPath href="#${id}t" startOffset="50%">${m.texto}</textPath></text><text ${letra} font-size="8" letter-spacing="1.4"><textPath href="#${id}u" startOffset="50%">AL LÍO · ${YEAR}</textPath></text>` : ""}
+${m.sinAro ? "" : '<path d="M52 118a52 52 0 0 1 60-26" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="5" stroke-linecap="round"/>'}</svg>`;
+  }
   const NFOTOS = 10, PASO = 560; // pase de fotos: cuántas como mucho y cuánto dura cada una (ms)
   // Photocall: lo que se puede estar bebiendo y el apodo de cada uno (según su mote, sin tildes ni espacios).
   const BEBS = [["cubata", "normal", "🍹", "Cubata"], ["cerveza", "cana", "🍺", "Cerveza"], ["vino", "copa", "🍷", "Vino"], ["otro", "chupito", "🥃", "Chupito"], ["otro", "otra", "🥂", "Otra cosa"], ["otro", "sin", "🧃", "Sin alcohol"]];
@@ -340,8 +363,10 @@
     // tu tipo de borracho
     const mx = MEDALLAS.find(x => x[0].test(mm));
     const md = mx ? mx.slice(1) : MED_FAV[D.fav ? D.fav.clave : ""] || MED_FAV[""];
-    med = { emoji: DIBUJOS[md[0]] ? DIBUJOS[md[0]][1] : md[0], titulo: md[1], frase: md[2] };
-    if (DIBUJOS[md[0]]) $("#emb").innerHTML = DIBUJOS[md[0]][0]; else $("#emb").textContent = md[0];
+    const svg = medallaSVG(md[0]);
+    med = { titulo: md[1], frase: md[2], img: new Image() };
+    med.img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg); // para pintarla en la tarjeta final
+    $("#emb").innerHTML = svg;
     $("#mt").textContent = md[1];
     $("#ms").textContent = "«" + md[2] + "»";
 
@@ -409,25 +434,41 @@
       $("#bebs").append(bt);
     }
 
-    durs = [8200, 10000, 0, 1500 + filas.length * 280 + (pq ? 7500 : 5000), 17000, 9000, 0];
+    durs = [8200, 10000, 0, 1500 + filas.length * 280 + (pq ? 7500 : 5000), 10000, 9000, 0];
   }
 
   // ---------- La bebida favorita, vestida según el tema ----------
-  let tema = "caja", med = { emoji: "🏅", titulo: "", frase: "" };
+  let tema = "caja", med = { titulo: "", frase: "", img: null };
 
-  // ---------- El profesor escribe su frase y, al abrirse la bola, vibra el móvil ----------
-  let oakN = 0, oakT = 0;
+  // ---------- Tu tipo de borracho: el profesor habla; un toque y deja la bola; otro toque y la bola se abre ----------
+  let oakN = 0, oakT = 0, fase = 0, faseT = 0;
+  function ponFase(n) {
+    const s7 = $(".s7");
+    fase = n; faseT = performance.now();
+    s7.classList.remove("f1", "f2", "f3"); void s7.offsetWidth; s7.classList.add("f" + n);
+    $("#mh").textContent = n === 1 ? "Toca para seguir" : n === 2 ? "Toca para abrirla" : "";
+  }
   function profesor() {
     const mio = ++oakN, p = $("#dlgT"), txt = "Tu tipo de borracho ha sido...";
     clearInterval(oakT);
     p.textContent = "";
+    ponFase(1);
     let i = 0;
     setTimeout(() => {
       if (mio !== oakN) return;
-      oakT = setInterval(() => { if (mio !== oakN || i >= txt.length) return clearInterval(oakT); p.textContent = txt.slice(0, ++i); }, 55);
+      oakT = setInterval(() => { if (mio !== oakN || fase !== 1 || i >= txt.length) return clearInterval(oakT); p.textContent = txt.slice(0, ++i); }, 55);
     }, 1100);
-    setTimeout(() => { try { mio === oakN && cur === 4 && navigator.vibrate && navigator.vibrate([40, 40, 140]); } catch (e) {} }, 7650);
   }
+  // un toque en esta pantalla: pasa el diálogo o abre la bola
+  function tocaProfe() {
+    if (performance.now() - faseT < (fase === 2 ? 1100 : 500)) return; // que un toque doble no se salte nada
+    if (fase === 1) return ponFase(2);
+    ponFase(3);
+    pasado = 0;
+    const mio = oakN;
+    setTimeout(() => { try { mio === oakN && navigator.vibrate && navigator.vibrate([40, 40, 140]); } catch (e) {} }, 850);
+  }
+
   // el escudo del Recre es una imagen (wrapped-recre.png)
   const ESCUDO = `<image href="wrapped-recre.png" x="19.9" y="-26.6" width="16.2" height="24.1"/>`;
   const FACHADAS = {
@@ -575,7 +616,7 @@
 
   function paso(t) {
     const dt = Math.min(100, t - antes); antes = t;
-    const d = (cur === 2 && !roto) || (cur === 1 && !adivinado) ? 0 : durs[cur];
+    const d = (cur === 2 && !roto) || (cur === 1 && !adivinado) || (cur === 4 && fase < 3) ? 0 : durs[cur];
     if (d && !document.hidden) {
       pasado += dt;
       barras[cur].style.transform = `scaleX(${Math.min(1, pasado / d)})`;
@@ -773,10 +814,10 @@
     });
     // la medalla
     g.fillStyle = "#FFE066"; caja(40, 1530, 1000, 186, 36); g.fill();
-    g.font = "92px " + F; g.fillStyle = "#1E0A4A";
-    const ancho = Math.min(240, g.measureText(med.emoji).width);
-    g.textAlign = "left"; g.fillText(med.emoji, 72, 1656, 240);
-    const tx = 72 + ancho + 28, tw = 1000 - (tx - 40) - 36;
+    g.fillStyle = "#1E0A4A"; g.textAlign = "left";
+    const hay = med.img && med.img.complete && med.img.naturalWidth;
+    if (hay) g.drawImage(med.img, 58, 1506, 190, 228);
+    const tx = hay ? 268 : 80, tw = 1000 - (tx - 40) - 36;
     g.font = "700 30px " + F; g.fillText("TIPO DE BORRACHO", tx, 1600);
     cabe(med.titulo, 900, 58, tw); g.fillText(med.titulo, tx, 1668);
     // el sello
@@ -811,6 +852,7 @@
     if (cur < 0 || e.target.closest("a,button,input")) return;
     if (cur === 1 && !adivinado) return; // primero hay que apostar
     if (cur === 2 && !roto) return golpe(e.clientX, e.clientY);
+    if (cur === 4 && fase < 3) return tocaProfe();
     const r = app.getBoundingClientRect();
     if (cur === ULT && s6.classList.contains("busy")) return;
     if (e.clientX - r.left < r.width * 0.3) ir(Math.max(0, cur - 1));
@@ -821,6 +863,7 @@
     if (e.key === "ArrowLeft") ir(Math.max(0, cur - 1));
     if (e.key === "ArrowRight" || e.key === " ") {
       if (cur === 1 && !adivinado) revelar();
+      else if (cur === 4 && fase < 3) tocaProfe();
       else if (cur === 2 && !roto) { const r = $("#arena").getBoundingClientRect(); golpe(r.left + r.width / 2, r.top + r.height / 2); }
       else if (cur < ULT) ir(cur + 1);
     }

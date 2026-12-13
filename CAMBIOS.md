@@ -19,6 +19,15 @@ _(nadie)_
 
 ## Historial
 
+### 13/12/2026 — Claude terminal — Wrapped: profesor a toques y medallas propias (`wrapped.html`, `wrapped.js`)
+- La pantalla «tu tipo de borracho» ya no va sola: un toque pasa el diálogo del profesor y deja la bola; otro toque la abre.
+  Va por fases (`ponFase()`, clases `f1`/`f2`/`f3` en `.s7`; `tocaProfe()` atiende el toque) y la escena espera como la caja.
+- Medallas rediseñadas (`MED` + `medallaSVG()`), cada una con su forma, cinta, dibujo y texto grabado: chapa de botellín (Panzón),
+  luna plateada con búho y cubata (Calvo), señal de curva con fantasma (Pablo P), engranaje con botella, pico, pala y torre (marcos)
+  y explosión con coco-bomba y palmeras (Javi). El resto: dorada con el emoji de su bebida favorita.
+- La tarjeta final pinta esa misma medalla (se carga como imagen SVG).
+- En `prueba wrappeds/` (solo local) hay una foto de cada medalla y la tarjeta final de Panzón con datos de prueba.
+
 ### 13/12/2026 — Claude terminal — Wrapped: «tu tipo de borracho» y tarjeta final (`wrapped.html`, `wrapped.js`)
 - Pantalla nueva (`.s7`) entre el ranking y las fotos: ahora son 7 pantallas (el pase de fotos es la 5 y el photocall la 6, contando desde 0).
   Sale el profesor diciendo «Tu tipo de borracho ha sido...», desaparece, cae una bola roja y blanca, tiembla tres veces y se abre
