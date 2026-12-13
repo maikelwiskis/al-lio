@@ -10,7 +10,7 @@ _(nadie)_
   marco(s) y Pablo P, más `todos.mp3` para el resto (Gema, Irene, JP, Luisa, maria). Los originales están solo en el
   ordenador del usuario, en `canciones/` (en `.gitignore`: son canciones comerciales, NUNCA al repo).
   Para añadir o cambiar una: subirla ahí como `<id de usuario>.mp3` (id: `select id, mote from public.perfiles`), máx. 20 MB.
-  Pendiente: que el usuario confirme en su móvil que suena seguida durante todo el wrapped.
+  Probado por el usuario en su móvil (13/12) con su canción: funciona todo. Sin probar: las cuentas que usan `todos.mp3`.
 - Evento de Navidad: el usuario eligió nieve + decoración, bebidas navideñas, cartas navideñas y campanadas.
   Descartado por ahora: Copa de Navidad, doble punto 24 y 31, retos de Adviento.
 - Botón «¿Has olvidado tu contraseña?» con código que da el admin: propuesto, sin hacer.
