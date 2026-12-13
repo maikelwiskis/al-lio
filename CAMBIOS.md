@@ -6,11 +6,11 @@ Lo escriben los dos Claudes (terminal y web). Léelo antes de empezar y apunta a
 _(nadie)_
 
 ## Pendiente / ideas
-- Canciones del wrapped: el reproductor y el almacén están hechos (ver Historial), pero FALTAN LOS MP3.
-  El usuario los dejará en la carpeta local `canciones/` (está en `.gitignore`: son canciones comerciales, NUNCA al repo)
-  con el mote como nombre. Hay que subirlos a Supabase > Storage > `canciones` renombrados a `<id de usuario>.mp3`
-  (el id sale de `select id, mote from public.perfiles`) y, si hay una general, como `todos.mp3`. Máximo 20 MB cada uno.
-  Sin probar todavía con una canción de verdad ni con cuenta real.
+- Canciones del wrapped: subidas (13/12) a Supabase > Storage > `canciones` las de Panzón gaseoso, Calvo Calvez, Javi,
+  marco(s) y Pablo P, más `todos.mp3` para el resto (Gema, Irene, JP, Luisa, maria). Los originales están solo en el
+  ordenador del usuario, en `canciones/` (en `.gitignore`: son canciones comerciales, NUNCA al repo).
+  Para añadir o cambiar una: subirla ahí como `<id de usuario>.mp3` (id: `select id, mote from public.perfiles`), máx. 20 MB.
+  Pendiente: que el usuario confirme en su móvil que suena seguida durante todo el wrapped.
 - Evento de Navidad: el usuario eligió nieve + decoración, bebidas navideñas, cartas navideñas y campanadas.
   Descartado por ahora: Copa de Navidad, doble punto 24 y 31, retos de Adviento.
 - Botón «¿Has olvidado tu contraseña?» con código que da el admin: propuesto, sin hacer.
