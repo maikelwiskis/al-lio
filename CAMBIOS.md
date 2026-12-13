@@ -27,7 +27,7 @@ _(nadie)_
 - Código: `PUROS`/`PUROK`, `puroLoad()` (se llama desde la carga general, así que se refresca cada minuto) y `puroRank()`.
   Son los únicos nombres largos dentro del script compactado.
 - Supabase: tabla nueva `public.puritos` (`id`, `user_id`, `creado`) con reglas: cada uno apunta y quita los suyos y ve los
-  suyos y los de la gente de sus ligas (mira `miembros`). El SQL se le ha dado al usuario para pegar en SQL Editor.
+  suyos y los de la gente de sus ligas (mira `miembros`). Creada el 13/12 desde SQL Editor (ya existe).
   **Mientras la tabla no exista, el botón no aparece** (como «He potado» con `sin_puntos`) y la pestaña sale vacía.
 - Probado solo con datos inventados (sumar, clasificación, quitar). Sin probar con la tabla real.
 - No tocado: el wrapped no cuenta puritos.
