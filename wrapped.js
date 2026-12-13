@@ -23,8 +23,7 @@
     estadio: ["Las puertas del Nuevo Colombino...", "Toca para abrirlas"],
     feria: ["La Puerta de Hierros de la Feria...", "Toca para abrirla"],
   };
-  const MESES = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
-  const NFOTOS = 10, PASO = 650; // pase de fotos: cuántas como mucho y cuánto dura cada una (ms)
+  const NFOTOS = 10, PASO = 560; // pase de fotos: cuántas como mucho y cuánto dura cada una (ms)
   // Photocall: lo que se puede estar bebiendo y el apodo de cada uno (según su mote, sin tildes ni espacios).
   const BEBS = [["cubata", "normal", "🍹", "Cubata"], ["cerveza", "cana", "🍺", "Cerveza"], ["vino", "copa", "🍷", "Vino"], ["otro", "chupito", "🥃", "Chupito"], ["otro", "otra", "🥂", "Otra cosa"], ["otro", "sin", "🧃", "Sin alcohol"]];
   const APODOS = [
@@ -43,6 +42,7 @@
   const pts = n => (Math.round(2 * n) / 2).toLocaleString("es-ES");
   const rnd = (a, b) => a + Math.random() * (b - a);
   const limpio = s => (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
+  const fecha = d => new Date(d.getTime() - H6).toLocaleDateString("es-ES", { day: "numeric", month: "long" }); // «14 de agosto»
   const puntos = n => pts(n) + (n === 1 ? " punto" : " puntos");
   const params = new URLSearchParams(location.search);
   const sinClaves = typeof SUPABASE_URL === "undefined";
@@ -119,7 +119,7 @@
       g.fillStyle = gr; g.fillRect(0, 0, 480, 480);
       g.textAlign = "center"; g.font = "190px serif"; g.fillText(["🍻", "🍹", "🎉", "🍷", "🥳", "🍺", "🥃", "💃", "🥂", "🕺"][i % 10], 240, 290);
       g.font = "800 34px Inter,system-ui,sans-serif"; g.fillStyle = "#fff"; g.fillText("Foto de prueba " + (i + 1), 240, 420);
-      fotos.push({ u: c.toDataURL("image/jpeg", 0.7), mes: MESES[Math.min(11, Math.floor((i * 12) / NFOTOS))] });
+      fotos.push({ u: c.toDataURL("image/jpeg", 0.7), fecha: fecha(new Date(YEAR, Math.floor((i * 12) / NFOTOS), 3 + ((i * 7) % 25), 23)) });
     }
     return calcular(todos, "yo", { mote, fotos, horas: 8300, ptsCubata: 4 });
   }
@@ -187,12 +187,12 @@
   async function misFotos(sb, filas) {
     try {
       const ruta = u => { const i = u.indexOf("/storage/v1/object/public/fotos/"); return i < 0 ? null : decodeURIComponent(u.slice(i + 32).split("?")[0]); };
-      let con = filas.map(f => ({ r: ruta(f.foto_url), mes: MESES[new Date(new Date(f.creado).getTime() - H6).getMonth()] })).filter(f => f.r && !/\.(mp4|mov|webm)$/i.test(f.r));
+      let con = filas.map(f => ({ r: ruta(f.foto_url), fecha: fecha(new Date(f.creado)) })).filter(f => f.r && !/\.(mp4|mov|webm)$/i.test(f.r));
       if (con.length > NFOTOS) con = Array.from({ length: NFOTOS }, (_, i) => con[Math.round((i * (con.length - 1)) / (NFOTOS - 1))]);
       if (!con.length) return [];
       const { data } = await sb.storage.from("fotos").createSignedUrls(con.map(f => f.r), 6 * 3600);
       const url = new Map((data || []).filter(d => d && d.signedUrl).map(d => [d.path, d.signedUrl]));
-      return con.filter(f => url.has(f.r)).map(f => ({ u: url.get(f.r), mes: f.mes }));
+      return con.filter(f => url.has(f.r)).map(f => ({ u: url.get(f.r), fecha: f.fecha }));
     } catch (e) { return []; }
   }
 
@@ -350,6 +350,7 @@
     img.onload = () => (img.hidden = false);
     img.onerror = () => { if (++k < FOTOS.length) img.src = FOTOS[k]; };
     img.src = FOTOS[0];
+    $("#cap5").textContent = "Al lío · " + YEAR;
     // tus fotos del año se van cargando ya, para que el pase no tenga esperas
     for (const ft of D.fotos) { const im = new Image(); im.onload = () => { ft.ok = true; }; im.src = ft.u; }
 
@@ -453,35 +454,42 @@
   }
   $("#gok").onclick = revelar;
 
-  // ---------- Pase rápido de tus fotos del año, antes de la foto de todos ----------
+  // ---------- Tus fotos del año: caen repartidas por toda la pantalla, unas sobre otras y con su fecha, ----------
+  // ---------- y al final queda en el centro, más grande, la foto de todos ----------
   let paseT = 0, paseN = 0;
   function pase() {
     clearTimeout(paseT);
-    const mio = ++paseN, h = $("#s5t"), im = $("#pase"), cap = $("#cap5");
+    const mio = ++paseN, s5 = $(".s5"), h = $("#s5t"), pila = $("#pila");
     const ok = D.fotos.filter(f => f.ok);
+    pila.textContent = "";
+    s5.classList.remove("fin");
     const fin = () => {
-      im.hidden = true;
-      cap.textContent = "Al lío · " + YEAR;
+      if (mio !== paseN) return;
+      s5.classList.add("fin");
       h.textContent = "";
       h.append("Por un ", el("em", null, YEAR + 1), " con mucha más bebida y rodeados de tus amigos");
       if (ok.length >= 3) { h.style.animation = "none"; void h.offsetWidth; h.style.animation = ""; }
     };
     durs[4] = 9000;
     if (ok.length < 3) return fin();
-    durs[4] += 900 + ok.length * PASO;
+    durs[4] += 700 + ok.length * PASO + 600;
     h.textContent = "Tu " + YEAR + " en fotos";
-    cap.textContent = "";
-    im.hidden = true;
+    // dos columnas y las filas que hagan falta, con algo de desorden; se barajan para que no caigan en fila
+    const nf = Math.ceil(ok.length / 2);
+    const huecos = ok.map((_, i) => ({ x: (i % 2 ? 72 : 28) + rnd(-8, 8), y: (nf > 1 ? 15 + (Math.floor(i / 2) * 68) / (nf - 1) : 50) + rnd(-4, 4), k: Math.random() })).sort((p, q) => p.k - q.k);
     let i = 0;
     const sig = () => {
       if (mio !== paseN) return;
-      if (i >= ok.length) return fin();
-      im.src = ok[i].u; im.hidden = false; cap.textContent = ok[i].mes;
-      im.classList.remove("zas"); void im.offsetWidth; im.classList.add("zas");
+      if (i >= ok.length) return (paseT = setTimeout(fin, 600));
+      const p = el("div", "pol"), im = new Image();
+      im.alt = ""; im.src = ok[i].u;
+      p.append(im, el("span", null, ok[i].fecha));
+      p.style.cssText = `left:${huecos[i].x}%;top:${huecos[i].y}%;--r:${rnd(-13, 13).toFixed(1)}deg`;
+      pila.append(p);
       i++;
       paseT = setTimeout(sig, PASO);
     };
-    paseT = setTimeout(sig, 900);
+    paseT = setTimeout(sig, 700);
   }
 
   // ---------- Reproducción ----------

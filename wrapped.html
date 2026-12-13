@@ -261,25 +261,33 @@ h1{font-size:calc(var(--u)*9.2);line-height:1.08;font-weight:800;letter-spacing:
 
 /* 5 · Brindis final */
 .s5{background:linear-gradient(160deg,#4A0A2B 0%,#C2185B 55%,#FF8A65 100%)}
-.s5 h1{font-size:calc(var(--u)*7.6);position:relative;z-index:2}
+.s5 h1{font-size:calc(var(--u)*7.6);position:relative;z-index:4;text-shadow:0 2px calc(var(--u)*4) rgba(60,0,25,.85),0 0 calc(var(--u)*1) rgba(60,0,25,.6)}
 .s5 h1 em{font-style:normal;color:#FFE066}
 .s5.on h1{animation:up .7s .3s both}
 .frame{position:relative;width:calc(var(--u)*66);margin-top:calc(var(--u)*9);padding:calc(var(--u)*3) calc(var(--u)*3) calc(var(--u)*11);background:#fff;border-radius:calc(var(--u)*1.2);box-shadow:0 calc(var(--u)*4) calc(var(--u)*10) rgba(60,0,25,.45);transform:rotate(-3deg);flex:none;z-index:2}
-.s5.on .frame{animation:frame .9s 1s cubic-bezier(.2,1.2,.4,1) both}
+.s5 h1{background:rgba(60,0,25,.5);padding:.35em .55em;border-radius:calc(var(--u)*4)}
+.s5:not(.fin) .next{visibility:hidden}
+.s5 .next{text-shadow:0 2px calc(var(--u)*3) rgba(60,0,25,.9)}
+.s5 .frame{opacity:0;width:calc(var(--u)*70)}
+.s5.fin .frame{animation:frame .9s .15s cubic-bezier(.2,1.2,.4,1) both}
 @keyframes frame{from{opacity:0;transform:translateY(calc(var(--u)*30)) rotate(9deg) scale(.8)}to{opacity:1;transform:rotate(-3deg)}}
 .photo{position:relative;width:100%;aspect-ratio:1;background:linear-gradient(135deg,#FFD1DC,#FFB199);display:grid;place-items:center;overflow:hidden;color:#B0325E;font-size:calc(var(--u)*3.6);font-weight:700;line-height:1.4}
 .photo span b{display:block;font-size:calc(var(--u)*13);font-weight:400}
 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .photo img[hidden]{display:none}
-.photo img.zas{animation:zas .22s ease-out both}
-@keyframes zas{from{opacity:.25;transform:scale(1.14) rotate(2deg)}to{opacity:1;transform:none}}
+.pila{position:absolute;inset:0;z-index:1;pointer-events:none;transition:filter .8s}
+.s5.fin .pila{filter:brightness(.72) saturate(.85)}
+.pol{position:absolute;width:calc(var(--u)*41);padding:calc(var(--u)*1.8) calc(var(--u)*1.8) 0;background:#fff;border-radius:calc(var(--u)*.8);box-shadow:0 calc(var(--u)*2) calc(var(--u)*6) rgba(60,0,25,.5);transform:translate(-50%,-50%) rotate(var(--r));animation:cae .38s cubic-bezier(.2,1.25,.4,1) both}
+.pol img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#f3d3dc}
+.pol span{display:block;padding:calc(var(--u)*1.1) 0 calc(var(--u)*1.5);color:#C2185B;font-weight:800;font-size:calc(var(--u)*3.3);letter-spacing:-.01em}
+@keyframes cae{from{opacity:0;transform:translate(-50%,-50%) rotate(calc(var(--r) + 16deg)) scale(1.6)}to{opacity:1;transform:translate(-50%,-50%) rotate(var(--r)) scale(1)}}
 .cap{position:absolute;left:0;right:0;bottom:calc(var(--u)*2.6);color:#C2185B;font-weight:800;font-size:calc(var(--u)*4.4);letter-spacing:-.01em}
 .hf{position:absolute;width:calc(var(--u)*var(--s));height:calc(var(--u)*var(--s));fill:#FF2D6F;filter:drop-shadow(0 2px 4px rgba(120,0,40,.4));animation:beat 1s var(--d,0s) ease-in-out infinite alternate}
 .hf.w{fill:#fff}.hf.p{fill:#FF8FB6}
 @keyframes beat{from{transform:rotate(var(--r,0deg)) scale(.88)}to{transform:rotate(var(--r,0deg)) scale(1.12)}}
 .fh{position:absolute;bottom:-8%;fill:rgba(255,255,255,.5);animation:rise linear infinite;pointer-events:none}
 .s5 .next{margin-top:calc(var(--u)*9);position:relative;z-index:3;opacity:0}
-.s5.on .next{animation:fade .6s 2.6s both,pulse 1.1s 3.2s ease-in-out infinite alternate}
+.s5.fin .next{animation:fade .6s 2.2s both,pulse 1.1s 2.8s ease-in-out infinite alternate}
 .acts{display:flex;gap:calc(var(--u)*2.5);position:relative;z-index:3}
 .acts a,.acts button{font:inherit;font-size:calc(var(--u)*3.9);font-weight:800;padding:.85em 1.25em;border-radius:99px;border:0;text-decoration:none;cursor:pointer;background:#fff;color:#C2185B}
 .acts button{background:rgba(255,255,255,.2);color:#fff}
@@ -414,9 +422,10 @@ h1{font-size:calc(var(--u)*9.2);line-height:1.08;font-weight:800;letter-spacing:
   </section>
 
   <section class="sc s5">
+    <div class="pila" id="pila"></div>
     <h1 id="s5t"></h1>
     <div class="frame">
-      <div class="photo"><span><b>📸</b>Aquí irá vuestra foto</span><img id="foto" alt="" hidden><img id="pase" alt="" hidden></div>
+      <div class="photo"><span><b>📸</b>Aquí irá vuestra foto</span><img id="foto" alt="" hidden></div>
       <div class="cap" id="cap5"></div>
       <svg class="hf" style="--s:15;--r:-18deg;top:-7%;left:-9%"><use href="#heart"/></svg>
       <svg class="hf p" style="--s:9;--r:14deg;--d:.3s;top:-5%;left:14%"><use href="#heart"/></svg>

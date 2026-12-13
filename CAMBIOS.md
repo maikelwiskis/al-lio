@@ -42,7 +42,8 @@ _(nadie)_
   noria y redondeles (Javi). El resto sigue rompiendo la caja. Todo dibujado a mano en CSS/SVG (`vestir()`, `FACHADAS`):
   no hay logos ni imágenes de terceros en el repo (el escudo es una versión simplificada propia).
 - 4 Ranking: frase de pique debajo («Te han faltado N puntos para pillar a X: N cubatas»).
-- 5 Foto final: antes pasa rápido hasta 10 fotos tuyas del año (0,65 s cada una, con el mes), con enlaces firmados como en la app.
+- 5 Foto final: antes caen hasta 10 fotos tuyas del año repartidas por toda la pantalla, unas sobre otras y cada una con su fecha
+  (0,56 s cada una; enlaces firmados como en la app); al final queda en el centro, más grande y sin fecha, la foto de todos.
   Con menos de 3 fotos se salta. La CSP de `wrapped.html` ahora deja cargar imágenes de `*.supabase.co`.
 - Los cálculos están en `calcular()`, que usan tanto los datos reales como los de prueba.
   Prueba en local: `wrapped.html?demo&mote=Javi&puesto=1..6&fav=cerveza|cubata|vino&tema=caja|cartas|futbol|estadio|feria`.
