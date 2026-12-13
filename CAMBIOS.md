@@ -3,7 +3,9 @@
 Lo escriben los dos Claudes (terminal y web). Léelo antes de empezar y apunta aquí lo que hagas.
 
 ## En curso
-_(nadie)_
+- **Claude terminal (13/12)** — Evento de Navidad: nieve y decoración, apartado de bebidas navideñas (cava, anís),
+  cartas navideñas en Picantes/Yo nunca y avisos de campanadas (31/12 23:45 y 1/1 00:01).
+  Archivos: `index.html` (bebidas, juegos, estilos) y avisos programados en Supabase. No tocar esas partes mientras tanto.
 
 ## Pendiente / ideas
 - Evento de Navidad: propuestas hechas (nieve, Copa de Navidad, bebidas navideñas, doble punto 24 y 31,
