@@ -19,6 +19,15 @@ _(nadie)_
 
 ## Historial
 
+### 14/12/2026 — Claude terminal — Botones reorganizados: pota, juegos y calendario (`index.html`)
+- El usuario no encontraba el botón «He potado». Ahora está arriba a la derecha en Inicio (donde estaba el dado de Juegos),
+  con el emoji 🤮. Hace lo mismo que antes: pone `sin_puntos` en tus bebidas de las últimas 12 horas (las bebidas se quedan).
+- Ya **no se esconde** si no detecta la columna `sin_puntos`: sale siempre en Inicio. Si la columna no existiera en Supabase,
+  al pulsarlo saldría «No se pudieron borrar los puntos» (SQL: `alter table public.bebidas add column if not exists sin_puntos boolean not null default false;`).
+- Barra de abajo: «Calendario» sustituido por «Juegos» (mismo dado). Ya no existe `#gamesBtn` (queda su CSS, sin uso).
+- El calendario se abre desde el perfil (botón «Calendario», antes «Ver su calendario», `#pCal`): el tuyo, tocando tu inicial arriba.
+- Sin probar en el móvil: no hay `.env` en este ordenador, solo se ha comprobado que el script no tiene errores de sintaxis.
+
 ### 13/12/2026 — Claude terminal — Wrapped: retoques de medallas (`wrapped.js`)
 - Pablo P: la curva y el mojón más arriba. Panzón: ahora es un barril con corona, espuma y grifo (ya no una jarra).
 - marcos: sin torre. Javi: sin palmeras; fondo de ikurriña, cinta verde y roja y txapela en el coco.
