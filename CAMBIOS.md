@@ -19,6 +19,14 @@ _(nadie)_
 
 ## Historial
 
+### 15/12/2026 — Claude terminal — Medallas escondidas hasta terminarlas (`index.html`)
+- El usuario pidió despublicarlas: aún se están decidiendo la lista y los diseños. El código sigue en `index.html`, apagado con `MED_ON`:
+  no sale el medallero en el perfil ni la pantalla de logro. Solo se enciende en el móvil/navegador que abra la web una vez con `?medallas`
+  (guarda `allio_medallas=1` en `localStorage`), para que el usuario pueda probarlas. Para publicarlas a todos: poner `MED_ON` siempre a verdadero.
+- Estuvieron visibles para todos unos minutos: quien entrara ya tiene guardada la clave `allio_med_<id>` y no verá la pantalla «Estrenamos medallero»
+  al republicar (si se quiere que la vean, cambiar el nombre de esa clave).
+- El reinicio de puntos por año (botón «Año», desde el 1 de enero a las 00:00) **sigue publicado**.
+
 ### 15/12/2026 — Claude terminal — Medallero, pantalla de logro y puntos por año (`index.html`)
 - **Medallero** en el perfil (debajo de «Calendario»): 40 medallas en `MEDS` (al principio del script): `[id, emoji, nivel 1-5, nombre, condición, dato, umbral]`.
   Niveles: 1 bronce, 2 plata, 3 oro, 4 diamante, 5 especial (clases `.med.t1`…`.t5`). Se ven 8 y un botón «Ver todas las medallas».
