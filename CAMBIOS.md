@@ -3,7 +3,7 @@
 Lo escriben los dos Claudes (terminal y web). Léelo antes de empezar y apunta aquí lo que hagas.
 
 ## En curso
-_(nadie)_
+- Claude terminal (15/12): medallas con formas por nivel y por año, ranking por año con desplegable. Archivo: `index.html`. **En local, SIN publicar: el usuario no quiere que se publique hasta que revise los valores de las medallas. No subir `index.html` mientras tanto.**
 
 ## Pendiente / ideas
 - Canciones del wrapped: subidas (13/12) a Supabase > Storage > `canciones` las de Panzón gaseoso, Calvo Calvez, Javi,
