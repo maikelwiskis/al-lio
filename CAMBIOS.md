@@ -19,6 +19,10 @@ _(nadie)_
 
 ## Historial
 
+### 15/12/2026 — Claude terminal — La medalla «Póker» pasa de plata a oro (`index.html`)
+- En `MEDS`, la medalla `combo` (cubata, cerveza, vino y otro en la misma noche) pasa de nivel 2 a nivel 3. Nada más cambia.
+- Los amigos del usuario se quejan de que los números de las medallas son excesivos: puede que pida rebajar umbrales.
+
 ### 15/12/2026 — Claude terminal — Medallas publicadas para todos (`index.html`)
 - El usuario las probó con su cuenta y pidió abrirlas: `medOn()` devuelve siempre verdadero (ya no dependen del mote ni de `?medallas`; `MED_ON` queda sin uso).
 - En la ficha de una categoría, al tocar una de las «Conseguidas antes» sale debajo su nombre y por qué se tiene (`.medWhy`), sin cerrar la ficha.
