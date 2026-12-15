@@ -21,6 +21,8 @@ _(nadie)_
 
 ### 15/12/2026 — Claude terminal — La medalla «Póker» pasa de plata a oro (`index.html`)
 - En `MEDS`, la medalla `combo` (cubata, cerveza, vino y otro en la misma noche) pasa de nivel 2 a nivel 3. Nada más cambia.
+- La publicación falló dos veces seguidas con «No artifacts named github-pages» (el paquete sí estaba subido): añadida una espera de 20 s
+  antes de `deploy-pages` en `.github/workflows/publicar.yml`.
 - Los amigos del usuario se quejan de que los números de las medallas son excesivos: puede que pida rebajar umbrales.
 
 ### 15/12/2026 — Claude terminal — Medallas publicadas para todos (`index.html`)

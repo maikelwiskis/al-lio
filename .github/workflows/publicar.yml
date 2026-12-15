@@ -31,5 +31,8 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
+      # Espera: a veces deploy-pages busca el paquete antes de que GitHub lo tenga listo y falla
+      - name: Esperar a que el paquete esté listo
+        run: sleep 20
       - id: deployment
         uses: actions/deploy-pages@v4
