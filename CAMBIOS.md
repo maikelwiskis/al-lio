@@ -21,6 +21,7 @@ _(nadie)_
 
 ### 15/12/2026 — Claude terminal — Medallas publicadas para todos (`index.html`)
 - El usuario las probó con su cuenta y pidió abrirlas: `medOn()` devuelve siempre verdadero (ya no dependen del mote ni de `?medallas`; `MED_ON` queda sin uso).
+- En la ficha de una categoría, al tocar una de las «Conseguidas antes» sale debajo su nombre y por qué se tiene (`.medWhy`), sin cerrar la ficha.
 - Cada persona verá una vez por móvil la pantalla «Sois unos pesaos pero tenéis buenas ideas: estrenamos el medallero».
 - Comprobado en la app real con la cuenta del usuario: pantalla de estreno y medallero agrupado. Sin ver aún en real: la pantalla de «¡Logro conseguido!» al subir de medalla
   y el ranking por año (solo probado simulando la fecha de 2027).
