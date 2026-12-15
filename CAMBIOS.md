@@ -3,7 +3,7 @@
 Lo escriben los dos Claudes (terminal y web). Léelo antes de empezar y apunta aquí lo que hagas.
 
 ## En curso
-- Claude terminal (15/12): medallero en el perfil + pantalla de logro conseguido + puntos que se reinician cada 1 de enero. Archivo: `index.html` (perfil, ranking por puntos).
+_(nadie)_
 
 ## Pendiente / ideas
 - Canciones del wrapped: subidas (13/12) a Supabase > Storage > `canciones` las de Panzón gaseoso, Calvo Calvez, Javi,
@@ -18,6 +18,22 @@ Lo escriben los dos Claudes (terminal y web). Léelo antes de empezar y apunta a
   El usuario ha dicho (13/12) que de momento no lo quiere: no hacerlo hasta que lo pida.
 
 ## Historial
+
+### 15/12/2026 — Claude terminal — Medallero, pantalla de logro y puntos por año (`index.html`)
+- **Medallero** en el perfil (debajo de «Calendario»): 40 medallas en `MEDS` (al principio del script): `[id, emoji, nivel 1-5, nombre, condición, dato, umbral]`.
+  Niveles: 1 bronce, 2 plata, 3 oro, 4 diamante, 5 especial (clases `.med.t1`…`.t5`). Se ven 8 y un botón «Ver todas las medallas».
+  Tocando una medalla sale su ficha (si está bloqueada, «Llevas X de Y»).
+- **No hay tabla nueva en Supabase**: las medallas se calculan cada vez con el historial de bebidas (`medSt(mote)`): bebidas, puntos de toda la vida
+  con las reglas por defecto (no las de la liga), racha récord, noches, mejor noche, tipos, sitios, me gusta recibidos, puritos y especiales
+  (póker, búho 4-6 h, mañana 8-12 h, madrugada de Año Nuevo, haber potado).
+- **Pantalla de logro** (`#medOv`, semitransparente con la medalla en medio): `medChk()` compara las medallas ganadas con las ya vistas, guardadas en el móvil
+  (`localStorage`, clave `allio_med_<id de usuario>`). Se llama al cargar (`Et`), al apuntar una bebida y al potar. La primera vez en cada móvil no salen
+  todas de golpe: sale una sola pantalla «Estrenamos medallero». Para añadir o quitar medallas basta tocar `MEDS` (no cambiar los `id` existentes).
+- **Puntos por año**: en el ranking por puntos, «Siempre» pasa a llamarse «Año» y cuenta desde el 1 de enero a las 00:00 (`yr0()`); en el perfil,
+  «puntos en total» es ahora «puntos en <año>». No se borra nada: es solo desde cuándo se cuenta. Las bebidas y las medallas no se reinician.
+- En `prueba medallas/medallas.html` (solo local, en `.gitignore`) hay un catálogo con todas las medallas para que el usuario decida cuáles cambiar.
+- Probado con datos de prueba en el navegador (medallero, ficha y pantalla de logro). Sin probar en la app real: no hay `.env` en este ordenador.
+- Pendiente: el usuario va a revisar la lista y los diseños de las medallas.
 
 ### 14/12/2026 — Claude terminal — Botones reorganizados: pota, juegos y calendario (`index.html`)
 - El usuario no encontraba el botón «He potado». Ahora está arriba a la derecha en Inicio (donde estaba el dado de Juegos),
