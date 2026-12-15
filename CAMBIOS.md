@@ -19,6 +19,12 @@ _(nadie)_
 
 ## Historial
 
+### 15/12/2026 — Claude terminal — Medallas publicadas para todos (`index.html`)
+- El usuario las probó con su cuenta y pidió abrirlas: `medOn()` devuelve siempre verdadero (ya no dependen del mote ni de `?medallas`; `MED_ON` queda sin uso).
+- Cada persona verá una vez por móvil la pantalla «Sois unos pesaos pero tenéis buenas ideas: estrenamos el medallero».
+- Comprobado en la app real con la cuenta del usuario: pantalla de estreno y medallero agrupado. Sin ver aún en real: la pantalla de «¡Logro conseguido!» al subir de medalla
+  y el ranking por año (solo probado simulando la fecha de 2027).
+
 ### 15/12/2026 — Claude terminal — Medallas por niveles y por año, ranking por año (`index.html`) — publicado; medallas solo para la cuenta de prueba
 - **Niveles de medalla** (de menor a mayor), cada uno con su forma hecha con `clip-path`: 1 bronce (hexágono), 2 plata (círculo),
   3 oro (triángulo con las puntas planas), 4 diamante (diamante) y 5 leyenda (triángulo con alas; las alas son dos `<i class="wl">`/`wr`).
