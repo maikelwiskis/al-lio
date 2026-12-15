@@ -3,7 +3,7 @@
 Lo escriben los dos Claudes (terminal y web). Léelo antes de empezar y apunta aquí lo que hagas.
 
 ## En curso
-- Claude terminal (15/12): medallas con formas por nivel y por año, ranking por año con desplegable. Archivo: `index.html`. **En local, SIN publicar: el usuario no quiere que se publique hasta que revise los valores de las medallas. No subir `index.html` mientras tanto.**
+_(nadie)_
 
 ## Pendiente / ideas
 - Canciones del wrapped: subidas (13/12) a Supabase > Storage > `canciones` las de Panzón gaseoso, Calvo Calvez, Javi,
@@ -18,6 +18,27 @@ Lo escriben los dos Claudes (terminal y web). Léelo antes de empezar y apunta a
   El usuario ha dicho (13/12) que de momento no lo quiere: no hacerlo hasta que lo pida.
 
 ## Historial
+
+### 15/12/2026 — Claude terminal — Medallas por niveles y por año, ranking por año (`index.html`) — publicado; medallas solo para la cuenta de prueba
+- **Niveles de medalla** (de menor a mayor), cada uno con su forma hecha con `clip-path`: 1 bronce (hexágono), 2 plata (círculo),
+  3 oro (triángulo con las puntas planas), 4 diamante (diamante) y 5 leyenda (triángulo con alas; las alas son dos `<i class="wl">`/`wr`).
+  `medFill()` pinta una medalla; el borde y la cara son `::before`/`::after` de `.med`.
+- **Las medallas son por año**: `medSt()` solo cuenta lo del año en curso y lo ya visto se guarda en `allio_med_<año>_<id>`.
+  Texto de estreno: «Sois unos pesaos pero tenéis buenas ideas: estrenamos el medallero».
+- **Ranking por año**: bebidas, puntos y puritos empiezan de cero el 1 de enero a las 00:00 (Hoy/Semana/Mes nunca cuentan nada del año anterior).
+  «Siempre» sigue siendo desde siempre. Cuando haya datos de más de un año (o sea, desde 2027) aparecen solos un botón «Año» en los periodos y un
+  desplegable de año (`#rkYear`) en el sitio del cigarro, solo en Ranking; en Inicio sigue el cigarro. Con un año pasado elegido se ve ese año entero.
+  Funciones: `rkSet()` (calcula el tramo `rkA`–`rkB`), `rkIn()`, `rkVis()`, `rkMin()`. El ranking de rachas NO se ha tocado.
+- Las medallas solo se ven (`medOn()`) con la cuenta de mote «panzón gaseoso» (la del usuario, para probarlas) o abriendo la web con `?medallas`.
+  Para publicarlas a todos: que `medOn()` devuelva siempre verdadero. El ranking por año sí está publicado para todos.
+- «Barrica de roble» lleva un dibujo propio en vez de emoji (`MED_SVG.barrica`; en `MEDS` el emoji es `svg:barrica`).
+  (decidido por el usuario: las rachas no se reinician).
+- La lista de medallas (46) es la que dictó el usuario en `prueba medallas/tabla.txt` (nombres, niveles y valores suyos; emojis puestos por Claude).
+  Las de potar cuentan noches distintas con alguna bebida marcada `sin_puntos` (1, 10 y 25), no pulsaciones del botón.
+- El medallero agrupa por categoría (`medGr()`, una por dato: bebidas, puntos, rachas…, 18 en total): se ve la medalla más alta conseguida y «3/7».
+  Al tocarla (`medGrp()`): arriba la siguiente y lo que falta, en medio la actual con lo que llevas, y debajo las conseguidas antes.
+  En `prueba medallas/medallero-prueba.html` (solo local) hay un medallero de prueba con datos de mentira que se puede tocar.
+- Pendiente: que el usuario las pruebe con su cuenta y diga cuándo se abren a todos. Sin probar con cuenta real por Claude.
 
 ### 15/12/2026 — Claude terminal — Medallas escondidas hasta terminarlas (`index.html`)
 - El usuario pidió despublicarlas: aún se están decidiendo la lista y los diseños. El código sigue en `index.html`, apagado con `MED_ON`:
