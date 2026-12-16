@@ -34,5 +34,14 @@ jobs:
       # Espera: a veces deploy-pages busca el paquete antes de que GitHub lo tenga listo y falla
       - name: Esperar a que el paquete esté listo
         run: sleep 20
+      # El despliegue 577236b se quedó colgado en GitHub (16/12) y bloqueaba todos los siguientes: se cancela antes de desplegar.
+      # Si no existe o ya terminó, no pasa nada. Se puede quitar este paso cuando se vea que publica bien.
+      - name: Cancelar el despliegue atascado
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -s -o /dev/null -w '%{http_code}\n' -X POST -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/pages/deployments/577236b4939612a6b78a300404a8cabca919835a/cancel" || true
+          sleep 5
       - id: deployment
         uses: actions/deploy-pages@v4
