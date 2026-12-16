@@ -381,6 +381,28 @@ h1{font-size:calc(var(--u)*9.2);line-height:1.08;font-weight:800;letter-spacing:
 .s6 .ctl.sent{min-height:0;gap:calc(var(--u)*2.5)}
 .s6 .acts button.wide{background:#FFE066;color:#1E0A4A}
 .ok small{display:block;font-size:.6em;font-weight:600;opacity:.85;margin-top:.4em}
+/* Selector de medallas para la tarjeta final (se desliza de lado). Las medallas son las de la app. */
+.medsel{display:flex;gap:calc(var(--u)*1.6);width:calc(100% + var(--u)*14);margin:0 calc(var(--u)*-7);padding:0 calc(var(--u)*7);overflow-x:auto;scrollbar-width:none;touch-action:pan-x;flex:none}
+.medsel::-webkit-scrollbar{display:none}
+.medsel:empty{display:none}
+.medsel button:first-child{margin-left:auto}
+.medsel button:last-child{margin-right:auto}
+.medsel button{flex:none;width:calc(var(--u)*19);display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*1.2);padding:calc(var(--u)*1.6) calc(var(--u)*.6) calc(var(--u)*1.2);border:calc(var(--u)*.5) solid transparent;border-radius:calc(var(--u)*3.2);background:rgba(255,255,255,.13);color:#fff;font:inherit;cursor:pointer}
+.medsel button.on{background:rgba(255,224,102,.22);border-color:#FFE066}
+.medsel small{display:flex;align-items:center;justify-content:center;height:2.3em;overflow:hidden;font-size:calc(var(--u)*2.3);font-weight:700;line-height:1.15;text-wrap:balance}
+.med{--m1:#f4f6f9;--m2:#a9b0bb;--m3:#6b7280;--sh:circle(50%);--s:calc(var(--u)*11);position:relative;isolation:isolate;box-sizing:border-box;width:var(--s);height:var(--s);flex:none;display:grid;place-items:center;font-size:calc(var(--s)*.42);line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+.med::after,.med::before{content:"";position:absolute;z-index:-1;-webkit-clip-path:var(--sh);clip-path:var(--sh)}
+.med::before{inset:0;background:var(--m3)}
+.med::after{inset:7%;background:radial-gradient(circle at 36% 30%,rgba(255,255,255,.7) 0 7%,transparent 34%),linear-gradient(150deg,var(--m1),var(--m2))}
+.med.t1{--m1:#edc39a;--m2:#b0703a;--m3:#6e3f17;--sh:polygon(50% 0,94% 25%,94% 75%,50% 100%,6% 75%,6% 25%)}
+.med.t3{--m1:#fbe38a;--m2:#dba521;--m3:#8f6208;--sh:polygon(37% 3%,63% 3%,100% 77%,88% 97%,12% 97%,0 77%)}
+.med.t4{--m1:#d9f7ff;--m2:#5cb3f0;--m3:#2f55b8;--sh:polygon(24% 6%,76% 6%,100% 36%,50% 100%,0 36%);padding-bottom:calc(var(--s)*.16);font-size:calc(var(--s)*.36)}
+.med.t5{--m1:#ffd9a0;--m2:#e5484d;--m3:#7f1d1d;--sh:polygon(37% 3%,63% 3%,100% 77%,88% 97%,12% 97%,0 77%)}
+.med.t3,.med.t5{padding-top:calc(var(--s)*.24);font-size:calc(var(--s)*.32)}
+.med svg{display:block;width:1.25em;height:1.25em}
+.med i{position:absolute;z-index:-2;top:4%;width:54%;height:60%;background:linear-gradient(160deg,#fff8dc,#f0b93a 70%,#c98a12);-webkit-clip-path:polygon(100% 22%,72% 5%,34% 0,0 5%,15% 19%,3% 30%,22% 41%,12% 54%,36% 61%,30% 75%,60% 78%,100% 100%);clip-path:polygon(100% 22%,72% 5%,34% 0,0 5%,15% 19%,3% 30%,22% 41%,12% 54%,36% 61%,30% 75%,60% 78%,100% 100%)}
+.med i.wl{right:64%}
+.med i.wr{left:64%;transform:scaleX(-1)}
 
 /* Carga y avisos */
 .msg{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*5);padding:calc(var(--u)*10);text-align:center;background:#0E0E10;font-size:calc(var(--u)*4.6);font-weight:600;line-height:1.4}
@@ -538,7 +560,8 @@ h1{font-size:calc(var(--u)*9.2);line-height:1.08;font-weight:800;letter-spacing:
     </div>
     <canvas id="card"></canvas>
     <div class="ctl sent">
-      <p class="ok">¡Foto subida! 🥂<small>Y este es tu resumen del año</small></p>
+      <p class="ok">¡Foto subida! 🥂<small id="medQ">Y este es tu resumen del año</small></p>
+      <div class="medsel" id="meds"></div>
       <div class="acts"><button type="button" class="wide" id="share">Compartir mi resumen</button></div>
       <div class="acts"><button type="button" id="again">Ver otra vez</button><a href="./">Volver a Al lío</a></div>
     </div>

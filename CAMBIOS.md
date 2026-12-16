@@ -19,6 +19,21 @@ _(nadie)_
 
 ## Historial
 
+### 16/12/2026 — Claude terminal — Medallero en la tarjeta final del wrapped y cartas más picantes (`wrapped.js`, `wrapped.html`, `index.html`)
+- **Medallero en la tarjeta final del wrapped**: la tarjeta que se comparte lleva un bloque «MEDALLERO» con hasta tres medallas de la app.
+  Debajo de la tarjeta sale una fila deslizable (`#meds`) con todas las medallas conseguidas en el año, de más a menos nivel; salen marcadas las tres
+  mejores y cada uno toca para cambiar (al elegir una cuarta se quita la que más tiempo llevaba). La tarjeta se redibuja al momento.
+- La tarjeta se ha recolocado para que quepa todo: columna de 1000 de ancho, 30 de separación; foto algo más pequeña (480×600), datos, medallero,
+  tipo de borracho y sello.
+- **Ojo, lista duplicada**: `MEDS` y `MED_SVG` están copiados de `index.html` a `wrapped.js` (sin la descripción). Si se cambia una medalla
+  en la app (nombre, nivel, umbral), hay que cambiarla también en `wrapped.js`. `medStats()` es la copia de `medSt()` y `pintaMed()` pinta en
+  el lienzo las mismas formas y colores que el CSS `.med` (que también está copiado en `wrapped.html` para el selector).
+- Los datos de las medallas se piden aparte (`misMedallas()`: bebidas del año con `quien` = tu mote desde el 1 de enero a las 00:00, likes y puritos).
+  Si esa petición falla, el wrapped sigue y la tarjeta sale sin medallas. Con `?demo` son inventadas; `&sinmedallas` prueba el caso de no tener ninguna.
+- **Juegos**: reescritas, más guarras, las cartas de «Picantes» en los niveles Picante y +18 y las frases de «Yo nunca» en esos dos niveles
+  (lo pidió el usuario: las veía muy flojas). El nivel Suave y las de Navidad no se han tocado. Siguen sin emojis, como estaban.
+- Probado en local con `?demo` (selector y tarjeta). Mandada una prueba del wrapped solo a Panzón gaseoso.
+
 ### 15/12/2026 — Claude terminal — La medalla «Póker» pasa de plata a oro (`index.html`)
 - En `MEDS`, la medalla `combo` (cubata, cerveza, vino y otro en la misma noche) pasa de nivel 2 a nivel 3. Nada más cambia.
 - La publicación falló dos veces seguidas con «No artifacts named github-pages» (el paquete sí estaba subido): añadida una espera de 20 s

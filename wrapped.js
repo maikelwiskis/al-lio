@@ -114,6 +114,89 @@ ${m.sinAro ? "" : '<path d="M52 118a52 52 0 0 1 60-26" fill="none" stroke="#fff"
   addEventListener("resize", medir);
   medir();
 
+  // ---------- Medallero: las mismas medallas que la app ----------
+  // La lista está copiada de MEDS, en index.html: si allí cambia una medalla, hay que cambiarla también aquí.
+  // clave, emoji, nivel (1 bronce, 2 plata, 3 oro, 4 diamante, 5 leyenda), nombre, dato que mira y cuánto hace falta
+  const MEDS = [
+    ["b1","🍼",1,"La primera del año","beb",1], ["b25","🥂",1,"Calentando","beb",25], ["b100","💯",2,"El centenario","beb",100],
+    ["b200","🥴",3,"Doble centenario","beb",200], ["b350","🛢️",4,"El barril humano","beb",350], ["b500","🤵",4,"El favorito del bar","beb",500],
+    ["b1000","👑",5,"Leyenda del Al lío","beb",1000], ["p100","⭐",1,"Cien puntetes","pts",100], ["p250","🌟",2,"Sumando fuerte","pts",250],
+    ["p500","💪",3,"Vas con todo, ¿eh?","pts",500], ["p1000","⚠️",4,"Acho, ten cuidao","pts",1000], ["p2500","🏆",5,"El hígado de oro","pts",2500],
+    ["r3","🎉",1,"Un buen finde","racha",3], ["r7","📅",2,"Semana grande","racha",7], ["r15","🥵",4,"Quincena salvaje","racha",15],
+    ["r30","🫠",5,"Mes sin tregua","racha",30], ["n10","🌙",1,"Noctámbulo","noches",10], ["n25","🦉",2,"Rapaz nocturna","noches",25],
+    ["n50","🐒",3,"Mono nocturno","noches",50], ["n100","🧛",5,"El señor de la noche","noches",100], ["t5","🖐️",1,"La manita","top",5],
+    ["t10","✌️",2,"Doble dígito","top",10], ["t15","🤕",3,"Cuidado con la resaca mañana","top",15], ["t20","⚰️",4,"De esta no te levantas","top",20],
+    ["t40","💊",5,"Ni el espidifen te salva","top",40], ["ce150","🍺",2,"Cervecero","cer",150], ["ce400","🍻",3,"Maestro cervecero","cer",400],
+    ["cu150","🍹",2,"Cubatero","cub",150], ["cu300","🍸",3,"Rey del cubata","cub",300], ["vi150","🍷",2,"Sumiller","vin",150],
+    ["vi400","svg:barrica",3,"Barrica de roble","vin",400], ["ch250","🥃",2,"Chupitero","chu",250], ["ch400","😈",3,"El vicioso","chu",400],
+    ["sin1","🧃",1,"Conductor responsable","sin",1], ["l15","🧭",2,"Explorador","lug",15], ["l50","🗺️",3,"Trotamundos","lug",50],
+    ["k25","❤️",1,"Querido","likes",25], ["k100","😍",3,"Influencer","likes",100], ["pu100","🚬",2,"Chimenea","puro",100],
+    ["combo","🎰",3,"Póker","combo",1], ["buho","🦉",2,"Búho","buho",1], ["man","☀️",1,"A los buenos días","man",1],
+    ["uvas","🍇",3,"Campanadas","uvas",1], ["pota1","🤮",1,"Pobrecino","pota",1], ["pota10","🚽",2,"No lo tomes por costumbre","pota",10],
+    ["pota25","🪣",3,"Tienes que controlar más macho","pota",25],
+  ];
+  const MED_SVG = { barrica: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M17 5h30c7 15 7 39 0 54H17c-7-15-7-39 0-54z\" fill=\"#b9793a\" stroke=\"#5a3210\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M25 6c-3 16-3 36 0 52M39 6c3 16 3 36 0 52M32 6v52\" fill=\"none\" stroke=\"#8a5523\" stroke-width=\"1.6\"/><path d=\"M14.600 14h34.800M12.700 23h38.600M12.700 41h38.600M14.600 50h34.800\" stroke=\"#4a4f57\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"32\" cy=\"30\" r=\"3.200\" fill=\"#4a2608\"/><path d=\"M32 32.500c2 2.800 2.800 4 2.800 5.300a2.800 2.800 0 0 1-5.600 0c0-1.300.8-2.500 2.800-5.300z\" fill=\"#b0123f\"/></svg>" };
+  // Igual que medSt() en la app: con tus bebidas del año saca los datos que miran las medallas.
+  function medStats(filas, likes, puros) {
+    const st = { beb: 0, pts: 0, cub: 0, cer: 0, vin: 0, chu: 0, sin: 0, pota: 0, buho: 0, man: 0, uvas: 0, likes, top: 0, combo: 0, racha: 0, puro: puros };
+    const dias = new Map(), sitios = new Set();
+    for (const f of filas) {
+      const tipo = TIPOS.includes(f.tipo) ? f.tipo : "otro", variante = VARS[tipo].includes(f.variante) ? f.variante : VARS[tipo][0];
+      const n = Math.max(1, Math.min(20, parseInt(f.cantidad) || 1)), ts = new Date(f.creado).getTime(), d = new Date(ts), h = d.getHours();
+      st.beb += n;
+      st.pts += f.sin_puntos ? 0 : n * (PTS[tipo + "." + variante] || 0);
+      if (tipo === "cubata") st.cub += n;
+      if (tipo === "cerveza") st.cer += n;
+      if (tipo === "vino") st.vin += n;
+      if (tipo === "otro" && variante === "chupito") st.chu += n;
+      if (tipo === "otro" && variante === "sin") st.sin += n;
+      if (h >= 4 && h < 6) st.buho = 1;
+      if (h >= 7 && h < 10) st.man = 1;
+      if (!d.getMonth() && d.getDate() === 1 && h < 6) st.uvas = 1;
+      if (f.lugar) sitios.add(String(f.lugar).trim().toLowerCase());
+      const t = new Date(ts - H6), dia = Math.round(Date.UTC(t.getFullYear(), t.getMonth(), t.getDate()) / 864e5);
+      if (!dias.has(dia)) dias.set(dia, { n: 0, t: new Set(), p: 0 });
+      const reg = dias.get(dia);
+      reg.n += n; reg.t.add(tipo);
+      if (f.sin_puntos) reg.p = 1;
+    }
+    st.noches = dias.size; st.lug = sitios.size;
+    let seguidos = 0, previo = null;
+    for (const dia of [...dias.keys()].sort((p, q) => p - q)) {
+      const reg = dias.get(dia);
+      if (reg.n > st.top) st.top = reg.n;
+      if (reg.t.size === 4) st.combo = 1;
+      st.pota += reg.p;
+      seguidos = previo !== null && dia === previo + 1 ? seguidos + 1 : 1;
+      if (seguidos > st.racha) st.racha = seguidos;
+      previo = dia;
+    }
+    return st;
+  }
+  const medGanadas = st => MEDS.filter(x => st[x[4]] >= x[5]);
+  // Tus medallas del año. Si algo falla al pedir los datos, el wrapped sigue sin medallero (o con menos medallas).
+  async function misMedallas(sb, yo, mote) {
+    try {
+      const a = new Date(YEAR, 0, 1).toISOString(), b = new Date(YEAR + 1, 0, 1).toISOString();
+      let filas = [];
+      for (let i = 0; ; i += 1000) {
+        const q = sb.from("bebidas").select("*").gte("creado", a).lt("creado", b);
+        const { data, error } = await (mote ? q.eq("quien", mote) : q.eq("user_id", yo)).order("creado").order("id").range(i, i + 999);
+        if (error) throw error;
+        filas = filas.concat(data || []);
+        if (!data || data.length < 1000) break;
+      }
+      const cuenta = async q => { try { const { count, error } = await q; return error ? 0 : count || 0; } catch (e) { return 0; } };
+      const ids = filas.map(f => f.id), trozos = [];
+      for (let i = 0; i < ids.length; i += 100) trozos.push(ids.slice(i, i + 100));
+      const [puros, ...likes] = await Promise.all([
+        cuenta(sb.from("puritos").select("id", { count: "exact", head: true }).eq("user_id", yo).gte("creado", a).lt("creado", b)),
+        ...trozos.map(t => cuenta(sb.from("likes").select("bebida_id", { count: "exact", head: true }).in("bebida_id", t))),
+      ]);
+      return medGanadas(medStats(filas, likes.reduce((x, y) => x + y, 0), puros));
+    } catch (e) { console.error(e); return []; }
+  }
+
   // ---------- Datos ----------
   // Con la lista de gente (bebidas y puntos de cada uno) saca todo lo que enseña el wrapped de «yo».
   const porCat = u => Object.fromEntries(Object.keys(FAV).map(k => [k, (k.includes(".") ? u.v[k] : u.t[k]) || 0]));
@@ -139,7 +222,7 @@ ${m.sinAro ? "" : '<path d="M52 118a52 52 0 0 1 60-26" fill="none" stroke="#fff"
     return {
       total: mio.total, pos, n: gente.length, top: mio.total > 0 && pos === 1, fav, podio, titulo,
       grupo: todos.reduce((s, u) => s + u.total, 0), cada: mio.total ? x.horas / mio.total : 0,
-      mote: x.mote, ptsCubata: x.ptsCubata || 4, fotos: x.fotos || [],
+      mote: x.mote, ptsCubata: x.ptsCubata || 4, fotos: x.fotos || [], meds: x.meds || [],
       ranking: todos.filter(u => u.pts > 0).sort((a, b) => b.pts - a.pts).map(u => ({ nombre: u.nombre || "—", pts: u.pts, yo: u.id === yo })),
     };
   }
@@ -170,7 +253,11 @@ ${m.sinAro ? "" : '<path d="M52 118a52 52 0 0 1 60-26" fill="none" stroke="#fff"
       g.font = "800 34px Inter,system-ui,sans-serif"; g.fillStyle = "#fff"; g.fillText("Foto de prueba " + (i + 1), 240, 420);
       fotos.push({ u: c.toDataURL("image/jpeg", 0.7), fecha: fecha(new Date(YEAR, Math.floor((i * 12) / NFOTOS), 3 + ((i * 7) % 25), 23)) });
     }
-    return calcular(todos, "yo", { mote, fotos, horas: 8300, ptsCubata: 4 });
+    // medallas inventadas, a partir de las bebidas de mentira
+    const yo = todos[puesto - 1], c = k => yo.v[k] || 0;
+    const meds = medGanadas({ beb: yo.total, pts: yo.pts, cub: yo.t.cubata || 0, cer: yo.t.cerveza || 0, vin: yo.t.vino || 0, chu: c("otro.chupito"), sin: c("otro.sin"),
+      pota: 1, buho: 1, man: 0, uvas: 1, likes: 40, top: 12, combo: 1, racha: 8, puro: 0, noches: Math.round(yo.total / 6), lug: 18 });
+    return calcular(todos, "yo", { mote, fotos, horas: 8300, ptsCubata: 4, meds: params.has("sinmedallas") ? [] : meds });
   }
 
   async function cargar() {
@@ -206,6 +293,8 @@ ${m.sinAro ? "" : '<path d="M52 118a52 52 0 0 1 60-26" fill="none" stroke="#fff"
     try { reglasId = localStorage.getItem("allio_reglas"); } catch (e) {}
     const liga = ligas.find(x => x.id === reglasId) || ligas[0] || null;
     const reglas = { ...PTS, ...((liga && liga.puntos) || {}) };
+    const miMote = motes.get(yo) || (session.user.user_metadata && session.user.user_metadata.mote) || "";
+    const meds = misMedallas(sb, yo, miMote); // se piden a la vez que lo demás
 
     const por = new Map();
     for (const f of filas) {
@@ -225,7 +314,7 @@ ${m.sinAro ? "" : '<path d="M52 118a52 52 0 0 1 60-26" fill="none" stroke="#fff"
     MUSICA = await cancion;
     const ini = new Date(YEAR, 0, 1, 6).getTime(), fin = Math.min(Date.now(), new Date(YEAR + 1, 0, 1, 6).getTime());
     return calcular([...por.values()], yo, {
-      mote: motes.get(yo) || (session.user.user_metadata && session.user.user_metadata.mote) || "",
+      mote: miMote, meds: await meds,
       ptsCubata: reglas["cubata.normal"], horas: Math.max(1, (fin - ini) / 36e5),
       fotos: await misFotos(sb, filas.filter(f => f.user_id === yo && f.foto_url)),
     });
@@ -437,11 +526,35 @@ ${m.sinAro ? "" : '<path d="M52 118a52 52 0 0 1 60-26" fill="none" stroke="#fff"
       $("#bebs").append(bt);
     }
 
+    // medallero de la tarjeta final: tus medallas, de más a menos nivel; salen elegidas las tres mejores
+    medOrden = D.meds.map((x, i) => [x, i]).sort((p, q) => q[0][2] - p[0][2] || q[1] - p[1]).map(p => p[0]);
+    elegidas = medOrden.slice(0, 3);
+    for (const x of medOrden) {
+      const bt = el("button", elegidas.includes(x) ? "on" : ""), m = el("span", "med t" + x[2]);
+      bt.type = "button";
+      bt.setAttribute("aria-pressed", elegidas.includes(x));
+      if (x[1].startsWith("svg:")) m.innerHTML = MED_SVG[x[1].slice(4)]; else m.textContent = x[1];
+      if (x[2] === 5) m.append(el("i", "wl"), el("i", "wr"));
+      bt.append(m, el("small", null, x[3]));
+      bt.onclick = () => {
+        // como mucho tres: al elegir una cuarta, se cae la que más tiempo lleva elegida
+        if (elegidas.includes(x)) elegidas = elegidas.filter(y => y !== x);
+        else { elegidas.push(x); if (elegidas.length > 3) elegidas.shift(); }
+        [...$("#meds").children].forEach((b, i) => { const on = elegidas.includes(medOrden[i]); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+        tarjeta();
+      };
+      $("#meds").append(bt);
+    }
+    $("#medQ").textContent = medOrden.length > 3 ? "Elige las 3 medallas que salen en tu resumen" : medOrden.length ? "Este es tu resumen del año, con tus medallas" : "Y este es tu resumen del año";
+
     durs = [8200, 10000, 0, 1500 + filas.length * 280 + (pq ? 7500 : 5000), 10000, 9000, 0];
   }
 
   // ---------- La bebida favorita, vestida según el tema ----------
   let tema = "caja", med = { titulo: "", frase: "", img: null };
+  let medOrden = [], elegidas = []; // tus medallas de la app y las (hasta tres) que salen en la tarjeta final
+  const medImg = {};                // los dibujos propios (la barrica), para pintarlos en la tarjeta
+  for (const k in MED_SVG) { medImg[k] = new Image(); medImg[k].src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(MED_SVG[k]); }
 
   // ---------- Tu tipo de borracho: el profesor habla; un toque y deja la bola; otro toque y la bola se abre ----------
   let oakN = 0, oakT = 0, fase = 0, faseT = 0;
@@ -780,7 +893,49 @@ ${m.sinAro ? "" : '<path d="M52 118a52 52 0 0 1 60-26" fill="none" stroke="#fff"
       $("#send").textContent = "No se pudo · Reintentar";
     }
   };
+  // ---------- Medallas pintadas a mano en la tarjeta: mismas formas y colores que en la app ----------
+  const MCOL = { 1: ["#edc39a", "#b0703a", "#6e3f17"], 2: ["#f4f6f9", "#a9b0bb", "#6b7280"], 3: ["#fbe38a", "#dba521", "#8f6208"], 4: ["#d9f7ff", "#5cb3f0", "#2f55b8"], 5: ["#ffd9a0", "#e5484d", "#7f1d1d"] };
+  const TRI = [[37, 3], [63, 3], [100, 77], [88, 97], [12, 97], [0, 77]];
+  const MFORMA = { 1: [[50, 0], [94, 25], [94, 75], [50, 100], [6, 75], [6, 25]], 3: TRI, 4: [[24, 6], [76, 6], [100, 36], [50, 100], [0, 36]], 5: TRI };
+  const ALA = [[100, 22], [72, 5], [34, 0], [0, 5], [15, 19], [3, 30], [22, 41], [12, 54], [36, 61], [30, 75], [60, 78], [100, 100]];
+  // x es una medalla de MEDS; cx es el centro, y el borde de arriba y s el tamaño
+  function pintaMed(g, x, cx, y, s) {
+    const nv = x[2], col = MCOL[nv], x0 = cx - s / 2;
+    const poli = (pts, px, py, w, h, espejo) => { g.beginPath(); pts.forEach(([a, b], i) => g[i ? "lineTo" : "moveTo"](px + ((espejo ? 100 - a : a) / 100) * w, py + (b / 100) * h)); g.closePath(); };
+    const forma = (px, py, t) => { if (MFORMA[nv]) poli(MFORMA[nv], px, py, t, t); else { g.beginPath(); g.arc(px + t / 2, py + t / 2, t / 2, 0, Math.PI * 2); } };
+    g.save();
+    if (nv === 5) for (const der of [false, true]) {
+      const ax = der ? x0 + s * 0.64 : x0 - s * 0.18, ay = y + s * 0.04, aw = s * 0.54, ah = s * 0.6;
+      const ga = g.createLinearGradient(ax, ay, ax + aw * 0.4, ay + ah);
+      ga.addColorStop(0, "#fff8dc"); ga.addColorStop(0.7, "#f0b93a"); ga.addColorStop(1, "#c98a12");
+      g.fillStyle = ga; poli(ALA, ax, ay, aw, ah, der); g.fill();
+    }
+    g.shadowColor = "rgba(0,0,0,.35)"; g.shadowBlur = s * 0.08; g.shadowOffsetY = s * 0.04;
+    g.fillStyle = col[2]; forma(x0, y, s); g.fill();
+    g.shadowColor = "transparent"; g.shadowBlur = 0; g.shadowOffsetY = 0;
+    const m = s * 0.07, t = s - 2 * m, mx = x0 + m, my = y + m, c = t * 0.683;
+    const gl = g.createLinearGradient(mx + t / 2 - c * 0.5, my + t / 2 - c * 0.866, mx + t / 2 + c * 0.5, my + t / 2 + c * 0.866);
+    gl.addColorStop(0, col[0]); gl.addColorStop(1, col[1]);
+    g.fillStyle = gl; forma(mx, my, t); g.fill();
+    g.save(); g.clip();
+    const bx = mx + t * 0.36, by = my + t * 0.3, gb = g.createRadialGradient(bx, by, t * 0.066, bx, by, t * 0.32);
+    gb.addColorStop(0, "rgba(255,255,255,.7)"); gb.addColorStop(1, "rgba(255,255,255,0)");
+    g.fillStyle = gb; g.fillRect(mx, my, t, t);
+    g.restore();
+    // el dibujo: igual de grande y de descolocado que en la app según la forma
+    const tam = s * (nv === 4 ? 0.36 : nv === 3 || nv === 5 ? 0.32 : 0.42), ey = y + s / 2 + s * (nv === 4 ? -0.08 : nv === 3 || nv === 5 ? 0.12 : 0);
+    if (x[1].startsWith("svg:")) {
+      const im = medImg[x[1].slice(4)], d = tam * 1.25;
+      if (im && im.complete && im.naturalWidth) g.drawImage(im, cx - d / 2, ey - d / 2, d, d);
+    } else {
+      g.font = tam + "px " + "Inter,system-ui,sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#000";
+      g.fillText(x[1], cx, ey + tam * 0.06);
+    }
+    g.restore();
+  }
+
   // ---------- Tarjeta final: la foto del photocall con el resumen del año, para guardar o compartir ----------
+  // Todo va en una columna de 1000 de ancho (márgenes de 40) y con 30 de separación entre bloques.
   function tarjeta() {
     const c = $("#card"), g = c.getContext("2d"), W = 1080, H = 1920, F = "Inter,system-ui,sans-serif";
     c.width = W; c.height = H;
@@ -790,14 +945,14 @@ ${m.sinAro ? "" : '<path d="M52 118a52 52 0 0 1 60-26" fill="none" stroke="#fff"
     gr.addColorStop(0, "#12062E"); gr.addColorStop(0.5, "#5B1FA6"); gr.addColorStop(1, "#FF5C8A");
     g.fillStyle = gr; g.fillRect(0, 0, W, H);
     g.textAlign = "center"; g.textBaseline = "alphabetic";
-    g.fillStyle = "#FFE066"; g.font = "800 40px " + F; g.fillText("MI " + YEAR + " EN AL LÍO", W / 2, 112);
-    g.fillStyle = "#fff"; cabe(D.mote || "Al lío", 900, 92, 960); g.fillText(D.mote || "Al lío", W / 2, 212);
+    g.fillStyle = "#FFE066"; g.font = "800 38px " + F; g.fillText("MI " + YEAR + " EN AL LÍO", W / 2, 92);
+    g.fillStyle = "#fff"; cabe(D.mote || "Al lío", 900, 86, 960); g.fillText(D.mote || "Al lío", W / 2, 184);
     // la foto, como una polaroid un poco torcida
-    const fw = 600, fh = 750, fx = (W - fw) / 2, fy = 282;
+    const fw = 480, fh = 600, fx = (W - fw) / 2, fy = 250;
     g.save();
-    g.translate(W / 2, fy + fh / 2); g.rotate(-0.035); g.translate(-W / 2, -(fy + fh / 2));
-    g.shadowColor = "rgba(0,0,0,.45)"; g.shadowBlur = 40; g.shadowOffsetY = 16;
-    g.fillStyle = "#fff"; caja(fx - 22, fy - 22, fw + 44, fh + 44, 14); g.fill();
+    g.translate(W / 2, fy + fh / 2); g.rotate(-0.03); g.translate(-W / 2, -(fy + fh / 2));
+    g.shadowColor = "rgba(0,0,0,.45)"; g.shadowBlur = 36; g.shadowOffsetY = 14;
+    g.fillStyle = "#fff"; caja(fx - 20, fy - 20, fw + 40, fh + 40, 12); g.fill();
     g.shadowColor = "transparent";
     g.drawImage(lienzo, fx, fy, fw, fh);
     g.restore();
@@ -810,26 +965,37 @@ ${m.sinAro ? "" : '<path d="M52 118a52 52 0 0 1 60-26" fill="none" stroke="#fff"
       yo < 0 ? ["0", "puntos"] : [pts(D.ranking[yo].pts), "puntos · " + (yo + 1) + ".º"],
     ];
     datos.forEach(([v, t], i) => {
-      const x = 40 + (i % 2) * 520, y = 1110 + Math.floor(i / 2) * 200;
-      g.fillStyle = "rgba(255,255,255,.15)"; caja(x, y, 480, 176, 30); g.fill();
-      g.fillStyle = "#fff"; cabe(v, 900, 78, 430); g.fillText(v, x + 240, y + 92);
-      g.fillStyle = "rgba(255,255,255,.86)"; g.font = "600 32px " + F; g.fillText(t, x + 240, y + 144);
+      const x = 40 + (i % 2) * 515, y = 910 + Math.floor(i / 2) * 180;
+      g.fillStyle = "rgba(255,255,255,.15)"; caja(x, y, 485, 150, 30); g.fill();
+      g.fillStyle = "#fff"; cabe(v, 900, 68, 430); g.fillText(v, x + 242, y + 82);
+      g.fillStyle = "rgba(255,255,255,.86)"; g.font = "600 29px " + F; g.fillText(t, x + 242, y + 125);
     });
-    // la medalla
-    g.fillStyle = "#FFE066"; caja(40, 1530, 1000, 186, 36); g.fill();
+    // el medallero: hasta tres medallas de la app, las que hayas elegido
+    g.fillStyle = "rgba(255,255,255,.15)"; caja(40, 1270, 1000, 270, 30); g.fill();
+    g.fillStyle = "#FFE066"; g.font = "800 30px " + F; g.fillText("MEDALLERO", W / 2, 1320);
+    const ms = medOrden.filter(x => elegidas.includes(x));
+    ms.forEach((x, i) => {
+      const cx = W / 2 + (i - (ms.length - 1) / 2) * 320;
+      pintaMed(g, x, cx, 1342, 128);
+      g.textAlign = "center"; g.textBaseline = "alphabetic";
+      g.fillStyle = "#fff"; cabe(x[3], 700, 30, 296); g.fillText(x[3], cx, 1513);
+    });
+    if (!ms.length) { g.fillStyle = "rgba(255,255,255,.86)"; g.font = "600 34px " + F; g.fillText(medOrden.length ? "Sin medallas elegidas" : "Este año, ni una medalla. Qué formal.", W / 2, 1430); }
+    // tu tipo de borracho
+    g.fillStyle = "#FFE066"; caja(40, 1570, 1000, 170, 36); g.fill();
     g.fillStyle = "#1E0A4A"; g.textAlign = "left";
     const hay = med.img && med.img.complete && med.img.naturalWidth;
-    if (hay) g.drawImage(med.img, 58, 1506, 190, 228);
-    const tx = hay ? 268 : 80, tw = 1000 - (tx - 40) - 36;
-    g.font = "700 30px " + F; g.fillText("TIPO DE BORRACHO", tx, 1600);
-    cabe(med.titulo, 900, 58, tw); g.fillText(med.titulo, tx, 1668);
+    if (hay) g.drawImage(med.img, 60, 1550, 170, 204);
+    const tx = hay ? 256 : 80, tw = 1000 - (tx - 40) - 36;
+    g.font = "700 28px " + F; g.fillText("TIPO DE BORRACHO", tx, 1634);
+    cabe(med.titulo, 900, 56, tw); g.fillText(med.titulo, tx, 1700);
     // el sello
     g.textAlign = "center";
-    g.save(); g.translate(W / 2, 1810); g.rotate(-0.05);
-    const s = (D.sello || "").toUpperCase(); cabe(s, 900, 54, 860);
+    g.save(); g.translate(W / 2, 1830); g.rotate(-0.04);
+    const s = (D.sello || "").toUpperCase(); cabe(s, 900, 50, 860);
     const sw = g.measureText(s).width + 80;
-    g.strokeStyle = "#FFE066"; g.lineWidth = 7; caja(-sw / 2, -52, sw, 96, 22); g.stroke();
-    g.fillStyle = "#FFE066"; g.fillText(s, 0, 16);
+    g.strokeStyle = "#FFE066"; g.lineWidth = 7; caja(-sw / 2, -50, sw, 90, 22); g.stroke();
+    g.fillStyle = "#FFE066"; g.fillText(s, 0, 13);
     g.restore();
   }
   $("#share").onclick = async () => {
@@ -852,7 +1018,7 @@ ${m.sinAro ? "" : '<path d="M52 118a52 52 0 0 1 60-26" fill="none" stroke="#fff"
 
   // ---------- Controles: tocar a la derecha avanza, a la izquierda vuelve ----------
   app.addEventListener("pointerup", e => {
-    if (cur < 0 || e.target.closest("a,button,input")) return;
+    if (cur < 0 || e.target.closest("a,button,input,#meds")) return;
     if (cur === 1 && !adivinado) return; // primero hay que apostar
     if (cur === 2 && !roto) return golpe(e.clientX, e.clientY);
     if (cur === 4 && fase < 3) return tocaProfe();
