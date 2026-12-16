@@ -32,7 +32,11 @@ _(nadie)_
   Si esa petición falla, el wrapped sigue y la tarjeta sale sin medallas. Con `?demo` son inventadas; `&sinmedallas` prueba el caso de no tener ninguna.
 - **Juegos**: reescritas, más guarras, las cartas de «Picantes» en los niveles Picante y +18 y las frases de «Yo nunca» en esos dos niveles
   (lo pidió el usuario: las veía muy flojas). El nivel Suave y las de Navidad no se han tocado. Siguen sin emojis, como estaban.
-- Probado en local con `?demo` (selector y tarjeta). Mandada una prueba del wrapped solo a Panzón gaseoso.
+- Probado en local con `?demo` (selector y tarjeta). Sin probar con datos reales.
+- **PENDIENTE: no está publicado.** El despliegue de Pages de `577236b` se quedó colgado en GitHub y todos los siguientes fallan con
+  «in progress deployment. Please cancel 577236b» (ya consta como `deployment_cancelled`, pero sigue bloqueando). La web sirve aún la versión `7a394fc`.
+  Hay que relanzar la publicación más tarde (commit vacío + push). El código y el montaje están bien.
+- **PENDIENTE: mandar la prueba del wrapped solo a Panzón gaseoso** (lo pidió el usuario); se hará cuando esté publicado.
 
 ### 15/12/2026 — Claude terminal — La medalla «Póker» pasa de plata a oro (`index.html`)
 - En `MEDS`, la medalla `combo` (cubata, cerveza, vino y otro en la misma noche) pasa de nivel 2 a nivel 3. Nada más cambia.
