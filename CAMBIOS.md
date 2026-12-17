@@ -19,6 +19,12 @@ _(nadie)_
 
 ## Historial
 
+### 17/12/2026 — Claude terminal — Quiniela: marcador en directo (`index.html`)
+- Mientras la quiniela está en juego (viernes 10:00 a lunes 10:00) la pantalla enseña «Así va por el momento»: quién lleva más bebidas,
+  quién más puntos, qué se bebe más, quién apuntó la primera y cuántas van entre todos. Se actualiza solo al llegar bebidas nuevas.
+  Entre el lunes a las 10:00 y las 12:00 el título pasa a «Así ha quedado». Los aciertos de cada uno siguen saliendo el lunes a las 12:00.
+- Sin ver en real hasta el viernes 18/12 a las 10:00.
+
 ### 17/12/2026 — Claude terminal — El ganador de la quiniela suma 0,5 puntos (`index.html`)
 - `qnGan()` saca el ganador de cada quiniela terminada (lunes 12:00): el de más aciertos; si empatan, el que más bebió ese finde de entre
   los empatados; si siguen empatados, medio punto para cada uno. Sin aciertos o sin bebidas ese finde, no gana nadie.
