@@ -35,10 +35,13 @@ _(nadie)_
   solo se puede crear o cambiar la propia entre el jueves 18:00 y el viernes 10:00.
 - Comprobado en la web real con la cuenta del usuario: la quiniela sale abierta con los cinco de La cabaña, se puede marcar, y el botón «Ligas»
   del perfil abre las ligas. No se ha guardado ninguna apuesta de prueba.
-- **Pendiente — aviso del viernes a las 09:30** («¿Aún no has jugado la quiniela de la semana? Apuesta ya cojones!», solo a los de La cabaña
-  que no hayan apostado): hay que añadir la clave `quiniela` a la tabla `CAMPANADAS` de la función edge `wrapped` y pulsar «Deploy updates»,
-  y después crear la función SQL y la tarea pg_cron. **No programar la tarea antes de publicar la función**: con una clave que no conoce,
-  `wrapped` mandaría el aviso del wrapped. La publicación quedó sin hacer (el modo automático la bloqueó; falta el visto bueno del usuario).
+- **Aviso del viernes a las 09:30** («¿Aún no has jugado la quiniela de la semana? Apuesta ya cojones!»), solo Supabase:
+  - Función edge `wrapped`: nueva clave `quiniela` en la tabla `CAMPANADAS` (publicada el 17/12).
+  - Función SQL `public.avisar_quiniela()`: manda ese aviso (con `avisar_wrapped(mote, 'quiniela')`) a los miembros de La cabaña que no tengan
+    apuesta de ese viernes. Solo hace algo los viernes entre las 09:25 y las 10:00, hora peninsular; fuera de eso devuelve 0.
+  - Tarea pg_cron `quiniela-aviso`, `30 7,8 * * 5` (UTC; dos horas por el cambio de hora, la función descarta la que no toca). No se borra sola.
+    Para quitarla: `select cron.unschedule('quiniela-aviso');`
+  - Comprobado sin enviar: fuera de hora devuelve 0 y la lista de quién lo recibiría sale bien. Sin ver todavía un envío real (el primero, 18/12).
 
 ### 17/12/2026 — Claude terminal — Las medallas de puntos cuentan con la tabla de «La cabaña» (`index.html`, `wrapped.js`)
 - Lo pidió el usuario: las medallas de puntos ya no usan la tabla base de la app, sino la de la liga «La cabaña» para todo el mundo
