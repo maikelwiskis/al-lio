@@ -19,6 +19,16 @@ _(nadie)_
 
 ## Historial
 
+### 17/12/2026 — Claude terminal — Revisión: medalla de 250 puntos de Javi y botón «He potado» (sin cambios de código)
+- **Medallas de puntos**: `medSt()` (y `medStats()` en `wrapped.js`) cuentan los puntos con la tabla base de la app (`i`: cubata 4, pinta 3,
+  caña 2, chupito 2…), no con la tabla de la liga. Las dos ligas reales tienen la tabla más o menos a la mitad (cubata 2,5, caña 1…), así que
+  nadie ve en el ranking los puntos que cuentan las medallas. Comprobado con datos reales: Javi lleva 252 con la tabla base y 155,5 en su liga;
+  marco(s), Panzón y Calvo también tienen la de 250 sin llegar a 250 en liga. No se suman ligas: cada bebida cuenta una vez.
+  Propuesto al usuario dejar la tabla base y explicarlo en la medalla («puntos de medalla»); **sin decidir todavía, no tocar hasta que lo diga**.
+- **«He potado» no funciona**: en Supabase falta la columna `sin_puntos` de `bebidas` (un `select *` no la devuelve), así que el botón dice
+  «No se pudieron borrar los puntos» y las medallas de potar no se pueden conseguir. El código está bien. Se le ha dado al usuario el SQL:
+  `alter table public.bebidas add column if not exists sin_puntos boolean not null default false;` — pendiente de que lo pegue y de probarlo.
+
 ### 16/12/2026 — Claude terminal — Medallero en la tarjeta final del wrapped y cartas más picantes (`wrapped.js`, `wrapped.html`, `index.html`)
 - **Medallero en la tarjeta final del wrapped**: la tarjeta que se comparte lleva un bloque «MEDALLERO» con hasta tres medallas de la app.
   Debajo de la tarjeta sale una fila deslizable (`#meds`) con todas las medallas conseguidas en el año, de más a menos nivel; salen marcadas las tres
