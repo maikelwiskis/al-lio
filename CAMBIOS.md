@@ -19,12 +19,22 @@ _(nadie)_
 
 ## Historial
 
+### 17/12/2026 — Claude terminal — Las medallas de puntos cuentan con la tabla de «La cabaña» (`index.html`, `wrapped.js`)
+- Lo pidió el usuario: las medallas de puntos ya no usan la tabla base de la app, sino la de la liga «La cabaña» para todo el mundo
+  (cubata 2,5, cubata suave 1,5, caña 1, pinta 1,5, vino 1, chupito 1, sidra/vermut 0,5).
+- `index.html`: nueva `medRules()`; busca la liga por su id (`MED_LIGA`) y usa sus puntos actuales; si quien mira no ve esa liga, usa la copia
+  `MED_PTS`. `medSt()` suma con esas reglas. **Si La cabaña cambia sus puntos, conviene actualizar `MED_PTS`** (en `index.html` y en `wrapped.js`).
+- `wrapped.js`: lo mismo (`MED_LIGA`, `MED_PTS`; `misMedallas()` y `medStats()` reciben las reglas).
+- Las descripciones de las cinco medallas de puntos dicen ahora «(con los puntos de La cabaña)».
+- Consecuencia: Javi, Calvo Calvez, marco(s) y Panzón gaseoso pierden «Sumando fuerte» (250); con la tabla de La cabaña van de 155 a 244.
+  `medChk()` olvida las medallas de puntos «vistas» que ya no se tienen, para que al volver a ganarlas salga la pantalla de logro.
+
 ### 17/12/2026 — Claude terminal — Revisión: medalla de 250 puntos de Javi y botón «He potado» (sin cambios de código)
 - **Medallas de puntos**: `medSt()` (y `medStats()` en `wrapped.js`) cuentan los puntos con la tabla base de la app (`i`: cubata 4, pinta 3,
   caña 2, chupito 2…), no con la tabla de la liga. Las dos ligas reales tienen la tabla más o menos a la mitad (cubata 2,5, caña 1…), así que
   nadie ve en el ranking los puntos que cuentan las medallas. Comprobado con datos reales: Javi lleva 252 con la tabla base y 155,5 en su liga;
   marco(s), Panzón y Calvo también tienen la de 250 sin llegar a 250 en liga. No se suman ligas: cada bebida cuenta una vez.
-  Propuesto al usuario dejar la tabla base y explicarlo en la medalla («puntos de medalla»); **sin decidir todavía, no tocar hasta que lo diga**.
+  El usuario decidió que cuenten con la tabla de La cabaña (entrada de arriba).
 - **«He potado» no funciona**: en Supabase falta la columna `sin_puntos` de `bebidas` (un `select *` no la devuelve), así que el botón dice
   «No se pudieron borrar los puntos» y las medallas de potar no se pueden conseguir. El código está bien. Se le ha dado al usuario el SQL:
   `alter table public.bebidas add column if not exists sin_puntos boolean not null default false;` — pendiente de que lo pegue y de probarlo.

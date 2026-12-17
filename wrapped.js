@@ -136,15 +136,20 @@ ${m.sinAro ? "" : '<path d="M52 118a52 52 0 0 1 60-26" fill="none" stroke="#fff"
     ["pota25","🪣",3,"Tienes que controlar más macho","pota",25],
   ];
   const MED_SVG = { barrica: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M17 5h30c7 15 7 39 0 54H17c-7-15-7-39 0-54z\" fill=\"#b9793a\" stroke=\"#5a3210\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M25 6c-3 16-3 36 0 52M39 6c3 16 3 36 0 52M32 6v52\" fill=\"none\" stroke=\"#8a5523\" stroke-width=\"1.6\"/><path d=\"M14.600 14h34.800M12.700 23h38.600M12.700 41h38.600M14.600 50h34.800\" stroke=\"#4a4f57\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"32\" cy=\"30\" r=\"3.200\" fill=\"#4a2608\"/><path d=\"M32 32.500c2 2.800 2.800 4 2.800 5.300a2.800 2.800 0 0 1-5.600 0c0-1.300.8-2.500 2.800-5.300z\" fill=\"#b0123f\"/></svg>" };
+  // Los puntos de las medallas se cuentan siempre con la tabla de la liga «La cabaña» (igual que medRules() en index.html).
+  // MED_PTS es una copia por si quien mira no ve esa liga.
+  const MED_LIGA = "4ef67c8a-40f6-4961-b301-c3307614a9c5";
+  const MED_PTS = { "cubata.normal": 2.5, "cubata.suave": 1.5, "cerveza.cana": 1, "cerveza.pinta": 1.5, "vino.copa": 1, "otro.chupito": 1, "otro.otra": 0.5, "otro.sin": 0 };
   // Igual que medSt() en la app: con tus bebidas del año saca los datos que miran las medallas.
-  function medStats(filas, likes, puros) {
+  function medStats(filas, likes, puros, reglas) {
+    reglas = { ...PTS, ...(reglas || MED_PTS) };
     const st = { beb: 0, pts: 0, cub: 0, cer: 0, vin: 0, chu: 0, sin: 0, pota: 0, buho: 0, man: 0, uvas: 0, likes, top: 0, combo: 0, racha: 0, puro: puros };
     const dias = new Map(), sitios = new Set();
     for (const f of filas) {
       const tipo = TIPOS.includes(f.tipo) ? f.tipo : "otro", variante = VARS[tipo].includes(f.variante) ? f.variante : VARS[tipo][0];
       const n = Math.max(1, Math.min(20, parseInt(f.cantidad) || 1)), ts = new Date(f.creado).getTime(), d = new Date(ts), h = d.getHours();
       st.beb += n;
-      st.pts += f.sin_puntos ? 0 : n * (PTS[tipo + "." + variante] || 0);
+      st.pts += f.sin_puntos ? 0 : n * (reglas[tipo + "." + variante] || 0);
       if (tipo === "cubata") st.cub += n;
       if (tipo === "cerveza") st.cer += n;
       if (tipo === "vino") st.vin += n;
@@ -175,7 +180,7 @@ ${m.sinAro ? "" : '<path d="M52 118a52 52 0 0 1 60-26" fill="none" stroke="#fff"
   }
   const medGanadas = st => MEDS.filter(x => st[x[4]] >= x[5]);
   // Tus medallas del año. Si algo falla al pedir los datos, el wrapped sigue sin medallero (o con menos medallas).
-  async function misMedallas(sb, yo, mote) {
+  async function misMedallas(sb, yo, mote, reglas) {
     try {
       const a = new Date(YEAR, 0, 1).toISOString(), b = new Date(YEAR + 1, 0, 1).toISOString();
       let filas = [];
@@ -193,7 +198,7 @@ ${m.sinAro ? "" : '<path d="M52 118a52 52 0 0 1 60-26" fill="none" stroke="#fff"
         cuenta(sb.from("puritos").select("id", { count: "exact", head: true }).eq("user_id", yo).gte("creado", a).lt("creado", b)),
         ...trozos.map(t => cuenta(sb.from("likes").select("bebida_id", { count: "exact", head: true }).in("bebida_id", t))),
       ]);
-      return medGanadas(medStats(filas, likes.reduce((x, y) => x + y, 0), puros));
+      return medGanadas(medStats(filas, likes.reduce((x, y) => x + y, 0), puros, reglas));
     } catch (e) { console.error(e); return []; }
   }
 
@@ -294,7 +299,7 @@ ${m.sinAro ? "" : '<path d="M52 118a52 52 0 0 1 60-26" fill="none" stroke="#fff"
     const liga = ligas.find(x => x.id === reglasId) || ligas[0] || null;
     const reglas = { ...PTS, ...((liga && liga.puntos) || {}) };
     const miMote = motes.get(yo) || (session.user.user_metadata && session.user.user_metadata.mote) || "";
-    const meds = misMedallas(sb, yo, miMote); // se piden a la vez que lo demás
+    const meds = misMedallas(sb, yo, miMote, (ligas.find(x => x.id === MED_LIGA) || {}).puntos); // se piden a la vez que lo demás
 
     const por = new Map();
     for (const f of filas) {
