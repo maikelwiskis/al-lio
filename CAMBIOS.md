@@ -19,6 +19,10 @@ _(nadie)_
 
 ## Historial
 
+### 17/12/2026 — Claude terminal — Ruleta: al girar ya no se mueve la pantalla (`index.html`)
+- La rueda es un cuadrado del 86 % del ancho que gira: al rotar, sus esquinas (transparentes) se salían de la pantalla y la página
+  se podía desplazar de lado. Arreglo: `#v-ruleta{overflow:hidden}`. No cambia nada más del juego.
+
 ### 17/12/2026 — Claude terminal — Resumen de anoche, La quiniela y Ligas dentro del perfil (`index.html` + Supabase)
 - **Resumen de anoche** (`nocheChk()`, se llama al terminar de cargar): si ayer (día de la app, corte a las 6:00) apuntaste 10 o más bebidas
   o 15 o más puntos (con las reglas de la liga que estés viendo), al entrar sale una pantalla (la de las medallas, modo `noche`) con una frase
