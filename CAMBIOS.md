@@ -3,7 +3,7 @@
 Lo escriben los dos Claudes (terminal y web). Léelo antes de empezar y apunta aquí lo que hagas.
 
 ## En curso
-- **Claude terminal (17/12)**: resumen de anoche al entrar, Ligas pasa a dentro del perfil y en su sitio va «La quiniela» del finde (tabla nueva en Supabase). Archivos: `index.html`.
+_(nadie)_
 
 ## Pendiente / ideas
 - Canciones del wrapped: subidas (13/12) a Supabase > Storage > `canciones` las de Panzón gaseoso, Calvo Calvez, Javi,
@@ -18,6 +18,27 @@ Lo escriben los dos Claudes (terminal y web). Léelo antes de empezar y apunta a
   El usuario ha dicho (13/12) que de momento no lo quiere: no hacerlo hasta que lo pida.
 
 ## Historial
+
+### 17/12/2026 — Claude terminal — Resumen de anoche, La quiniela y Ligas dentro del perfil (`index.html` + Supabase)
+- **Resumen de anoche** (`nocheChk()`, se llama al terminar de cargar): si ayer (día de la app, corte a las 6:00) apuntaste 10 o más bebidas
+  o 15 o más puntos (con las reglas de la liga que estés viendo), al entrar sale una pantalla (la de las medallas, modo `noche`) con una frase
+  al azar, lo que bebiste, puntos, hora de la última y el total del grupo. Frases en `NOCHE_M` (10 o más bebidas) y `NOCHE_P` (menos de 10 pero
+  15 puntos). Sale una vez por día y móvil (`allio_noche_<id>`). Sin ver en real todavía (hace falta una noche así).
+- **Ligas**: ya no está en la barra de abajo. Se entra desde tu perfil, botón «Ligas» al final (`#pLigas`). La pantalla es la misma.
+- **La quiniela** (pestaña nueva donde estaba Ligas, `#v-quiniela`, funciones `qn…`): **solo para la liga La cabaña** (`MED_LIGA`); los demás ven
+  un aviso y un botón a sus ligas. Calendario en `qnCal()`: se abre el jueves a las 18:00, se apuesta hasta el viernes a las 10:00, cuentan las
+  bebidas del viernes 10:00 al lunes 10:00 y los resultados salen el lunes a las 12:00 (hasta entonces solo se ven las apuestas).
+  Preguntas (`QN`): quién bebe más, quién suma más puntos (reglas de La cabaña), qué se bebe más, quién apunta la primera y cuántas caen
+  entre todos (`QN_TOT`). Los empates valen para todos los empatados. **No da puntos ni premio todavía** (el usuario lo añadirá más adelante).
+- **Supabase, tabla nueva `public.quinielas`** (ya creada): `user_id`, `jornada` (fecha del viernes), `picks` (jsonb), `creado`; clave
+  (`user_id`, `jornada`). Reglas: cada uno ve la suya; las de sus compañeros de liga solo desde el viernes a las 10:00 (hora peninsular);
+  solo se puede crear o cambiar la propia entre el jueves 18:00 y el viernes 10:00.
+- Comprobado en la web real con la cuenta del usuario: la quiniela sale abierta con los cinco de La cabaña, se puede marcar, y el botón «Ligas»
+  del perfil abre las ligas. No se ha guardado ninguna apuesta de prueba.
+- **Pendiente — aviso del viernes a las 09:30** («¿Aún no has jugado la quiniela de la semana? Apuesta ya cojones!», solo a los de La cabaña
+  que no hayan apostado): hay que añadir la clave `quiniela` a la tabla `CAMPANADAS` de la función edge `wrapped` y pulsar «Deploy updates»,
+  y después crear la función SQL y la tarea pg_cron. **No programar la tarea antes de publicar la función**: con una clave que no conoce,
+  `wrapped` mandaría el aviso del wrapped. La publicación quedó sin hacer (el modo automático la bloqueó; falta el visto bueno del usuario).
 
 ### 17/12/2026 — Claude terminal — Las medallas de puntos cuentan con la tabla de «La cabaña» (`index.html`, `wrapped.js`)
 - Lo pidió el usuario: las medallas de puntos ya no usan la tabla base de la app, sino la de la liga «La cabaña» para todo el mundo
