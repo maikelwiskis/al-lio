@@ -3,7 +3,7 @@
 Lo escriben los dos Claudes (terminal y web). Léelo antes de empezar y apunta aquí lo que hagas.
 
 ## En curso
-_(nadie)_
+- **Claude terminal (17/12)**: resumen de anoche al entrar, Ligas pasa a dentro del perfil y en su sitio va «La quiniela» del finde (tabla nueva en Supabase). Archivos: `index.html`.
 
 ## Pendiente / ideas
 - Canciones del wrapped: subidas (13/12) a Supabase > Storage > `canciones` las de Panzón gaseoso, Calvo Calvez, Javi,
