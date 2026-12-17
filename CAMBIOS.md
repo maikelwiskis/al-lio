@@ -25,7 +25,7 @@ _(nadie)_
 - `index.html`: nueva `medRules()`; busca la liga por su id (`MED_LIGA`) y usa sus puntos actuales; si quien mira no ve esa liga, usa la copia
   `MED_PTS`. `medSt()` suma con esas reglas. **Si La cabaña cambia sus puntos, conviene actualizar `MED_PTS`** (en `index.html` y en `wrapped.js`).
 - `wrapped.js`: lo mismo (`MED_LIGA`, `MED_PTS`; `misMedallas()` y `medStats()` reciben las reglas).
-- Las descripciones de las cinco medallas de puntos dicen ahora «(con los puntos de La cabaña)».
+- Las descripciones de las medallas no se han tocado (se añadió «(con los puntos de La cabaña)» y el usuario pidió quitarlo: no lo había pedido).
 - Consecuencia: Javi, Calvo Calvez, marco(s) y Panzón gaseoso pierden «Sumando fuerte» (250); con la tabla de La cabaña van de 155 a 244.
   `medChk()` olvida las medallas de puntos «vistas» que ya no se tienen, para que al volver a ganarlas salga la pantalla de logro.
 
@@ -37,7 +37,7 @@ _(nadie)_
   El usuario decidió que cuenten con la tabla de La cabaña (entrada de arriba).
 - **«He potado» no funciona**: en Supabase falta la columna `sin_puntos` de `bebidas` (un `select *` no la devuelve), así que el botón dice
   «No se pudieron borrar los puntos» y las medallas de potar no se pueden conseguir. El código está bien. Se le ha dado al usuario el SQL:
-  `alter table public.bebidas add column if not exists sin_puntos boolean not null default false;` — pendiente de que lo pegue y de probarlo.
+  `alter table public.bebidas add column if not exists sin_puntos boolean not null default false;` — **ejecutado el 17/12** en Supabase (la columna ya existe). Sin probar pulsando el botón.
 
 ### 16/12/2026 — Claude terminal — Medallero en la tarjeta final del wrapped y cartas más picantes (`wrapped.js`, `wrapped.html`, `index.html`)
 - **Medallero en la tarjeta final del wrapped**: la tarjeta que se comparte lleva un bloque «MEDALLERO» con hasta tres medallas de la app.
