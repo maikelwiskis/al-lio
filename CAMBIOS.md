@@ -19,6 +19,16 @@ _(nadie)_
 
 ## Historial
 
+### 17/12/2026 — Claude terminal — El ganador de la quiniela suma 0,5 puntos (`index.html`)
+- `qnGan()` saca el ganador de cada quiniela terminada (lunes 12:00): el de más aciertos; si empatan, el que más bebió ese finde de entre
+  los empatados; si siguen empatados, medio punto para cada uno. Sin aciertos o sin bebidas ese finde, no gana nadie.
+- El medio punto sale en el ranking de puntos con fecha del lunes a las 12:00, en «todas las ligas» y en La cabaña, y en el desglose de cada
+  uno como «Quiniela 0,5» junto a cubatas, cervezas, etc. También se suma a «puntos este mes» y «puntos en el año» del perfil (`qnPts()`).
+- No se guarda en Supabase: se calcula cada vez con las apuestas (`quinielas`, ahora se cargan todas las jornadas) y las bebidas.
+  Si alguien borra o cambia bebidas de un finde pasado, el ganador puede cambiar.
+- **No suma** para las medallas de puntos ni en el ranking del wrapped (`wrapped.js` no lo cuenta).
+- Probado con datos inventados (empate a aciertos resuelto por bebidas). Sin ver en real hasta el lunes 21/12 a las 12:00.
+
 ### 17/12/2026 — Claude terminal — Ruleta: al girar ya no se mueve la pantalla (`index.html`)
 - La rueda es un cuadrado del 86 % del ancho que gira: al rotar, sus esquinas (transparentes) se salían de la pantalla y la página
   se podía desplazar de lado. Arreglo: `#v-ruleta{overflow:hidden}`. No cambia nada más del juego.
