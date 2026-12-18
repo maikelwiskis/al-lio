@@ -24,6 +24,8 @@ _(nadie)_
   «La clasificación en vivo» con un punto rojo que parpadea (`.qnDot`), solo mientras está en juego. En el recuento sigue «Así ha quedado».
 - «Las apuestas» pasa a llamarse «Vuestras jugadas» y sale ordenada del 1 al 5 según los aciertos que lleva cada uno en ese momento;
   si empatan, va delante quien más haya bebido ese finde (misma regla que `qnGan()`). Se reordena sola al llegar bebidas.
+- Después: el título va en una franja roja pegada encima de la tabla, igual de ancha (`h2.qnTit`), con letra blanca y el punto en blanco.
+  También en «Así ha quedado» (sin punto).
 - Pendiente (propuesto al usuario, sin hacer): enseñar al lado cuántos aciertos lleva cada uno (p. ej. «2/5») y los ✓/✗ en directo.
 
 ### 17/12/2026 — Claude terminal — Quiniela: marcador en directo (`index.html`)
