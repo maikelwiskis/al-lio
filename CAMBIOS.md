@@ -3,9 +3,7 @@
 Lo escriben los dos Claudes (terminal y web). Léelo antes de empezar y apunta aquí lo que hagas.
 
 ## En curso
-- Claude terminal (18/12): nueva forma de apuntar bebida — al pulsar el «+» se abre la cámara dentro de la app (toque = foto,
-  mantener = vídeo) y luego se elige tipo y variante por pasos. Toca `index.html` (pantalla «nuevo»). Versión anterior guardada
-  en la etiqueta de git `antes-camara-directa`.
+_(nadie)_
 
 ## Pendiente / ideas
 - Canciones del wrapped: subidas (13/12) a Supabase > Storage > `canciones` las de Panzón gaseoso, Calvo Calvez, Javi,
@@ -20,6 +18,19 @@ Lo escriben los dos Claudes (terminal y web). Léelo antes de empezar y apunta a
   El usuario ha dicho (13/12) que de momento no lo quiere: no hacerlo hasta que lo pida.
 
 ## Historial
+
+### 18/12/2026 — Claude terminal — Apuntar bebida: cámara directa y por pasos (`index.html`) — EN PRUEBA
+- **En prueba**: el usuario lo va a probar en su móvil y decide si se queda. La versión de antes está en la etiqueta de git
+  `antes-camara-directa` (para volver: recuperar `index.html` de esa etiqueta).
+- Al pulsar el «+» se abre una cámara dentro de la app (`#cam`, funciones `cam…`, con `getUserMedia`): un toque hace foto, mantener
+  pulsado graba vídeo (máx. 10 s, se corta solo). Botones ✕ (cerrar, vuelve a Inicio) y ⟲ (cámara delantera/trasera).
+  El micrófono solo se pide al empezar a grabar un vídeo; si no se concede, el vídeo va sin sonido.
+- Después sale la vista previa y solo los tipos (y la fila de Navidad). Al elegir tipo aparecen variante, descripción, cantidad,
+  ubicación y el botón «¡Al lío!». Va con `data-step` en `section.add` (cam → tipo → resto) y CSS que oculta lo demás.
+  Tocar la vista previa vuelve a abrir la cámara para repetir.
+- Si el móvil no deja abrir la cámara así (sin permiso o sin soporte), sale el formulario de siempre con «Foto» y «Vídeo (10 s)».
+- La subida no cambia: la foto o el vídeo grabados pasan por el mismo código de antes (`Qt()` y el botón `#go`).
+- Sin probar en móviles reales (iPhone sobre todo). Probado en el Chrome del ordenador con una cámara simulada.
 
 ### 18/12/2026 — Claude terminal — Quiniela: clasificación en vivo y «Vuestras jugadas» (`index.html`)
 - El marcador en directo ahora es una tabla blanca con borde rojo (`.qnVivo`, blanca también en modo oscuro) y se titula
