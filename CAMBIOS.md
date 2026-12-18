@@ -19,6 +19,13 @@ _(nadie)_
 
 ## Historial
 
+### 18/12/2026 — Claude terminal — Quiniela: clasificación en vivo y «Vuestras jugadas» (`index.html`)
+- El marcador en directo ahora es una tabla blanca con borde rojo (`.qnVivo`, blanca también en modo oscuro) y se titula
+  «La clasificación en vivo» con un punto rojo que parpadea (`.qnDot`), solo mientras está en juego. En el recuento sigue «Así ha quedado».
+- «Las apuestas» pasa a llamarse «Vuestras jugadas» y sale ordenada del 1 al 5 según los aciertos que lleva cada uno en ese momento;
+  si empatan, va delante quien más haya bebido ese finde (misma regla que `qnGan()`). Se reordena sola al llegar bebidas.
+- Pendiente (propuesto al usuario, sin hacer): enseñar al lado cuántos aciertos lleva cada uno (p. ej. «2/5») y los ✓/✗ en directo.
+
 ### 17/12/2026 — Claude terminal — Quiniela: marcador en directo (`index.html`)
 - Mientras la quiniela está en juego (viernes 10:00 a lunes 10:00) la pantalla enseña «Así va por el momento»: quién lleva más bebidas,
   quién más puntos, qué se bebe más, quién apuntó la primera y cuántas van entre todos. Se actualiza solo al llegar bebidas nuevas.
