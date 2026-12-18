@@ -19,6 +19,12 @@ _(nadie)_
 
 ## Historial
 
+### 18/12/2026 — Claude terminal — Ranking: sin botón de purito y vasos nuevos (`index.html`)
+- En Ranking, arriba queda el desplegable de ligas y a su derecha el mapa (y el año si hay varios): el botón de apuntar purito
+  ya no sale ahí (`rkVis()`); sigue saliendo en Inicio, Calendario, Mapa y Colegas como antes.
+- El vaso (`#vasoArt`, función `vasoSkin()`): en «Bebidas» es una cerveza con capa de espuma con burbujas (`#foamB`); en «Puntos» es un
+  whisky-cola (líquido marrón oscuro) con tres hielos flotando (`#iceG`). Puritos y Rachas no cambian. Cuánto se llena no cambia.
+
 ### 18/12/2026 — Claude terminal — Apuntar bebida: cámara directa y por pasos (`index.html`)
 - **Definitivo**: el usuario lo probó en su móvil el 18/12 y ha dicho que se queda así. La versión de antes sigue en la etiqueta
   de git `antes-camara-directa`, por si hiciera falta consultarla.
