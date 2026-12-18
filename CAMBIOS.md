@@ -19,6 +19,17 @@ _(nadie)_
 
 ## Historial
 
+### 18/12/2026 — Claude terminal — Medallas: categorías nuevas y «La liga de los borrachos» (`index.html`, `wrapped.js`)
+- Cervecero, Cubatero, Sumiller y Chupitero pasan de plata a **oro**; la siguiente de cada una (Maestro cervecero, Rey del cubata,
+  Barrica de roble, El vicioso) pasa de oro a **diamante**. No cambian las cantidades.
+- Nuevas de **plata**, delante de esas: «Aprendiz de cervecero» (75 cervezas, `ce75`), «Aprendiz de cubatero» (60 cubatas, `cu60`),
+  «Aprendiz de sumiller» (75 vinos, `vi75`) y «Aprendiz de chupitero» (80 chupitos, `ch80`). Los nombres y emojis los puso Claude:
+  el usuario solo dio las cantidades y puede querer cambiarlos. A quien ya llegue a esas cantidades le salta el aviso al abrir la app.
+- Nueva medalla de oro para todos los de La cabaña: «La liga de los borrachos» (🚑, `liga1000`), al llegar a 1000 puntos entre todos
+  en el año (reglas de La cabaña, `st.liga` en `medSt()`, sin contar los medios puntos de la quiniela). Salta con el aviso normal de medalla.
+- `wrapped.js`: copiados los cambios de categoría y las cuatro de plata. **No** tiene «La liga de los borrachos»: el wrapped solo
+  carga las bebidas de cada uno. Pendiente si se quiere que salga también allí.
+
 ### 18/12/2026 — Claude terminal — Ranking: sin botón de purito y vasos nuevos (`index.html`)
 - En Ranking, arriba queda el desplegable de ligas y a su derecha el mapa (y el año si hay varios): el botón de apuntar purito
   ya no sale ahí (`rkVis()`); sigue saliendo en Inicio, Calendario, Mapa y Colegas como antes.

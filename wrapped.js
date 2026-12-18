@@ -126,14 +126,15 @@ ${m.sinAro ? "" : '<path d="M52 118a52 52 0 0 1 60-26" fill="none" stroke="#fff"
     ["r30","🫠",5,"Mes sin tregua","racha",30], ["n10","🌙",1,"Noctámbulo","noches",10], ["n25","🦉",2,"Rapaz nocturna","noches",25],
     ["n50","🐒",3,"Mono nocturno","noches",50], ["n100","🧛",5,"El señor de la noche","noches",100], ["t5","🖐️",1,"La manita","top",5],
     ["t10","✌️",2,"Doble dígito","top",10], ["t15","🤕",3,"Cuidado con la resaca mañana","top",15], ["t20","⚰️",4,"De esta no te levantas","top",20],
-    ["t40","💊",5,"Ni el espidifen te salva","top",40], ["ce150","🍺",2,"Cervecero","cer",150], ["ce400","🍻",3,"Maestro cervecero","cer",400],
-    ["cu150","🍹",2,"Cubatero","cub",150], ["cu300","🍸",3,"Rey del cubata","cub",300], ["vi150","🍷",2,"Sumiller","vin",150],
-    ["vi400","svg:barrica",3,"Barrica de roble","vin",400], ["ch250","🥃",2,"Chupitero","chu",250], ["ch400","😈",3,"El vicioso","chu",400],
+    ["t40","💊",5,"Ni el espidifen te salva","top",40], ["ce75","🌾",2,"Aprendiz de cervecero","cer",75], ["ce150","🍺",3,"Cervecero","cer",150], ["ce400","🍻",4,"Maestro cervecero","cer",400],
+    ["cu60","🧊",2,"Aprendiz de cubatero","cub",60], ["cu150","🍹",3,"Cubatero","cub",150], ["cu300","🍸",4,"Rey del cubata","cub",300], ["vi75","🍾",2,"Aprendiz de sumiller","vin",75], ["vi150","🍷",3,"Sumiller","vin",150],
+    ["vi400","svg:barrica",4,"Barrica de roble","vin",400], ["ch80","🍶",2,"Aprendiz de chupitero","chu",80], ["ch250","🥃",3,"Chupitero","chu",250], ["ch400","😈",4,"El vicioso","chu",400],
     ["sin1","🧃",1,"Conductor responsable","sin",1], ["l15","🧭",2,"Explorador","lug",15], ["l50","🗺️",3,"Trotamundos","lug",50],
     ["k25","❤️",1,"Querido","likes",25], ["k100","😍",3,"Influencer","likes",100], ["pu100","🚬",2,"Chimenea","puro",100],
     ["combo","🎰",3,"Póker","combo",1], ["buho","🦉",2,"Búho","buho",1], ["man","☀️",1,"A los buenos días","man",1],
     ["uvas","🍇",3,"Campanadas","uvas",1], ["pota1","🤮",1,"Pobrecino","pota",1], ["pota10","🚽",2,"No lo tomes por costumbre","pota",10],
     ["pota25","🪣",3,"Tienes que controlar más macho","pota",25],
+    // Falta «La liga de los borrachos» (liga1000, 1000 puntos entre todos): aquí solo se cargan tus bebidas, no las de la liga.
   ];
   const MED_SVG = { barrica: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M17 5h30c7 15 7 39 0 54H17c-7-15-7-39 0-54z\" fill=\"#b9793a\" stroke=\"#5a3210\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M25 6c-3 16-3 36 0 52M39 6c3 16 3 36 0 52M32 6v52\" fill=\"none\" stroke=\"#8a5523\" stroke-width=\"1.6\"/><path d=\"M14.600 14h34.800M12.700 23h38.600M12.700 41h38.600M14.600 50h34.800\" stroke=\"#4a4f57\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"32\" cy=\"30\" r=\"3.200\" fill=\"#4a2608\"/><path d=\"M32 32.500c2 2.800 2.800 4 2.800 5.300a2.800 2.800 0 0 1-5.600 0c0-1.300.8-2.500 2.800-5.300z\" fill=\"#b0123f\"/></svg>" };
   // Los puntos de las medallas se cuentan siempre con la tabla de la liga «La cabaña» (igual que medRules() en index.html).
