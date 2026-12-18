@@ -26,7 +26,8 @@ _(nadie)_
   si empatan, va delante quien más haya bebido ese finde (misma regla que `qnGan()`). Se reordena sola al llegar bebidas.
 - Después: el título va en una franja roja pegada encima de la tabla, igual de ancha (`h2.qnTit`), con letra blanca y el punto en blanco.
   También en «Así ha quedado» (sin punto).
-- Pendiente (propuesto al usuario, sin hacer): enseñar al lado cuántos aciertos lleva cada uno (p. ej. «2/5») y los ✓/✗ en directo.
+- Después: en «Vuestras jugadas», mientras está en juego o en recuento, las respuestas que van acertando salen en negrita (`.qnOk`).
+  Lo pidió el usuario en vez de enseñar «2/5» y ✓/✗ en directo (eso queda descartado).
 
 ### 17/12/2026 — Claude terminal — Quiniela: marcador en directo (`index.html`)
 - Mientras la quiniela está en juego (viernes 10:00 a lunes 10:00) la pantalla enseña «Así va por el momento»: quién lleva más bebidas,
