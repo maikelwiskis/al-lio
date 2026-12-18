@@ -22,7 +22,7 @@ _(nadie)_
 ### 18/12/2026 — Claude terminal — Fotos de perfil: verla en el perfil y cambiarla desde la app (`index.html`)
 - Al abrir el perfil de alguien, su foto sale arriba a la derecha, junto a «Volver» (`#pAv`, 56 px). Si no tiene foto, no sale nada.
 - Después (mismo día): la foto del perfil ya no va junto a «Volver»; va a la derecha del nombre y de los botones (`.pHead`, 92 px),
-  y al tocarla se abre en grande (`.avBig`; se cierra tocando).
+  y al tocarla se abre en grande (`#avBig`; se cierra tocando o con el botón de atrás del móvil: usa `ie()`/`ce()` como las demás hojas).
 - En tu propio perfil hay un botón «Cambiar foto» (`#editFoto`): eliges una imagen del móvil, se recorta al cuadrado del centro,
   se reduce a 400×400 y se sube a `perfiles/<tu id>.jpg`.
 - **SQL ya ejecutado** en Supabase el 18/12 (Claude terminal desde el Chrome del usuario, con su permiso). El botón «Cambiar foto»
