@@ -19,6 +19,17 @@ _(nadie)_
 
 ## Historial
 
+### 18/12/2026 — Claude terminal — Fotos de perfil: verla en el perfil y cambiarla desde la app (`index.html`) — A MEDIAS
+- Al abrir el perfil de alguien, su foto sale arriba a la derecha, junto a «Volver» (`#pAv`, 56 px). Si no tiene foto, no sale nada.
+- En tu propio perfil hay un botón «Cambiar foto» (`#editFoto`): eliges una imagen del móvil, se recorta al cuadrado del centro,
+  se reduce a 400×400 y se sube a `perfiles/<tu id>.jpg`.
+- **Falta en Supabase** (pendiente de que el usuario dé permiso; hasta entonces el botón dice «No se pudo cambiar la foto»):
+  `create policy "perfiles: subir la mia" on storage.objects for insert to authenticated with check (bucket_id = 'perfiles' and name = auth.uid()::text || '.jpg');`
+  `create policy "perfiles: cambiar la mia" on storage.objects for update to authenticated using (bucket_id = 'perfiles' and name = auth.uid()::text || '.jpg') with check (bucket_id = 'perfiles' and name = auth.uid()::text || '.jpg');`
+- **Falta también**: el usuario quiere que en las cinco fotos se vea el montaje entero, no solo la cara. Los recortes nuevos (400×400) están en
+  `Fotos perfil/para subir/`, pero al subirlos Supabase los guardó como `<id> (1).jpg` en vez de sustituir. Hay que borrar los diez
+  archivos del almacén y subir los cinco nuevos; pendiente de que el usuario confirme el borrado.
+
 ### 18/12/2026 — Claude terminal — Fotos de perfil (`index.html`)
 - Donde salía la inicial de cada uno (cabecera de cada foto en Inicio, lista de Colegas y botón de arriba a la derecha) sale su foto de
   perfil si la tiene; si no, la inicial como siempre. Funciones `avLoad()` (pide enlaces firmados de 24 h) y `avFill()`.
