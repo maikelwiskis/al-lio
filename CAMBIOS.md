@@ -19,6 +19,18 @@ _(nadie)_
 
 ## Historial
 
+### 18/12/2026 — Claude terminal — Fotos de perfil (`index.html`) — falta un paso del usuario en Supabase
+- Donde salía la inicial de cada uno (cabecera de cada foto en Inicio, lista de Colegas y botón de arriba a la derecha) sale su foto de
+  perfil si la tiene; si no, la inicial como siempre. Funciones `avLoad()` (pide enlaces firmados de 24 h) y `avFill()`.
+- Las fotos van en Supabase > Storage > almacén privado `perfiles`, un archivo `<id de usuario>.jpg` por persona (256×256).
+  Nadie sube desde la app: se suben a mano en el panel, como las canciones. **Nunca al repo** (es público y son fotos de gente).
+- **SQL que tiene que pegar el usuario** (Supabase > SQL Editor), aún sin confirmar que lo haya hecho:
+  `insert into storage.buckets (id,name,public,file_size_limit,allowed_mime_types) values ('perfiles','perfiles',false,1048576,array['image/jpeg']) on conflict (id) do nothing;`
+  `create policy "perfiles: leer con sesion" on storage.objects for select to authenticated using (bucket_id = 'perfiles');`
+- Preparadas las de Javi, Calvo Calvez, marco(s), Pablo P y Panzón gaseoso, recortadas a la cara, en el ordenador del usuario:
+  `Fotos perfil/para subir/` (carpeta en `.gitignore`). Para añadir otra: recortarla en cuadrado y subirla como `<id>.jpg`.
+- Hasta que el almacén exista y tenga las fotos, la app sigue enseñando las iniciales (no da error).
+
 ### 18/12/2026 — Claude terminal — Medallas: categorías nuevas y «La liga de los borrachos» (`index.html`, `wrapped.js`)
 - Cervecero, Cubatero, Sumiller y Chupitero pasan de plata a **oro**; la siguiente de cada una (Maestro cervecero, Rey del cubata,
   Barrica de roble, El vicioso) pasa de oro a **diamante**. No cambian las cantidades.
