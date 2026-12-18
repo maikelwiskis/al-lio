@@ -3,7 +3,9 @@
 Lo escriben los dos Claudes (terminal y web). Léelo antes de empezar y apunta aquí lo que hagas.
 
 ## En curso
-_(nadie)_
+- Claude terminal (18/12): nueva forma de apuntar bebida — al pulsar el «+» se abre la cámara dentro de la app (toque = foto,
+  mantener = vídeo) y luego se elige tipo y variante por pasos. Toca `index.html` (pantalla «nuevo»). Versión anterior guardada
+  en la etiqueta de git `antes-camara-directa`.
 
 ## Pendiente / ideas
 - Canciones del wrapped: subidas (13/12) a Supabase > Storage > `canciones` las de Panzón gaseoso, Calvo Calvez, Javi,
