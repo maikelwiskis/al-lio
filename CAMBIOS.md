@@ -25,7 +25,7 @@ _(nadie)_
 - Al pulsar el «+» se abre una cámara dentro de la app (`#cam`, funciones `cam…`, con `getUserMedia`): un toque hace foto, mantener
   pulsado graba vídeo (máx. 10 s, se corta solo). Botones ✕ (cerrar, vuelve a Inicio) y ⟲ (cámara delantera/trasera).
   El micrófono solo se pide al empezar a grabar un vídeo; si no se concede, el vídeo va sin sonido.
-- Después sale la vista previa y solo los tipos (y la fila de Navidad). Al elegir tipo aparecen variante, descripción, cantidad,
+- Después sale la vista previa arriba y, debajo, solo los tipos (y la fila de Navidad). Al elegir tipo aparecen variante, descripción, cantidad,
   ubicación y el botón «¡Al lío!». Va con `data-step` en `section.add` (cam → tipo → resto) y CSS que oculta lo demás.
   Tocar la vista previa vuelve a abrir la cámara para repetir.
 - Si el móvil no deja abrir la cámara así (sin permiso o sin soporte), sale el formulario de siempre con «Foto» y «Vídeo (10 s)».
