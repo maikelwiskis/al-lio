@@ -19,9 +19,9 @@ _(nadie)_
 
 ## Historial
 
-### 18/12/2026 — Claude terminal — Apuntar bebida: cámara directa y por pasos (`index.html`) — EN PRUEBA
-- **En prueba**: el usuario lo probó en su móvil el 18/12 y dice que funciona; aún no ha dicho que se quede definitivo. La versión de antes está en la etiqueta de git
-  `antes-camara-directa` (para volver: recuperar `index.html` de esa etiqueta).
+### 18/12/2026 — Claude terminal — Apuntar bebida: cámara directa y por pasos (`index.html`)
+- **Definitivo**: el usuario lo probó en su móvil el 18/12 y ha dicho que se queda así. La versión de antes sigue en la etiqueta
+  de git `antes-camara-directa`, por si hiciera falta consultarla.
 - Al pulsar el «+» se abre una cámara dentro de la app (`#cam`, funciones `cam…`, con `getUserMedia`): un toque hace foto, mantener
   pulsado graba vídeo (máx. 10 s, se corta solo). Botones ✕ (cerrar, vuelve a Inicio) y ⟲ (cámara delantera/trasera).
   El micrófono solo se pide al empezar a grabar un vídeo; si no se concede, el vídeo va sin sonido.
