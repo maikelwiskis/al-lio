@@ -20,7 +20,7 @@ _(nadie)_
 ## Historial
 
 ### 18/12/2026 — Claude terminal — Apuntar bebida: cámara directa y por pasos (`index.html`) — EN PRUEBA
-- **En prueba**: el usuario lo va a probar en su móvil y decide si se queda. La versión de antes está en la etiqueta de git
+- **En prueba**: el usuario lo probó en su móvil el 18/12 y dice que funciona; aún no ha dicho que se quede definitivo. La versión de antes está en la etiqueta de git
   `antes-camara-directa` (para volver: recuperar `index.html` de esa etiqueta).
 - Al pulsar el «+» se abre una cámara dentro de la app (`#cam`, funciones `cam…`, con `getUserMedia`): un toque hace foto, mantener
   pulsado graba vídeo (máx. 10 s, se corta solo). Botones ✕ (cerrar, vuelve a Inicio) y ⟲ (cámara delantera/trasera).
@@ -28,6 +28,8 @@ _(nadie)_
 - Después sale la vista previa arriba y, debajo, solo los tipos (y la fila de Navidad). Al elegir tipo aparecen variante, descripción, cantidad,
   ubicación y el botón «¡Al lío!». Va con `data-step` en `section.add` (cam → tipo → resto) y CSS que oculta lo demás.
   Tocar la vista previa vuelve a abrir la cámara para repetir.
+- Si sales de «Apuntar» sin enviar (atrás u otra pestaña), la foto o el vídeo se descartan (`camDrop()`): al volver a pulsar «+»
+  sale la cámara otra vez, no el borrador. Solo en el modo cámara; con el formulario de siempre se conserva como antes.
 - Si el móvil no deja abrir la cámara así (sin permiso o sin soporte), sale el formulario de siempre con «Foto» y «Vídeo (10 s)».
 - La subida no cambia: la foto o el vídeo grabados pasan por el mismo código de antes (`Qt()` y el botón `#go`).
 - Sin probar en móviles reales (iPhone sobre todo). Probado en el Chrome del ordenador con una cámara simulada.
