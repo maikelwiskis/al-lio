@@ -19,13 +19,24 @@ _(nadie)_
 
 ## Historial
 
+### 22/12/2026 — Claude terminal — Quiniela: duelos y «el que queda de pico» (`index.html`)
+- Desde la quiniela del 25/12, además de las cinco preguntas de siempre, salen los duelos: se sortea a la gente de La cabaña por parejas
+  («Duelo: X contra Y. ¿Quién bebe más?», por número de bebidas; si empatan valen los dos) y, si son impares, del que queda suelto se
+  pregunta cuántas bebidas apunta en el finde (`QN_PICO`: menos de 4, 4-6, 7-9, 10-13, 14 o más; rangos puestos por Claude).
+  Con cinco miembros: 2 duelos + 1 pico, o sea 8 preguntas.
+- El sorteo lo hace `qnQs(jornada)`: baraja a los miembros con la fecha del viernes como semilla, así a todos les sale lo mismo y cambia
+  cada semana. No se guarda en Supabase. Ojo: si alguien entra o sale de La cabaña a mitad de semana, el sorteo de esa semana cambia.
+- Las preguntas ya no se leen de `QN` directamente sino de `qnQs(jornada)` (en `qnDraw()` es `QS`): las jornadas anteriores al 25/12
+  siguen con las cinco de antes, para no cambiar sus aciertos. Claves nuevas en `picks`: `d0`, `d1`… (id del elegido) y `pico` (`k0`…`k4`).
+- En el marcador en vivo, los duelos enseñan quién va ganando y el pico cuántas lleva.
+- Probado el sorteo con datos inventados. **Sin ver en real** hasta que se abra el jueves 24/12 a las 18:00.
+
 ### 22/12/2026 — Claude terminal — Quiniela: más rangos en «¿Cuántas bebidas caen entre todos?» (`index.html`)
 - El primer finde cayeron más de 35 y el tope era «35 o más». Rangos nuevos (`QN_TOT`, claves `t0`…`t6`): menos de 20, 20-29, 30-39,
   40-49, 50-59, 60-74 y 75 o más. Valen desde la quiniela del 25/12.
 - La quiniela del 18/12 se sigue contando con los rangos viejos (`QN_TOT_V`, claves `a`…`d`; corte en `QN_TOT_D` = 24/12),
   para que no cambien sus aciertos ni su ganador. No hace falta tocar Supabase.
 - Sin ver en real hasta que se abra el jueves 24/12 a las 18:00.
-- Pendiente: el usuario ha pedido ideas de apuestas nuevas; se le han propuesto, falta que elija cuáles se añaden.
 
 ### 18/12/2026 — Claude terminal — Fotos de perfil: verla en el perfil y cambiarla desde la app (`index.html`)
 - Al abrir el perfil de alguien, su foto sale arriba a la derecha, junto a «Volver» (`#pAv`, 56 px). Si no tiene foto, no sale nada.
