@@ -19,6 +19,15 @@ _(nadie)_
 
 ## Historial
 
+### 22/12/2026 — Claude terminal — Quiniela: nombres y rangos que pidió el usuario (`index.html`)
+- Rangos de bebidas entre todos (`QN_TOT`): 25 o menos, 26-40, 41-60, 61-80, 81-95, 96 o más. Los del pico (`QN_PICO`): 7 o menos,
+  8-15, 16-24, 25-39, 40 o más. El usuario los dio con huecos y solapes («menos de 25; 26-40», «61-80; 80-95», «menos de 7; 8-15»):
+  Claude los cerró así para que no quede ningún número fuera. Sustituyen a los puestos esa misma mañana (nadie había apostado aún).
+- Nombres nuevos desde la jornada del 25/12 (`QN_NOM`): «Más bebidas en la jornada», «El MVP de la jornada» (más puntos),
+  «La bebida de la jornada», «La jornada en números totales». «¿Quién apunta la primera del finde?» no cambia.
+- Los duelos pasan a llamarse careos: título «Careos de la semana» (`h2.qnSec`) y debajo «Careo primero: X vs Y», «Careo segundo: Z vs A».
+  El suelto: «El pico de la jornada: X. ¿Cómo jugará?» (el nombre lo añadió Claude para que se sepa de quién se habla; cuenta bebidas).
+
 ### 22/12/2026 — Claude terminal — Quiniela: duelos y «el que queda de pico» (`index.html`)
 - Desde la quiniela del 25/12, además de las cinco preguntas de siempre, salen los duelos: se sortea a la gente de La cabaña por parejas
   («Duelo: X contra Y. ¿Quién bebe más?», por número de bebidas; si empatan valen los dos) y, si son impares, del que queda suelto se
