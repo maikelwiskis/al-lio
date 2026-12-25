@@ -26,7 +26,7 @@ _(nadie)_
 - **Supabase**: la tabla `quinielas` solo dejaba guardar hasta el viernes 10:00, así que se le dio al usuario este SQL (dos reglas extra que
   caducan solas a las 21:00; se pueden borrar después con `drop policy`):
   `quiniela_prorroga_ins` (insert) y `quiniela_prorroga_upd` (update) sobre `public.quinielas`: fila propia, jornada 2026-12-25 y
-  `now() < '2026-12-25 21:00+01'`. Pendiente de que el usuario confirme que lo ha pegado y que se puede guardar.
+  `now() < '2026-12-25 21:00+01'`. Aplicado el 25/12 a las 20:24 por Claude terminal desde el SQL Editor (el usuario inició sesión). Sin probar un guardado real.
 
 ### 22/12/2026 — Claude terminal — Quiniela: nombres y rangos que pidió el usuario (`index.html`)
 - Rangos de bebidas entre todos (`QN_TOT`): 25 o menos, 26-40, 41-60, 61-80, 81-95, 96 o más. Los del pico (`QN_PICO`): 7 o menos,
