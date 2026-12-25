@@ -19,6 +19,15 @@ _(nadie)_
 
 ## Historial
 
+### 25/12/2026 — Claude terminal — Quiniela: solo hoy se puede apostar hasta las 21:00 (`index.html` + SQL)
+- Lo pidió el usuario (se levantaron todos tarde). `qnCal()`: la jornada `2026-12-25` sigue en fase «abierta» hasta el viernes 25/12 a las
+  21:00 (hora del móvil); el resto de semanas no cambia. Las bebidas siguen contando desde las 10:00 (`cal.a` no se toca).
+  El texto de arriba dice ese día «Puedes apostar hasta hoy a las 21:00». Es un apaño de un solo día: se puede quitar cuando se quiera.
+- **Supabase**: la tabla `quinielas` solo dejaba guardar hasta el viernes 10:00, así que se le dio al usuario este SQL (dos reglas extra que
+  caducan solas a las 21:00; se pueden borrar después con `drop policy`):
+  `quiniela_prorroga_ins` (insert) y `quiniela_prorroga_upd` (update) sobre `public.quinielas`: fila propia, jornada 2026-12-25 y
+  `now() < '2026-12-25 21:00+01'`. Pendiente de que el usuario confirme que lo ha pegado y que se puede guardar.
+
 ### 22/12/2026 — Claude terminal — Quiniela: nombres y rangos que pidió el usuario (`index.html`)
 - Rangos de bebidas entre todos (`QN_TOT`): 25 o menos, 26-40, 41-60, 61-80, 81-95, 96 o más. Los del pico (`QN_PICO`): 7 o menos,
   8-15, 16-24, 25-39, 40 o más. El usuario los dio con huecos y solapes («menos de 25; 26-40», «61-80; 80-95», «menos de 7; 8-15»):
