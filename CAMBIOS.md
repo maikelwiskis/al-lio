@@ -24,10 +24,11 @@ _(nadie)_
   hasta el viernes 10:00, cuentan las bebidas del viernes 10:00 al lunes 10:00 y los resultados salen el lunes 12:00. Textos: «La próxima se
   abre el jueves a las 08:00» y el de «no apostó nadie». Efecto de paso: los resultados de la semana anterior se ven hasta el jueves 08:00.
 - Probado `qnCal()` con fechas simuladas (jueves 07:59 → «final»; 08:00 → «abierta»; viernes 10:00 → «juego»). Sin ver en real.
-- **Supabase, PENDIENTE de que el usuario pegue el SQL**: la tabla `quinielas` solo deja guardar desde el jueves 18:00, así que sin esto
-  las apuestas del jueves entre las 08:00 y las 18:00 darían error. Dos reglas extra (se suman a las que hay, no las sustituyen):
-  `quiniela_jueves_ins` (insert) y `quiniela_jueves_upd` (update) sobre `public.quinielas`: fila propia, jueves desde las 08:00
-  (hora peninsular) y `jornada` = el viernes siguiente.
+- **Supabase (aplicado el 28/12 por Claude terminal desde el SQL Editor, con la sesión del usuario; respondió «Success»)**: la tabla
+  `quinielas` solo dejaba guardar desde el jueves 18:00 (`quinielas_crear` y `quinielas_cambiar`, que no se han tocado). Dos reglas extra que
+  se suman a esas: `quiniela_jueves_ins` (insert) y `quiniela_jueves_upd` (update) sobre `public.quinielas`: fila propia, jueves desde
+  las 08:00 (hora peninsular) y `jornada` = el día siguiente (el viernes). Sin probar un guardado real: el primero será el jueves 31/12.
+  Para quitarlas: `drop policy quiniela_jueves_ins on public.quinielas; drop policy quiniela_jueves_upd on public.quinielas;`
 
 ### 25/12/2026 — Claude terminal — Quiniela: solo hoy se puede apostar hasta las 21:00 (`index.html` + SQL)
 - Lo pidió el usuario (se levantaron todos tarde). `qnCal()`: la jornada `2026-12-25` sigue en fase «abierta» hasta el viernes 25/12 a las
