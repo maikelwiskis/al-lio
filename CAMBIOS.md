@@ -19,6 +19,16 @@ _(nadie)_
 
 ## Historial
 
+### 28/12/2026 — Claude terminal — Quiniela: se abre el jueves a las 08:00 en vez de a las 18:00 (`index.html` + SQL)
+- Lo pidió el usuario: solo se adelanta la hora desde la que se puede apostar. `qnCal()`: `ju.setHours(8…)`. No cambia nada más: se apuesta
+  hasta el viernes 10:00, cuentan las bebidas del viernes 10:00 al lunes 10:00 y los resultados salen el lunes 12:00. Textos: «La próxima se
+  abre el jueves a las 08:00» y el de «no apostó nadie». Efecto de paso: los resultados de la semana anterior se ven hasta el jueves 08:00.
+- Probado `qnCal()` con fechas simuladas (jueves 07:59 → «final»; 08:00 → «abierta»; viernes 10:00 → «juego»). Sin ver en real.
+- **Supabase, PENDIENTE de que el usuario pegue el SQL**: la tabla `quinielas` solo deja guardar desde el jueves 18:00, así que sin esto
+  las apuestas del jueves entre las 08:00 y las 18:00 darían error. Dos reglas extra (se suman a las que hay, no las sustituyen):
+  `quiniela_jueves_ins` (insert) y `quiniela_jueves_upd` (update) sobre `public.quinielas`: fila propia, jueves desde las 08:00
+  (hora peninsular) y `jornada` = el viernes siguiente.
+
 ### 25/12/2026 — Claude terminal — Quiniela: solo hoy se puede apostar hasta las 21:00 (`index.html` + SQL)
 - Lo pidió el usuario (se levantaron todos tarde). `qnCal()`: la jornada `2026-12-25` sigue en fase «abierta» hasta el viernes 25/12 a las
   21:00 (hora del móvil); el resto de semanas no cambia. Las bebidas siguen contando desde las 10:00 (`cal.a` no se toca).
