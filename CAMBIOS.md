@@ -19,6 +19,24 @@ _(nadie)_
 
 ## Historial
 
+### 29/12/2026 — Claude terminal — Apartado nuevo «Cuentas» (tipo Tricount) (`index.html` + `cuentas.sql`)
+- Lo pidió el usuario. En la barra de abajo, «Cuentas» (icono de moneda) ocupa el sitio de «Juegos»; Juegos queda solo arriba (`#juegosBtn`).
+  Vista `#v-cuentas` / `#ctBox`, título en `l.cuentas`, se pinta desde `he()` con `ctDraw()`. Todo el código lleva prefijo `ct` y va justo
+  antes de `qnCal()`; los estilos `.ct…` van al final del `<style>`.
+- Qué hace: cada gasto es un cuadro (nombre, quién pagó, total, gente dentro con lo que debe cada uno). «Añadir gasto»: nombre, quién pagó,
+  quién está dentro (botones con los motes de la gente de mis ligas), reparto «A partes iguales» (total entre todos, contando al que paga) o
+  «Desigual» (el que apunta escribe lo que cada uno le debe al que pagó; admite 3,40 y 3'40) y «Añadir recibo» (foto). Se puede guardar solo
+  con el recibo y sin cantidades: el cuadro dice «Cuentas por echar» y luego se rellena con «Editar». Editar y borrar: quien lo apuntó o quien pagó.
+- Abajo, «Tus cuentas»: «Le debes X a Fulano» / «Fulano te debe X», neto por persona, con botón «Pagado» (pide confirmación y guarda un pago
+  por ese importe; lo puede pulsar cualquiera de los dos). Cada uno ve solo lo suyo: lo calcula `ctSaldos()` con lo que Supabase le deja leer.
+- **Supabase (PENDIENTE de aplicar: sin esto la pestaña dice «No se han podido cargar las cuentas»)**: `cuentas.sql` (en el repo; no se publica).
+  Crea `public.gastos` (`pagador`, `miembros uuid[]`, `partes jsonb` {id: lo que debe al pagador}, `recibo` = ruta), `public.gastos_pagos`
+  (`de`, `a`, `importe`), sus reglas (un gasto lo ven autor, pagador y miembros; un pago, los dos implicados) y el bucket privado `recibos`
+  (cada uno sube a `<su id>/…jpg`; lo ven los del gasto, con enlace firmado).
+- Probado con datos de mentira en node (crear gasto desigual e igual, saldos de cada persona, «Pagado»): bien. Sin probar en real: nada contra
+  Supabase, ni la subida ni la vista del recibo, ni cómo queda en pantalla.
+- No hecho (no pedido): avisos al móvil al añadir un gasto, historial de pagos y deshacer un «Pagado» (se borraría la fila en `gastos_pagos`).
+
 ### 29/12/2026 — Claude terminal — Pantalla principal: fuera «Todas mis ligas», fila de botones reordenada (`index.html`)
 - Lo pidió el usuario (solo usa una liga). Se quita el botón `#ligaBtn` de la fila de arriba (`#ligaRow`) y su código. Las ligas se siguen
   viendo desde el perfil (botón «Ligas», `#pLigas`) y la pantalla de ligas no se ha tocado, tampoco la opción «Todas mis ligas» de dentro.
