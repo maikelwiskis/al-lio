@@ -76,3 +76,7 @@ create policy recibos_ver on storage.objects for select to authenticated
 drop policy if exists recibos_borrar on storage.objects;
 create policy recibos_borrar on storage.objects for delete to authenticated
   using (bucket_id = 'recibos' and (storage.foldername(name))[1] = auth.uid()::text);
+
+-- 4) Aviso al móvil al crear un gasto: mismo disparador que bebidas, likes y comentarios.
+--    (La función edge «avisos» tiene que tener el caso tipo === "gastos".) Esta línea solo se ejecuta una vez.
+-- create trigger gastos_avisar after insert on public.gastos for each row execute function public.avisar();

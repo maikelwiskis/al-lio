@@ -26,13 +26,16 @@ _(nadie)_
   Un gasto cuenta como saldado para quien lo mira (`ctHecho()`) si con cada persona con la que le toca cuentas en ese gasto hay un
   «Pagado» posterior al gasto. Ojo: si se edita un gasto después de saldarlo, la diferencia sale en «Tus cuentas» pero el cuadro sigue en el historial.
 - La tarjeta de un gasto ahora la pinta `ctCard(x)`.
-- **Supabase, PENDIENTE (3 líneas, ya están en `cuentas.sql`)**: la regla `gastos_pagos_borrar` solo deja borrar un pago a quien pulsó
-  «Pagado». Para que lo pueda deshacer cualquiera de los dos hay que cambiarla a `using (auth.uid() = de or auth.uid() = a)`. Claude lo dejó
-  escrito en el SQL Editor pero el modo automático de Claude Code no le dejó pulsar Run: lo tiene que ejecutar el usuario. Mientras tanto,
-  a la otra persona «Deshacer» le dice «No se pudo deshacer».
-- **Aviso al móvil al meterte en un gasto: SIN HACER.** Los avisos salen de Supabase (disparadores `avisar()` en `bebidas`, `likes` y
-  `comentarios`); haría falta leer esa función y añadir un disparador en `gastos`. A Claude se le bloqueó la lectura de las funciones desde
-  el navegador. Pendiente de que el usuario decida cómo seguir.
+- **Supabase (aplicado el 29/12 por Claude terminal, con la sesión del usuario y su visto bueno; todo respondió «Success»)**:
+  - Regla `gastos_pagos_borrar` cambiada a `using (auth.uid() = de or auth.uid() = a)`: cualquiera de los dos puede deshacer un «Pagado».
+  - **Aviso al móvil al meterte en un gasto.** Los avisos salen así: disparador `avisar()` (en `bebidas`, `likes`, `comentarios`) → llama a
+    la función edge `avisos` con `{tipo: <tabla>, record: <fila>}` → esta decide a quién y manda el push. Hecho: disparador nuevo
+    `gastos_avisar` (after insert en `public.gastos`, misma `avisar()`) y, en la función edge `avisos`, un bloque nuevo
+    `if (tipo === "gastos")` antes del `return ok()` final: avisa a pagador y miembros menos al autor, título
+    «💸 <mote> te ha metido en un gasto», cuerpo «<concepto> · <total> €», abre `#cuentas`, tag `gasto-<id>`. No mira los ajustes de
+    avisos (no hay interruptor para gastos). Publicado con «Deploy updates». El resto de la función no se tocó.
+    Para quitarlo: `drop trigger gastos_avisar on public.gastos;`
+  - Sin probar un envío real: el primero será cuando alguien apunte un gasto con otra gente dentro.
 - Probado con datos de mentira en node (totales, saldar, historial, deshacer). Sin ver en real.
 
 ### 29/12/2026 — Claude terminal — Cuentas: nombres más fuertes en «Tus cuentas» (`index.html`)
