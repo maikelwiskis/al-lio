@@ -29,7 +29,8 @@ _(nadie)_
   con el recibo y sin cantidades: el cuadro dice «Cuentas por echar» y luego se rellena con «Editar». Editar y borrar: quien lo apuntó o quien pagó.
 - Abajo, «Tus cuentas»: «Le debes X a Fulano» / «Fulano te debe X», neto por persona, con botón «Pagado» (pide confirmación y guarda un pago
   por ese importe; lo puede pulsar cualquiera de los dos). Cada uno ve solo lo suyo: lo calcula `ctSaldos()` con lo que Supabase le deja leer.
-- **Supabase (PENDIENTE de aplicar: sin esto la pestaña dice «No se han podido cargar las cuentas»)**: `cuentas.sql` (en el repo; no se publica).
+- **Supabase (aplicado el 29/12 por Claude terminal desde el SQL Editor, con la sesión del usuario; respondió «Success» y se comprobó que
+  están las 7 reglas de las tablas, las 3 de `recibos`, el bucket privado y los permisos de `authenticated`)**: `cuentas.sql` (en el repo; no se publica).
   Crea `public.gastos` (`pagador`, `miembros uuid[]`, `partes jsonb` {id: lo que debe al pagador}, `recibo` = ruta), `public.gastos_pagos`
   (`de`, `a`, `importe`), sus reglas (un gasto lo ven autor, pagador y miembros; un pago, los dos implicados) y el bucket privado `recibos`
   (cada uno sube a `<su id>/…jpg`; lo ven los del gasto, con enlace firmado).
