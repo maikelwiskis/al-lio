@@ -19,6 +19,10 @@ _(nadie)_
 
 ## Historial
 
+### 29/12/2026 — Claude terminal — Cuentas: nombres más fuertes en «Tus cuentas» (`index.html`)
+- Lo pidió el usuario. En la lista de abajo, el mote va en negrita fuerte y algo más grande (`.ctWho b`), la cantidad como estaba
+  (`.ctWho span`) y las palabras de relleno («Le debes», «a», «te debe») en gris y sin negrita. Sin ver en real.
+
 ### 29/12/2026 — Claude terminal — Apartado nuevo «Cuentas» (tipo Tricount) (`index.html` + `cuentas.sql`)
 - Lo pidió el usuario. En la barra de abajo, «Cuentas» (icono de moneda) ocupa el sitio de «Juegos»; Juegos queda solo arriba (`#juegosBtn`).
   Vista `#v-cuentas` / `#ctBox`, título en `l.cuentas`, se pinta desde `he()` con `ctDraw()`. Todo el código lleva prefijo `ct` y va justo
