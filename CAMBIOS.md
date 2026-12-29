@@ -19,6 +19,14 @@ _(nadie)_
 
 ## Historial
 
+### 29/12/2026 — Claude terminal — Pantalla principal: fuera «Todas mis ligas», fila de botones reordenada (`index.html`)
+- Lo pidió el usuario (solo usa una liga). Se quita el botón `#ligaBtn` de la fila de arriba (`#ligaRow`) y su código. Las ligas se siguen
+  viendo desde el perfil (botón «Ligas», `#pLigas`) y la pantalla de ligas no se ha tocado, tampoco la opción «Todas mis ligas» de dentro.
+- La fila queda: purito, pota, hueco (`.ligaSp`, `flex:1`), [año del ranking cuando toca], juegos (`#juegosBtn`, nuevo, mismo dado) y mapa.
+- **A medias a propósito:** «Juegos» sigue también en la barra de abajo. El usuario quiere poner ahí un apartado tipo Tricount y lo va a
+  explicar; cuando exista, sustituye a ese botón de abajo. No quitarlo antes para no dejar un hueco en la barra.
+- Comprobada solo la sintaxis; sin ver en real (en local faltan las claves).
+
 ### 29/12/2026 — Claude terminal — Perfil: dato nuevo «quinielas ganadas» (`index.html`)
 - Lo pidió el usuario. En el perfil (`Ze()`, caja `#pStats`), tras «noches de lío», sale una casilla más: «2/5 · quinielas ganadas»
   (ganadas / jugadas). Solo en perfiles de gente de La cabaña. Ganadas = las de `qnGan()` (las mismas que dan +0,5). Jugadas = jornadas
