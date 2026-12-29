@@ -55,7 +55,7 @@ create policy gastos_pagos_crear on public.gastos_pagos for insert to authentica
 
 drop policy if exists gastos_pagos_borrar on public.gastos_pagos;
 create policy gastos_pagos_borrar on public.gastos_pagos for delete to authenticated
-  using (autor = auth.uid());
+  using (auth.uid() = de or auth.uid() = a);   -- cualquiera de los dos puede deshacer un «Pagado»
 
 -- 3) Fotos de los recibos: carpeta privada. Cada uno sube a su carpeta; la ven los que están en ese gasto.
 insert into storage.buckets (id, name, public) values ('recibos', 'recibos', false)

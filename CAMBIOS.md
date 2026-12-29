@@ -19,6 +19,22 @@ _(nadie)_
 
 ## Historial
 
+### 29/12/2026 — Claude terminal — Cuentas: totales arriba, historial y deshacer un «Pagado» (`index.html`, `cuentas.sql`)
+- Lo pidió el usuario. Arriba del todo, dos casillas (`.stats`): «debes en total» y «te deben en total».
+- Los gastos ya saldados dejan de salir en la lista: van a «Historial de pagos y cobros» (botón al final, `ctHist`), junto con los pagos
+  («Le pagaste X a Fulano» / «Fulano te pagó X») y un botón «Deshacer» en cada pago (borra la fila de `gastos_pagos`; la deuda vuelve).
+  Un gasto cuenta como saldado para quien lo mira (`ctHecho()`) si con cada persona con la que le toca cuentas en ese gasto hay un
+  «Pagado» posterior al gasto. Ojo: si se edita un gasto después de saldarlo, la diferencia sale en «Tus cuentas» pero el cuadro sigue en el historial.
+- La tarjeta de un gasto ahora la pinta `ctCard(x)`.
+- **Supabase, PENDIENTE (3 líneas, ya están en `cuentas.sql`)**: la regla `gastos_pagos_borrar` solo deja borrar un pago a quien pulsó
+  «Pagado». Para que lo pueda deshacer cualquiera de los dos hay que cambiarla a `using (auth.uid() = de or auth.uid() = a)`. Claude lo dejó
+  escrito en el SQL Editor pero el modo automático de Claude Code no le dejó pulsar Run: lo tiene que ejecutar el usuario. Mientras tanto,
+  a la otra persona «Deshacer» le dice «No se pudo deshacer».
+- **Aviso al móvil al meterte en un gasto: SIN HACER.** Los avisos salen de Supabase (disparadores `avisar()` en `bebidas`, `likes` y
+  `comentarios`); haría falta leer esa función y añadir un disparador en `gastos`. A Claude se le bloqueó la lectura de las funciones desde
+  el navegador. Pendiente de que el usuario decida cómo seguir.
+- Probado con datos de mentira en node (totales, saldar, historial, deshacer). Sin ver en real.
+
 ### 29/12/2026 — Claude terminal — Cuentas: nombres más fuertes en «Tus cuentas» (`index.html`)
 - Lo pidió el usuario. En la lista de abajo, el mote va en negrita fuerte y algo más grande (`.ctWho b`), la cantidad como estaba
   (`.ctWho span`) y las palabras de relleno («Le debes», «a», «te debe») en gris y sin negrita. Sin ver en real.
