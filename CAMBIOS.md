@@ -19,6 +19,13 @@ _(nadie)_
 
 ## Historial
 
+### 29/12/2026 — Claude terminal — Perfil: dato nuevo «quinielas ganadas» (`index.html`)
+- Lo pidió el usuario. En el perfil (`Ze()`, caja `#pStats`), tras «noches de lío», sale una casilla más: «2/5 · quinielas ganadas»
+  (ganadas / jugadas). Solo en perfiles de gente de La cabaña. Ganadas = las de `qnGan()` (las mismas que dan +0,5). Jugadas = jornadas
+  ya terminadas (lunes 12:00 pasado) en las que apostó; la que está en curso no cuenta hasta que salgan los resultados.
+- Comprobado solo que el código no tiene errores de sintaxis; sin ver en real (en local faltan las claves).
+- Pendiente: el usuario quiere un apartado tipo Tricount (repartir gastos). Claude le ha dado una propuesta; aún no hay nada hecho.
+
 ### 28/12/2026 — Claude terminal — Quiniela: se abre el jueves a las 08:00 en vez de a las 18:00 (`index.html` + SQL)
 - Lo pidió el usuario: solo se adelanta la hora desde la que se puede apostar. `qnCal()`: `ju.setHours(8…)`. No cambia nada más: se apuesta
   hasta el viernes 10:00, cuentan las bebidas del viernes 10:00 al lunes 10:00 y los resultados salen el lunes 12:00. Textos: «La próxima se
