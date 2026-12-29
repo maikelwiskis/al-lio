@@ -19,6 +19,18 @@ _(nadie)_
 
 ## Historial
 
+### 29/12/2026 — Claude terminal — Repaso de seguridad: huellas en las librerías externas y tope a los recibos (`index.html`, `wrapped.html`, `cuentas.sql`)
+- Lo pidió el usuario. Revisado: sin claves en el repo ni en su historial; ningún `innerHTML` con datos de usuarios; las 13 tablas con RLS,
+  ninguna regla para `anon` ni abierta con `true`; todos los buckets privados; `avisar_wrapped` y `avisar_quiniela` no los puede llamar
+  ningún usuario.
+- Las tres librerías de jsdelivr (supabase-js 2.45.4, leaflet 1.9.4, markercluster 1.5.3) llevan ahora `integrity` (sha384) y
+  `crossorigin="anonymous"`. **Ojo: si se cambia la versión de una, hay que recalcular su huella o la app no arranca**
+  (`curl -s <url> | openssl dgst -sha384 -binary | openssl base64 -A`).
+- **Supabase (aplicado el 29/12 por Claude terminal, con el visto bueno del usuario)**: bucket `recibos` con `file_size_limit` 5 MB y solo
+  `image/jpeg` (antes sin tope). La app ya sube los recibos como JPG reducido.
+- El usuario decidió dejar como están: las reglas de `gastos`/`gastos_pagos` (no exigen compartir liga con la gente del gasto) y que
+  `wrapped-foto.jpg` y el código del wrapped sean visibles en el repo público.
+
 ### 29/12/2026 — Claude terminal — Cuentas: totales arriba, historial y deshacer un «Pagado» (`index.html`, `cuentas.sql`)
 - Lo pidió el usuario. Arriba del todo, dos casillas (`.stats`): «debes en total» y «te deben en total».
 - Los gastos ya saldados dejan de salir en la lista: van a «Historial de pagos y cobros» (botón al final, `ctHist`), junto con los pagos

@@ -80,3 +80,6 @@ create policy recibos_borrar on storage.objects for delete to authenticated
 -- 4) Aviso al móvil al crear un gasto: mismo disparador que bebidas, likes y comentarios.
 --    (La función edge «avisos» tiene que tener el caso tipo === "gastos".) Esta línea solo se ejecuta una vez.
 -- create trigger gastos_avisar after insert on public.gastos for each row execute function public.avisar();
+
+-- 5) Tope de la carpeta de recibos: solo JPG de 5 MB como máximo.
+update storage.buckets set file_size_limit = 5242880, allowed_mime_types = array['image/jpeg'] where id = 'recibos';
