@@ -19,6 +19,15 @@ _(nadie)_
 
 ## Historial
 
+### 30/12/2026 — Claude terminal — Publicación atascada: revisado otra vez y relanzada (solo `CAMBIOS.md`)
+- A las 19:00 (hora española) no había nada en cola: las seis publicaciones del día (#102 a #107) constan canceladas y ninguna llegó
+  a recibir máquina. #105 y #107 se cancelaron a mano a los 2 min y a los 5 s, así que no prueban si `ubuntu-24.04` arregla algo.
+- Facturación mirada con la sesión del usuario: los $0.68 que salen son el uso bruto de Actions de `al-lio` en diciembre, descontado
+  entero ($0 a pagar, sin próximo pago). No es la causa. Sin avisos en la pestaña Actions.
+- GitHub tuvo una incidencia de Actions («Delays in Actions runner group updates») de 13:13 a 17:21; los atascos empezaron a las 17:40.
+  Sospecha: coletazos de eso. Sin confirmar.
+- Este commit sirve para relanzar la publicación de lo pendiente (quiniela de Nochevieja). Dejarla esperar, sin cancelarla ni encadenar pushes.
+
 ### 30/12/2026 — Claude terminal — Publicación atascada en GitHub: se pide `ubuntu-24.04` en vez de `ubuntu-latest` (`.github/workflows/publicar.yml`)
 - Las publicaciones #102, #103 y #104 se quedaron «Queued» («Waiting for a runner to pick up this job») más de 25 min cada una.
   GitHub tuvo ese día un incidente de Actions. Cuenta revisada con el usuario: sin avisos, sin problemas de pago, Actions activado.
