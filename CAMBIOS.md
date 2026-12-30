@@ -19,6 +19,26 @@ _(nadie)_
 
 ## Historial
 
+### 30/12/2026 — Claude terminal — Quiniela: solo esta semana se apuesta hasta el jueves 31 a las 10:00 y cuenta desde ahí (`index.html` + SQL)
+- Lo pidió el usuario (Nochevieja). Solo la jornada `2027-01-01`: se puede apostar desde el 30/12 hasta el jueves 31/12 a las 10:00, y
+  cuentan las bebidas del jueves 31/12 a las 10:00 al lunes 4/1 a las 10:00. Resultados, como siempre, el lunes a las 12:00.
+- `index.html`: constantes `QN_ESP` (la jornada) y `QN_ESP_A` (jueves 31 10:00) y función `qnIni(jor, def)` justo antes de `qnCal()`.
+  `qnCal()` devuelve esa jornada mientras sea antes del lunes 4/1 12:00; `qnGan()` usa `qnIni` para contar desde el jueves.
+  Texto de arriba esa semana: «Puedes apostar hasta el jueves a las 10:00». A partir del jueves 7/1 todo vuelve a lo normal solo;
+  no hace falta quitar nada (se puede limpiar cuando se quiera, pero `qnIni` debe seguir para que esa quiniela se cuente bien).
+- Efecto de paso: los resultados de la quiniela del 25/12 ya no se ven en la pestaña (ahora sale la de esta semana abierta).
+- **Supabase (aplicado el 30/12 por Claude terminal desde el SQL Editor, con la sesión del usuario; «Success»)**, cinco reglas sobre
+  `public.quinielas`, todas solo para la jornada `2027-01-01`:
+  - `quiniela_finde31_ins` / `quiniela_finde31_upd`: dejan guardar la fila propia hasta `2026-12-31 10:00+01`.
+  - `quiniela_finde31_tope_ins` / `quiniela_finde31_tope_upd` (restrictivas): impiden guardar esa jornada después de esa hora
+    (sin ellas, las reglas normales dejarían apostar hasta el viernes 10:00).
+  - `quiniela_finde31_ver`: los de tu liga ven tu apuesta desde el jueves 10:00 (la regla normal `quinielas_ver` espera al viernes 10:00).
+  - Para quitarlas (cuando pase): `drop policy quiniela_finde31_ins on public.quinielas;` y lo mismo con `_upd`, `_tope_ins`, `_tope_upd`, `_ver`.
+- **Sin tocar**: el aviso `quiniela-aviso` del viernes a las 09:30 («¿Aún no has jugado…?»). Esta semana llegaría el viernes 1/1 a quien
+  no haya apostado, con la quiniela ya cerrada. Pendiente de que el usuario diga si se mueve al jueves o se salta.
+- Probado `qnCal()` con fechas simuladas (mié 30 → abierta; jue 31 10:00 → juego; lun 4 10:00 → recuento; 12:00 → final; jue 7 08:00 → la
+  siguiente, normal). Sin probar un guardado real.
+
 ### 29/12/2026 — Claude terminal — Repaso de seguridad: huellas en las librerías externas y tope a los recibos (`index.html`, `wrapped.html`, `cuentas.sql`)
 - Lo pidió el usuario. Revisado: sin claves en el repo ni en su historial; ningún `innerHTML` con datos de usuarios; las 13 tablas con RLS,
   ninguna regla para `anon` ni abierta con `true`; todos los buckets privados; `avisar_wrapped` y `avisar_quiniela` no los puede llamar
