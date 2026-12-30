@@ -34,8 +34,15 @@ _(nadie)_
     (sin ellas, las reglas normales dejarían apostar hasta el viernes 10:00).
   - `quiniela_finde31_ver`: los de tu liga ven tu apuesta desde el jueves 10:00 (la regla normal `quinielas_ver` espera al viernes 10:00).
   - Para quitarlas (cuando pase): `drop policy quiniela_finde31_ins on public.quinielas;` y lo mismo con `_upd`, `_tope_ins`, `_tope_upd`, `_ver`.
-- **Sin tocar**: el aviso `quiniela-aviso` del viernes a las 09:30 («¿Aún no has jugado…?»). Esta semana llegaría el viernes 1/1 a quien
-  no haya apostado, con la quiniela ya cerrada. Pendiente de que el usuario diga si se mueve al jueves o se salta.
+- **Aviso al móvil, solo esta semana (Supabase, aplicado el 30/12 por Claude terminal, lo pidió el usuario)**: el de «¿Aún no has jugado
+  la quiniela…?» sale el jueves 31/12 a las 09:30 en vez del viernes. Tres cosas en pg_cron:
+  - Tarea nueva `quiniela-aviso-jueves31` (`30 8 31 12 *`, UTC): llama a `avisar_wrapped(mote, 'quiniela')` para los de La cabaña sin
+    apuesta de la jornada `2027-01-01` y se borra sola. No usa `avisar_quiniela()` (esa solo actúa los viernes y no se ha tocado).
+  - `quiniela-aviso` (la de los viernes) está **pausada** (`active = false`) para que no avise el viernes 1/1 con la quiniela cerrada.
+  - Tarea nueva `quiniela-aviso-reactivar` (`0 12 2 1 *`): el sábado 2/1 la vuelve a activar y se borra sola.
+    **Ojo: si el viernes 8/1 no llega el aviso, mirar que `quiniela-aviso` esté activa**:
+    `select cron.alter_job((select jobid from cron.job where jobname='quiniela-aviso'), active := true);`
+  - Comprobado sin enviar: la lista de quién lo recibiría sale bien. Sin ver el envío real.
 - Probado `qnCal()` con fechas simuladas (mié 30 → abierta; jue 31 10:00 → juego; lun 4 10:00 → recuento; 12:00 → final; jue 7 08:00 → la
   siguiente, normal). Sin probar un guardado real.
 
