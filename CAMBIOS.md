@@ -27,6 +27,13 @@ _(nadie)_
 - GitHub tuvo una incidencia de Actions («Delays in Actions runner group updates») de 13:13 a 17:21; los atascos empezaron a las 17:40.
   Sospecha: coletazos de eso. Sin confirmar.
 - Este commit sirve para relanzar la publicación de lo pendiente (quiniela de Nochevieja). Dejarla esperar, sin cancelarla ni encadenar pushes.
+- **Resultado: la #108 estuvo 45 min en «Queued» y luego salió sola (trabajo de 31 s, ✓).** Web publicada a las 19:50 con la quiniela de
+  Nochevieja (comprobado: sale «Puedes apostar hasta el jueves a las 10:00»). El atasco era de GitHub (no daba máquina), no del repo.
+  **Si vuelve a pasar: no cancelar ni volver a subir; cada push cancela la que espera y por eso las de la tarde no salieron nunca.**
+- En Billing > Budgets la cuenta tiene tope de $0 en Actions («Usage blocked»): es lo normal en cuenta gratuita y no impide publicar. No tocar.
+- Pendiente (menor): GitHub avisa de que `configure-pages@v5`, `deploy-pages@v4` y `upload-pages-artifact@v4` usan Node 20 (obsoleto);
+  hoy funcionan. Se quita subiéndolas de versión en `publicar.yml`.
+- `ubuntu-24.04` se queda puesto (funciona igual que `ubuntu-latest`; no fue lo que arregló el atasco).
 
 ### 30/12/2026 — Claude terminal — Publicación atascada en GitHub: se pide `ubuntu-24.04` en vez de `ubuntu-latest` (`.github/workflows/publicar.yml`)
 - Las publicaciones #102, #103 y #104 se quedaron «Queued» («Waiting for a runner to pick up this job») más de 25 min cada una.
