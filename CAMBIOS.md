@@ -19,6 +19,12 @@ _(nadie)_
 
 ## Historial
 
+### 30/12/2026 — Claude terminal — Publicación atascada en GitHub: se pide `ubuntu-24.04` en vez de `ubuntu-latest` (`.github/workflows/publicar.yml`)
+- Las publicaciones #102, #103 y #104 se quedaron «Queued» («Waiting for a runner to pick up this job») más de 25 min cada una.
+  GitHub tuvo ese día un incidente de Actions. Cuenta revisada con el usuario: sin avisos, sin problemas de pago, Actions activado.
+- Prueba: `runs-on: ubuntu-24.04` por si el atasco es solo de la etiqueta `ubuntu-latest`. Si no cambia nada, se puede volver a `ubuntu-latest`.
+- Ojo: cada push cancela la publicación que esté en cola (`cancel-in-progress`); no encadenar reintentos.
+
 ### 30/12/2026 — Claude terminal — Quiniela: solo esta semana se apuesta hasta el jueves 31 a las 10:00 y cuenta desde ahí (`index.html` + SQL)
 - Lo pidió el usuario (Nochevieja). Solo la jornada `2027-01-01`: se puede apostar desde el 30/12 hasta el jueves 31/12 a las 10:00, y
   cuentan las bebidas del jueves 31/12 a las 10:00 al lunes 4/1 a las 10:00. Resultados, como siempre, el lunes a las 12:00.
