@@ -19,6 +19,17 @@ _(nadie)_
 
 ## Historial
 
+### 01/01/2027 — Claude terminal — Apuntar bebida: en Android el «+» abría la galería; botón único solo en iPhone (`index.html`)
+- **Fallo (lo vio el usuario en un Android)**: con `accept="image/*,video/*"` Chrome de Android no abre la cámara, abre el selector de archivos/galería.
+- **Arreglo**: el HTML vuelve a tener `#photo` solo fotos («Foto») y `#video` solo vídeo («Vídeo (10 s)»), que en Android abren la cámara
+  directamente. Solo en iPhone/iPad (`camUni`) se unen al cargar: clase `.media.uni`, los dos inputs aceptan foto y vídeo y el texto es «Foto o vídeo».
+- En Android el «+» abre la cámara de fotos; para vídeo hay que salir de la cámara (atrás) y tocar «Vídeo (10 s)». Android no tiene
+  una forma de abrir desde una web la cámara con foto y vídeo a la vez.
+- Comprobado: sintaxis. **Sin probar en móvil real.**
+- **Pendiente (Supabase)**: el usuario aprobó que el aviso «X ha empezado su noche» de la función edge `avisos` saque una frase al azar de:
+  «ha empezado su noche», «ya está liado», «ha abierto la veda», «se ha puesto al lío», «ya va con la primera», «ha salido de caza»,
+  «ha dicho que solo una», «Ojo, que X ya ha empezado». Sin hacer: hace falta entrar a Supabase con la sesión del usuario (Chrome no estaba conectado).
+
 ### 01/01/2027 — Claude terminal — Apuntar bebida: el «+» abre la cámara del móvil directamente (`index.html`)
 - Lo pidió el usuario. Los botones `[data-go="nuevo"]` llevan un `click` más que hace `m("#photo").click()` en el mismo toque (tiene que
   ser dentro del toque, si no el móvil no deja abrir la cámara; por eso no va en `camIn()`, que corre después con el cambio de pantalla).
