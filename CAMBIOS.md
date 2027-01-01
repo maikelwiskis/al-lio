@@ -19,6 +19,13 @@ _(nadie)_
 
 ## Historial
 
+### 02/01/2027 — Claude terminal — Inicio: el aro naranja de los círculos sale al azar (`index.html`)
+- Lo pidió el usuario: que sea como una «historia» distinta cada vez que entra a la app. Le pregunté y eligió el aro (sabe que deja de avisar de algo real).
+- `igCir()` ya no mira si hay bebidas de hoy en el Mapa ni saldos en Cuentas (tampoco llama a `ctLoad()`): pone la clase `on` al círculo número `igR`
+  (0 Juegos, 1 Mapa, 2 Cuentas). `igPick()` lo elige al azar al cargar la app y cada vez que vuelve a primer plano (`visibilitychange`), y nunca
+  repite el de la vez anterior (se guarda en `localStorage`, clave `igR`).
+- Comprobado: solo la sintaxis. Sin probar en móvil real.
+
 ### 01/01/2027 — Claude terminal — Inicio: fila de círculos (Juegos, Mapa, Cuentas) y hoja al pulsar el «+» (`index.html`)
 - El usuario veía demasiados iconos arriba a la derecha; le enseñé dos maquetas y eligió esta (la idea de llevar purito y pota al «+» es suya).
 - **Barra de arriba**: solo el título, la racha y el corazón. Fuera `#topJuegos`, `#topMapa` y `#ctBtn`.
