@@ -19,6 +19,13 @@ _(nadie)_
 
 ## Historial
 
+### 01/01/2027 — Claude terminal — Apuntar bebida: el «+» abre la cámara del móvil directamente (`index.html`)
+- Lo pidió el usuario. Los botones `[data-go="nuevo"]` llevan un `click` más que hace `m("#photo").click()` en el mismo toque (tiene que
+  ser dentro del toque, si no el móvil no deja abrir la cámara; por eso no va en `camIn()`, que corre después con el cambio de pantalla).
+  Solo si hay sesión y no hay ya una foto o vídeo a medias.
+- Si se cancela la cámara, queda la pantalla con el botón «Foto o vídeo» para volver a abrirla.
+- Comprobado: sintaxis. **Sin probar en móvil real.**
+
 ### 01/01/2027 — Claude terminal — Apuntar bebida: un solo botón «Foto o vídeo» (`index.html`)
 - Lo pidió el usuario: foto y vídeo en la misma cámara. `#photo` y `#video` aceptan ahora `image/*,video/*` y comparten el mismo
   `onchange`, que mira el tipo del archivo para saber si es foto o vídeo. Solo se ve `#photoBox` («Foto o vídeo», a todo el ancho);
