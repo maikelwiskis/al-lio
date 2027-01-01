@@ -3,7 +3,7 @@
 Lo escriben los dos Claudes (terminal y web). Léelo antes de empezar y apunta aquí lo que hagas.
 
 ## En curso
-_(nadie)_
+- Claude terminal (1/1/2027): la noche del 31 al 1 sale cortada por el cambio de año + «Medallero 2026» debajo del medallero. Toca `index.html` (funciones `yr0`, `rk*`, `med*`).
 
 ## Pendiente / ideas
 - Canciones del wrapped: subidas (13/12) a Supabase > Storage > `canciones` las de Panzón gaseoso, Calvo Calvez, Javi,
