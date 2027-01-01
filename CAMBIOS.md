@@ -3,7 +3,7 @@
 Lo escriben los dos Claudes (terminal y web). Léelo antes de empezar y apunta aquí lo que hagas.
 
 ## En curso
-- Claude terminal (1/1/2027): la noche del 31 al 1 sale cortada por el cambio de año + «Medallero 2026» debajo del medallero. Toca `index.html` (funciones `yr0`, `rk*`, `med*`).
+_(nadie)_
 
 ## Pendiente / ideas
 - Canciones del wrapped: subidas (13/12) a Supabase > Storage > `canciones` las de Panzón gaseoso, Calvo Calvez, Javi,
@@ -18,6 +18,22 @@ Lo escriben los dos Claudes (terminal y web). Léelo antes de empezar y apunta a
   El usuario ha dicho (13/12) que de momento no lo quiere: no hacerlo hasta que lo pida.
 
 ## Historial
+
+### 01/01/2027 — Claude terminal — El año cambia a las 06:00 (la Nochevieja ya no sale partida) y «Medallero 2026» en el perfil (`index.html`)
+- **Problema**: las noches de la app van de 06:00 a 06:00 (`u`), pero el año se cortaba a las 00:00 del 1 de enero, así que la noche
+  del 31/12 al 1/1 salía partida: lo de antes de las doce en 2026 y lo de después en 2027 (ranking, puntos, medallas, perfil).
+- **Arreglo**: función nueva `yrN()` = año «de la app» (el de hace 6 horas). `yr0()` es ahora el 1 de enero a las 06:00, y `rkMin`,
+  `rkVis`, `rkSet`, el selector de año, «puntos en <año>» del perfil y las medallas usan `yrN()`. Toda la Nochevieja cuenta para 2026.
+- La vista «semana» ya no se recorta al empezar el año (antes `Math.max(U(I), yr0())`): enseña la semana entera aunque cruce de año.
+  «Día» y «mes» empiezan solos después del corte. Los años pasados del selector van de 1/1 06:00 a 1/1 06:00.
+- **Medallero de años pasados**: `medSt(quien, anio)` acepta un año; `medDraw` pinta debajo del medallero, en `#pMedsOld`, un bloque
+  «Medallero <año>» por cada año anterior con medallas, solo con las conseguidas (la más alta de cada categoría y «3/7»). Al tocarlas,
+  `medGrp(G, st, true)` no enseña «Siguiente» ni «Llevas N». El medallero del año en curso sigue igual y empieza de cero.
+- Ojo: la medalla «Campanadas» (madrugada del 1 de enero) cae ahora en el año que termina: la de anoche sale en el Medallero 2026.
+- Avisos de logro: la clave `allio_med_<año>_<id>` usa `yrN()`. Limpieza única (`allio_medfix27_<id>`): quita de la lista de 2027 las
+  medallas marcadas entre las 00:00 y las 06:00 del 1/1 que ya no cuentan para 2027, para que avisen cuando se ganen de verdad.
+- Comprobado: sintaxis del script (`node --check`). Sin probar con datos reales en local (no hay `.env` en este ordenador).
+- No tocado: `wrapped.js` y lo que se calcule en Supabase.
 
 ### 30/12/2026 — Claude terminal — Publicación atascada: revisado otra vez y relanzada (solo `CAMBIOS.md`)
 - A las 19:00 (hora española) no había nada en cola: las seis publicaciones del día (#102 a #107) constan canceladas y ninguna llegó
