@@ -3,7 +3,8 @@
 Lo escriben los dos Claudes (terminal y web). Léelo antes de empezar y apunta aquí lo que hagas.
 
 ## En curso
-_(nadie)_
+- **Claude terminal (01/01/2027)**: rachas — medallas nuevas de 50, 75, 100 y 365 días (`index.html`, `MEDS`), aviso a todos al cruzar
+  un hito de racha y recordatorio «no la pierdas» (función edge `avisos` + tarea programada en Supabase). No tocar `avisos` mientras tanto.
 
 ## Pendiente / ideas
 - Canciones del wrapped: subidas (13/12) a Supabase > Storage > `canciones` las de Panzón gaseoso, Calvo Calvez, Javi,
