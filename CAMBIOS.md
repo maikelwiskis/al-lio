@@ -3,8 +3,7 @@
 Lo escriben los dos Claudes (terminal y web). Léelo antes de empezar y apunta aquí lo que hagas.
 
 ## En curso
-- **Claude terminal (01/01/2027)**: rachas — medallas nuevas de 50, 75, 100 y 365 días (`index.html`, `MEDS`), aviso a todos al cruzar
-  un hito de racha y recordatorio «no la pierdas» (función edge `avisos` + tarea programada en Supabase). No tocar `avisos` mientras tanto.
+_(nadie)_
 
 ## Pendiente / ideas
 - Canciones del wrapped: subidas (13/12) a Supabase > Storage > `canciones` las de Panzón gaseoso, Calvo Calvez, Javi,
@@ -19,6 +18,41 @@ Lo escriben los dos Claudes (terminal y web). Léelo antes de empezar y apunta a
   El usuario ha dicho (13/12) que de momento no lo quiere: no hacerlo hasta que lo pida.
 
 ## Historial
+
+### 01/01/2027 — Claude terminal — Rachas: medallas de 50/75/100/365, aviso de hito a las ligas y recordatorio de las 20:00 (`index.html` + Supabase)
+- Lo pidió el usuario (para animar a quien lleva rachas largas; la última medalla de racha era la de 30 días). La idea de dar **puntos extra
+  por racha NO está hecha**: el usuario la quiere debatir antes con el grupo.
+- **Medallas nuevas** en `MEDS` (todas nivel 5, dato `racha`): `r50` «Medio centenar del tirón», `r75` «Esto ya es oficio»,
+  `r100` «Cien días sin fallar», `r365` «El año entero». Nombres aprobados por el usuario; emojis puestos por Claude. Ahora son 50 medallas.
+- **Cambio en cómo cuenta la racha de las medallas** (`medSt`): antes solo contaba días seguidos dentro del año, así que el 1 de enero
+  todos volvían a 0 aunque su racha real siguiera. Ahora cuenta la racha real aunque venga del año anterior (la mejor racha que llega a
+  algún día de ese año). Consecuencia: quien cruce el año con racha larga recibe de golpe en 2027 las medallas de racha que ya le tocan
+  (3, 7, 15, 30). Decisión de Claude para que «llevas 32 de 50» cuadre con la racha del ranking; va en línea con «las rachas no se reinician».
+  Probado con datos de mentira (31 días de diciembre + 1 y 2 de enero → 33 en 2027 y 31 en 2026). `wrapped.js` no se ha tocado.
+- **Supabase, función edge `avisos`** (hecho con la sesión del usuario, «Deploy updates»; ahora 199 líneas):
+  - Arriba: `diaApp()` (día de la app, corte a las 06:00 hora peninsular), `diasDe(uid)`, `rachaHasta()`, `HITOS_RACHA = [50, 75, 100, 365]`
+    y `RACHA_MIN = 7`.
+  - En `if (tipo === "bebidas")`, al principio (dentro de un `try`, para no romper el aviso de «está liado» si falla): si es la primera
+    bebida del día y con ella llega a un hito, avisa a sus compañeros de liga (interruptor «X está liado» de Ajustes):
+    «🔥 <mote> lleva <N> días seguidos», abre `#ranking`, tag `racha-<id>`.
+  - Bloque nuevo `if (tipo === "racha_avisos")`: recordatorio solo para el interesado si bebió ayer, lleva 7 días o más seguidos y hoy
+    no ha apuntado nada: «🔥 Llevas <N> días seguidos» / «Hoy todavía no has apuntado nada. ¡No la pierdas!», abre `#nuevo`, tag `racha-hoy`.
+    Solo actúa si en la península son las 20 h (o si la fila lleva `forzar = true`). No tiene interruptor en Ajustes (propuesto al usuario).
+- **Supabase, SQL aplicado** (para que la tarea programada llegue a la función sin manejar el secreto, se reutiliza `avisar()`):
+  ```sql
+  create table if not exists public.racha_avisos (id bigint generated always as identity primary key,
+    creado timestamptz not null default now(), forzar boolean not null default false, solo uuid);
+  alter table public.racha_avisos enable row level security;  -- sin reglas: nadie entra desde la app
+  create trigger racha_avisos_avisar after insert on public.racha_avisos for each row execute function public.avisar();
+  select cron.schedule('racha-recordatorio', '0 18,19 * * *',
+    $$delete from public.racha_avisos where creado < now() - interval '7 days'; insert into public.racha_avisos default values;$$);
+  ```
+  Dos horas UTC por el cambio de hora; la función descarta la que no cae a las 20 h. Primer recordatorio real: 2/1/2027 a las 20:00.
+  - Para probar sin molestar: `insert into public.racha_avisos (forzar, solo) values (true, '<id de usuario>');` (solo avisa a ese usuario, y
+    solo si cumple las condiciones). El resultado sale en Edge Functions > avisos > Logs («racha_avisos: bebieron ayer…»).
+  - Para quitarlo: `select cron.unschedule('racha-recordatorio');` (y, si se quiere, `drop table public.racha_avisos;`).
+- Comprobado: sintaxis de la función, y una prueba forzada con un usuario inexistente (log: «bebieron ayer 5, ya han apuntado hoy 5,
+  recordatorios 0», sin enviar nada). Las bebidas apuntadas después de publicar siguen respondiendo 200. **Sin ver un envío real** de hito ni de recordatorio.
 
 ### 01/01/2027 — Claude terminal — «X está liado» dentro de la app: las mismas frases que el aviso al móvil (`index.html`)
 - Lo pidió el usuario. Función nueva `lioTxt(b)` con la lista `LIO_FR` (las mismas 8 frases que `FRASES` en la función edge `avisos`; si se
