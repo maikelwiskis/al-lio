@@ -19,6 +19,10 @@ _(nadie)_
 
 ## Historial
 
+### 01/01/2027 — Claude terminal — Quitada la fila de «historias» de Inicio (`index.html`)
+- Lo pidió el usuario (la app no tiene historias). Fuera `#stories`, `igSt()` y su CSS (`.stories`, `.story`). El resto del rediseño sigue igual.
+- Comprobado: sintaxis. No hace falta tocar la copia `antes-instagram`.
+
 ### 01/01/2027 — Claude terminal — Rediseño de la app al estilo Instagram (`index.html`)
 - Lo pidió el usuario: que se parezca lo más posible a Instagram (feed, notificaciones, perfil, y quiniela/ranking «donde Instagram»).
 - **Copia de antes: etiqueta git `antes-instagram` (commit `8867cc7`). Si el usuario dice «vuelve», hay que restaurar `index.html` a esa etiqueta**
