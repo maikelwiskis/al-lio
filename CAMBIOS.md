@@ -19,6 +19,11 @@ _(nadie)_
 
 ## Historial
 
+### 02/01/2027 — Claude terminal — Inicio: aros al azar de verdad, cada círculo por su cuenta (`index.html`)
+- El usuario vio que con solo un aro y sin repetir parecía que iba pasando de uno a otro. Ahora cada círculo tiene o no aro a cara o cruz:
+  pueden salir dos, uno, ninguno o los tres. `igPick()` saca un número del 0 al 7 y `igCir()` mira un bit por círculo. Ya no se guarda nada en `localStorage`.
+- Comprobado: solo la sintaxis. Sin probar en móvil real.
+
 ### 02/01/2027 — Claude terminal — Inicio: el aro naranja de los círculos sale al azar (`index.html`)
 - Lo pidió el usuario: que sea como una «historia» distinta cada vez que entra a la app. Le pregunté y eligió el aro (sabe que deja de avisar de algo real).
 - `igCir()` ya no mira si hay bebidas de hoy en el Mapa ni saldos en Cuentas (tampoco llama a `ctLoad()`): pone la clase `on` al círculo número `igR`
