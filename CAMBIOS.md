@@ -19,6 +19,20 @@ _(nadie)_
 
 ## Historial
 
+### 01/01/2027 — Claude terminal — Apuntar bebida: fuera la cámara propia, se usa la cámara del móvil (`index.html`)
+- **Lo pidió el usuario**: en iPhone la cámara propia (`getUserMedia`, del 18/12) pedía permiso cada vez (iOS no lo guarda para las webs
+  ni las apps de pantalla de inicio; no se puede arreglar desde la app), no dejaba hacer zoom y grababa los vídeos sin sonido.
+- Quitado todo `#cam`: `camOn`, `camEl`, `camShot`, `camRecGo`, `camRecEnd`, `camDone`, `camKill`, `camCan`, su CSS (`.cam`, `#camBtn`, `#camTip`)
+  y el aviso de `visibilitychange`. La app ya no pide permiso de cámara ni de micrófono en ningún sitio.
+- Ahora al pulsar «+» (paso `cam`) salen solo los dos botones de siempre, «Foto» y «Vídeo (10 s)», que son los `<input type="file" capture>`
+  y abren la cámara del propio móvil (con zoom, flash, sonido…). Al volver con la foto o el vídeo se pasa al paso `tipo` y luego `resto`,
+  igual que antes (`camPick()`, llamada desde los `onchange` de `#photo` y `#video`). Tocar la vista previa vuelve a abrir la cámara.
+- Se mantienen `camStep`, `camDrop` (descartar al salir sin enviar), `camIn` y `camOff` (ya solo limpia el paso `fin`).
+- El vídeo sigue recortándose a 10 s al subir (código de siempre del botón `#go`), porque la cámara del móvil no corta sola.
+- Un toque más que antes: hay que elegir «Foto» o «Vídeo» antes de que se abra la cámara.
+- Comprobado: sintaxis (`node --check`). **Sin probar en móvil real**: falta que el usuario lo pruebe en iPhone y Android.
+- La versión con cámara propia queda en el commit anterior (`5d139cb`) por si hiciera falta consultarla.
+
 ### 01/01/2027 — Claude terminal — El año cambia a las 06:00 (la Nochevieja ya no sale partida) y «Medallero 2026» en el perfil (`index.html`)
 - **Problema**: las noches de la app van de 06:00 a 06:00 (`u`), pero el año se cortaba a las 00:00 del 1 de enero, así que la noche
   del 31/12 al 1/1 salía partida: lo de antes de las doce en 2026 y lo de después en 2027 (ranking, puntos, medallas, perfil).
