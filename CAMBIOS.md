@@ -19,6 +19,13 @@ _(nadie)_
 
 ## Historial
 
+### 01/01/2027 — Claude terminal — «X está liado» dentro de la app: las mismas frases que el aviso al móvil (`index.html`)
+- Lo pidió el usuario. Función nueva `lioTxt(b)` con la lista `LIO_FR` (las mismas 8 frases que `FRASES` en la función edge `avisos`; si se
+  cambia una lista, cambiar la otra). La usan el mensaje que sale con la app abierta y la lista de Avisos (campana).
+- La frase se elige por el número de la bebida (`id`), no al azar, para que en la lista de Avisos cada entrada diga siempre lo mismo.
+  Por eso puede no coincidir con la frase del aviso que llegó al móvil por esa misma bebida.
+- No tocado: los textos de Ajustes («X está liado», «Sonido de "X está liado"»). Comprobado: sintaxis. Sin ver en real.
+
 ### 01/01/2027 — Claude terminal — Aviso «X está liado» al móvil: frase al azar (solo Supabase, función edge `avisos`)
 - Lo pidió el usuario (el aviso decía siempre lo mismo) y aprobó las frases. Hecho con su sesión en Supabase > Edge Functions > `avisos` > Code,
   publicado con «Deploy updates» (comprobado al recargar: el código guardado lleva el cambio; 141 líneas).
