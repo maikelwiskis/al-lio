@@ -19,6 +19,15 @@ _(nadie)_
 
 ## Historial
 
+### 01/01/2027 — Claude terminal — Inicio sin fila de botones: menú en el título y Mapa en el perfil (`index.html`)
+- Lo pidió el usuario (que no rompan la estética de red social). Ya no se ve la fila con purito, potar, juegos y mapa.
+- **Menú del título**: en Inicio, al tocar «¡Al lío!» o la flechita (`#igMenuBtn`) sale un menú (`#igMenu`) con «Purito» y «He potado» juntos y,
+  tras una línea, «Juegos». «Purito» solo sale si los puritos están disponibles (igual que antes el botón). Se cierra al tocar fuera.
+- **Mapa**: botón «Mapa» (`#pMapa`) en tu propio perfil, junto a Calendario y Ligas.
+- Los botones de antes (`#puroBtn`, `#potaBtn`, `#juegosBtn`, `#mapBtn`) siguen en la página, ocultos con CSS: el menú les hace `.click()`,
+  así que lo que hace cada uno no ha cambiado. En `.ligaRow` solo queda a la vista el selector de año del Ranking.
+- Probado en local con datos de mentira (menú abierto, Juegos desde el menú, perfil con Mapa). Sin probar en móvil real.
+
 ### 01/01/2027 — Claude terminal — Quitada la fila de «historias» de Inicio (`index.html`)
 - Lo pidió el usuario (la app no tiene historias). Fuera `#stories`, `igSt()` y su CSS (`.stories`, `.story`). El resto del rediseño sigue igual.
 - Comprobado: sintaxis. No hace falta tocar la copia `antes-instagram`.
