@@ -19,6 +19,17 @@ _(nadie)_
 
 ## Historial
 
+### 01/01/2027 — Claude terminal — Purito y pota con − y + a la vista; Juegos y Mapa en la barra de arriba (`index.html`)
+- El usuario no encontraba Juegos ni Mapa con el menú del título y pidió que purito y potar estén visibles y se puedan sumar y restar
+  («iremos borrachos»). **Quitado el menú del título** (`#igMenu`, `#igMenuBtn`). No volver a esconder estas cosas en menús.
+- **Arriba del feed de Inicio** (`#igAct`, lo pinta `igAct()` desde `ve()`): dos contadores con − y +.
+  - Purito: el número son tus puritos de hoy; + apunta uno (hace `click` en `#puroBtn`), − quita el último de hoy. Solo sale si hay puritos (`PUROK`).
+  - Pota: 1 si tienes puntos borrados en las últimas 12 horas, 0 si no; + es el «He potado» de siempre (con su pregunta de confirmación);
+    **− es nuevo: devuelve los puntos** (pone `sin_puntos = false` en tus bebidas de las últimas 12 horas). Ojo: no se ha probado contra Supabase real.
+- **Barra de arriba**: iconos de Juegos (`#topJuegos`, el dado) y Mapa (`#topMapa`) antes del corazón, en todas las pantallas. El botón «Mapa» del perfil se queda.
+- Los botones viejos (`#puroBtn`, `#potaBtn`, `#juegosBtn`, `#mapBtn`) siguen ocultos en la página porque los nuevos les hacen `click`.
+- Probado en local con datos de mentira (solo el aspecto). Sin probar en móvil real.
+
 ### 01/01/2027 — Claude terminal — Inicio sin fila de botones: menú en el título y Mapa en el perfil (`index.html`)
 - Lo pidió el usuario (que no rompan la estética de red social). Ya no se ve la fila con purito, potar, juegos y mapa.
 - **Menú del título**: en Inicio, al tocar «¡Al lío!» o la flechita (`#igMenuBtn`) sale un menú (`#igMenu`) con «Purito» y «He potado» juntos y,
