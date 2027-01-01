@@ -3,8 +3,7 @@
 Lo escriben los dos Claudes (terminal y web). Léelo antes de empezar y apunta aquí lo que hagas.
 
 ## En curso
-- **Claude terminal (01/01/2027)**: rediseño de toda la app al estilo Instagram (`index.html`: barra de arriba y de abajo, feed de inicio,
-  avisos, perfil). Copia de antes en la etiqueta git `antes-instagram`. No tocar `index.html` mientras tanto.
+_(nadie)_
 
 ## Pendiente / ideas
 - Canciones del wrapped: subidas (13/12) a Supabase > Storage > `canciones` las de Panzón gaseoso, Calvo Calvez, Javi,
@@ -19,6 +18,29 @@ Lo escriben los dos Claudes (terminal y web). Léelo antes de empezar y apunta a
   El usuario ha dicho (13/12) que de momento no lo quiere: no hacerlo hasta que lo pida.
 
 ## Historial
+
+### 01/01/2027 — Claude terminal — Rediseño de la app al estilo Instagram (`index.html`)
+- Lo pidió el usuario: que se parezca lo más posible a Instagram (feed, notificaciones, perfil, y quiniela/ranking «donde Instagram»).
+- **Copia de antes: etiqueta git `antes-instagram` (commit `8867cc7`). Si el usuario dice «vuelve», hay que restaurar `index.html` a esa etiqueta**
+  (`git checkout antes-instagram -- index.html`, commit nuevo y push). Lo de Supabase no cambia con esto.
+- **Barra de arriba**: el nombre a la izquierda (en Inicio, «¡Al lío!» con letra de firma, fuente Grand Hotel de Google Fonts); a la derecha la racha,
+  el corazón (notificaciones, antes campana a la izquierda; sigue siendo `#bellBtn` y `#bellDot`) y «Cuentas» (`#ctBtn`, antes en la barra de abajo).
+- **Barra de abajo**: cinco iconos sin texto: Inicio, Ranking, «+» (icono normal, ya no es el círculo grande), Quiniela y el perfil
+  (`#meBtn`, antes arriba a la derecha). Con el perfil abierto la barra sigue visible (`body.pOpen`, lo pone `re()`).
+- **Inicio**: fila de «historias» arriba (`#stories`, `igSt()`): tú y quien haya apuntado algo hoy, con aro de color; al tocar abre su perfil.
+  Las publicaciones (`be()`) van a todo el ancho, sin tarjeta: cabecera con foto, mote y sitio; foto; corazón y comentario como iconos;
+  «N Me gusta»; mote + descripción; «Ver los N comentarios»; último comentario; y la hora abajo en gris.
+- **Notificaciones** (antes «Avisos»): foto de quien lo hace a la izquierda, su mote en negrita, el tiempo corto al lado («3 h», «2 d», `igT()`),
+  miniatura a la derecha, y apartados «Nuevas», «Hoy», «Ayer», «Últimos 7 días», «Anteriores». `ye()` añade `q` (quién) a cada aviso.
+- **Perfil**: mote arriba con la flecha de volver y la rueda de Ajustes (solo en el tuyo); foto grande con tres números (bebidas, puntos del año,
+  racha); botones (Cambiar mote, Cambiar foto, Calendario, Ligas); el medallero en una fila que se desliza; y dos pestañas (`pTab`):
+  cuadrícula de fotos de 3 columnas (`#pGrid`, antes «Sus noches» por días) y estadísticas (`#pInfo`: las casillas, «Qué bebe» y los medalleros
+  de años pasados). `Me()` (la tarjeta por días) se sigue usando en el calendario.
+- **Colores y letra**: fondo blanco (negro en modo oscuro), líneas finas, letra del sistema, botón principal azul. Todo el estilo nuevo va en un
+  bloque al final del `<style>`, detrás del comentario `/*IG*/`; lo de antes no se ha borrado, solo queda pisado.
+- No tocado: cómo funcionan ranking, quiniela, cuentas, apuntar, mapa, juegos, ajustes y la vista de una foto abierta (solo cambian colores).
+- Probado en local con datos de mentira y capturas a tamaño móvil (claro y oscuro): inicio, notificaciones, perfil propio y ajeno, estadísticas,
+  ranking, apuntar y foto abierta. **Sin probar en móvil real ni con los datos reales.**
 
 ### 01/01/2027 — Claude terminal — Rachas: medallas de 50/75/100/365, aviso de hito a las ligas y recordatorio de las 20:00 (`index.html` + Supabase)
 - Lo pidió el usuario (para animar a quien lleva rachas largas; la última medalla de racha era la de 30 días). La idea de dar **puntos extra
