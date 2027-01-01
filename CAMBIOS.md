@@ -19,6 +19,13 @@ _(nadie)_
 
 ## Historial
 
+### 01/01/2027 — Claude terminal — Apuntar bebida: un solo botón «Foto o vídeo» (`index.html`)
+- Lo pidió el usuario: foto y vídeo en la misma cámara. `#photo` y `#video` aceptan ahora `image/*,video/*` y comparten el mismo
+  `onchange`, que mira el tipo del archivo para saber si es foto o vídeo. Solo se ve `#photoBox` («Foto o vídeo», a todo el ancho);
+  `#videoBox` solo aparece con la vista previa cuando lo elegido es un vídeo («Cambiar vídeo», que abre la misma cámara).
+- En iPhone se abre la cámara con el selector Foto/Vídeo. En Android, Chrome puede enseñar antes un menú pequeño (cámara / videocámara).
+- Comprobado: sintaxis. **Sin probar en móvil real.**
+
 ### 01/01/2027 — Claude terminal — Apuntar bebida: fuera la cámara propia, se usa la cámara del móvil (`index.html`)
 - **Lo pidió el usuario**: en iPhone la cámara propia (`getUserMedia`, del 18/12) pedía permiso cada vez (iOS no lo guarda para las webs
   ni las apps de pantalla de inicio; no se puede arreglar desde la app), no dejaba hacer zoom y grababa los vídeos sin sonido.
