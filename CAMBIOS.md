@@ -19,6 +19,17 @@ _(nadie)_
 
 ## Historial
 
+### 01/01/2027 — Claude terminal — Aviso «X está liado» al móvil: frase al azar (solo Supabase, función edge `avisos`)
+- Lo pidió el usuario (el aviso decía siempre lo mismo) y aprobó las frases. Hecho con su sesión en Supabase > Edge Functions > `avisos` > Code,
+  publicado con «Deploy updates» (comprobado al recargar: el código guardado lleva el cambio; 141 líneas).
+- Solo se tocó el bloque `if (tipo === "bebidas")`: el título, que era siempre «🍻 <mote> está liado», ahora es «🍻» + una al azar de:
+  «<mote> ha empezado su noche», «ya está liado», «ha abierto la veda», «se ha puesto al lío», «ya va con la primera», «ha salido de caza»,
+  «ha dicho que solo una», o «Ojo, que <mote> ya ha empezado» (lista `FRASES`; para añadir o quitar, editar ahí).
+- El cuerpo sigue siendo el icono de la bebida + «En <lugar>»; sin ubicación queda solo el icono (antes añadía «Acaba de empezar la noche»,
+  que repetía lo del título). A quién se avisa, cuándo (primera foto en 8 h) y el resto de avisos no cambian.
+- El aviso dentro de la app abierta (`index.html`, «<mote> está liado») y la lista de Avisos no se han tocado.
+- Sin probar un envío real: se verá cuando alguien suba su primera foto de la noche.
+
 ### 01/01/2027 — Claude terminal — Apuntar bebida: en Android el «+» abría la galería; botón único solo en iPhone (`index.html`)
 - **Fallo (lo vio el usuario en un Android)**: con `accept="image/*,video/*"` Chrome de Android no abre la cámara, abre el selector de archivos/galería.
 - **Arreglo**: el HTML vuelve a tener `#photo` solo fotos («Foto») y `#video` solo vídeo («Vídeo (10 s)»), que en Android abren la cámara
@@ -26,9 +37,7 @@ _(nadie)_
 - En Android el «+» abre la cámara de fotos; para vídeo hay que salir de la cámara (atrás) y tocar «Vídeo (10 s)». Android no tiene
   una forma de abrir desde una web la cámara con foto y vídeo a la vez.
 - Comprobado: sintaxis. **Sin probar en móvil real.**
-- **Pendiente (Supabase)**: el usuario aprobó que el aviso «X ha empezado su noche» de la función edge `avisos` saque una frase al azar de:
-  «ha empezado su noche», «ya está liado», «ha abierto la veda», «se ha puesto al lío», «ya va con la primera», «ha salido de caza»,
-  «ha dicho que solo una», «Ojo, que X ya ha empezado». Sin hacer: hace falta entrar a Supabase con la sesión del usuario (Chrome no estaba conectado).
+- El pendiente de las frases del aviso ya está hecho (entrada de arriba).
 
 ### 01/01/2027 — Claude terminal — Apuntar bebida: el «+» abre la cámara del móvil directamente (`index.html`)
 - Lo pidió el usuario. Los botones `[data-go="nuevo"]` llevan un `click` más que hace `m("#photo").click()` en el mismo toque (tiene que
