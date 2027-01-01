@@ -3,7 +3,8 @@
 Lo escriben los dos Claudes (terminal y web). Léelo antes de empezar y apunta aquí lo que hagas.
 
 ## En curso
-_(nadie)_
+- **Claude terminal (01/01/2027)**: rediseño de toda la app al estilo Instagram (`index.html`: barra de arriba y de abajo, feed de inicio,
+  avisos, perfil). Copia de antes en la etiqueta git `antes-instagram`. No tocar `index.html` mientras tanto.
 
 ## Pendiente / ideas
 - Canciones del wrapped: subidas (13/12) a Supabase > Storage > `canciones` las de Panzón gaseoso, Calvo Calvez, Javi,
