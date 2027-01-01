@@ -19,6 +19,18 @@ _(nadie)_
 
 ## Historial
 
+### 01/01/2027 — Claude terminal — Inicio: fila de círculos (Juegos, Mapa, Cuentas) y hoja al pulsar el «+» (`index.html`)
+- El usuario veía demasiados iconos arriba a la derecha; le enseñé dos maquetas y eligió esta (la idea de llevar purito y pota al «+» es suya).
+- **Barra de arriba**: solo el título, la racha y el corazón. Fuera `#topJuegos`, `#topMapa` y `#ctBtn`.
+- **Fila de círculos en Inicio** (`#igCir`, `igCir()` desde `ve()`): Juegos, Mapa y Cuentas con el nombre debajo. Aro naranja (clase `on`) en Mapa si
+  alguien que no eres tú ha apuntado algo hoy, y en Cuentas si `ctSaldos()` dice que debes o te deben (para eso `igCir()` llama a `ctLoad()` la
+  primera vez, y `ctLoad()` vuelve a pintar los círculos al terminar). Solo se ve en Inicio.
+- **El «+»** (`#plusBtn`, ya sin `data-go`) abre una hoja desde abajo (`#plusSheet`, con `ie()`, así que «atrás» la cierra): botón grande
+  «Apuntar bebida» (lleva `data-go="nuevo"`, así que sigue abriendo la cámara en el mismo toque) y debajo Purito y He potado con − y +
+  (mismos `#ipMinus`, `#ipPlus`, `#ivMinus`, `#ivPlus` de antes; `igAct()` se llama ahora desde `me()`). Ya no están en el feed.
+  **Ojo: apuntar una bebida es ahora un toque más** (el usuario lo sabe). Sin sesión, el «+» va directo a «Apuntar» como antes.
+- Probado en local con datos de mentira (Inicio claro y oscuro, hoja abierta, «Apuntar bebida», pulsar + y − sin errores). Sin probar en móvil real.
+
 ### 01/01/2027 — Claude terminal — Purito y pota con − y + a la vista; Juegos y Mapa en la barra de arriba (`index.html`)
 - El usuario no encontraba Juegos ni Mapa con el menú del título y pidió que purito y potar estén visibles y se puedan sumar y restar
   («iremos borrachos»). **Quitado el menú del título** (`#igMenu`, `#igMenuBtn`). No volver a esconder estas cosas en menús.
