@@ -19,6 +19,16 @@ _(nadie)_
 
 ## Historial
 
+### 02/01/2027 — Claude terminal — Broma para Javi: aviso del 112 al llegar a 55 bebidas en 2027 (`index.html`)
+- Lo pidió el usuario. Función nueva `av112()`, llamada al principio de `medChk()` (al cargar y al guardar una bebida): solo con la cuenta
+  de Javi (id `fdcfd8a5-…`), cuando sus bebidas desde el 1/1/2027 a las **00:00** llegan a 55, sale una vez el aviso de abajo (el `toast`,
+  8 segundos): «El 112 es un número gratuito al que puedes llamar sin compromiso». Se guarda `allio_112` en el móvil para no repetirlo.
+- Ojo: cuenta desde las 00:00 y no desde las 06:00 como el ranking y las medallas, porque el usuario partió de «lleva 51» (desde las 00:00;
+  el ranking le marca 35). Al hacerlo llevaba 51: le saldrá al apuntar 4 más.
+- Es de usar y tirar: se puede borrar `av112()` y su llamada cuando haya salido.
+- Comprobado: sintaxis y la lógica con datos de mentira (54 no, 55 sí, ya visto no, otra cuenta no). Sin probar en el móvil de Javi.
+- En Supabase solo consultas de lectura (nada cambiado).
+
 ### 02/01/2027 — Claude terminal — Inicio: aros al azar de verdad, cada círculo por su cuenta (`index.html`)
 - El usuario vio que con solo un aro y sin repetir parecía que iba pasando de uno a otro. Ahora cada círculo tiene o no aro a cara o cruz:
   pueden salir dos, uno, ninguno o los tres. `igPick()` saca un número del 0 al 7 y `igCir()` mira un bit por círculo. Ya no se guarda nada en `localStorage`.
