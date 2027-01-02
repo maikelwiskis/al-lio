@@ -19,6 +19,15 @@ _(nadie)_
 
 ## Historial
 
+### 02/01/2027 — Claude terminal — Número rojo de avisos cortado y pausa en el noticiero (`index.html`)
+- El usuario pidió revisar el número rojo del corazón de avisos (`#bellDot`): sí se cortaba por abajo. El globo medía 16 px contando el borde
+  de 2 px (`box-sizing:border-box`), así que dentro quedaban 12 px para una línea de 16. Ahora mide 20 px (`min-width` y `height`), con el
+  texto centrado, y se ha subido 2 px para que siga en la misma esquina. Comprobado con capturas ampliadas de «1», «3» y «9+».
+- Noticiero: manteniendo pulsado se para todo (animaciones y la cuenta atrás para cerrarse), como las stories de Instagram; al soltar sigue.
+  Un toque corto lo cierra como antes. En `qnNoti`: clase `.pau` en `#ntOv` a los 180 ms de pulsar, y el tiempo que queda se guarda en `qd`.
+  También se ha quitado la selección de texto y el menú de pulsación larga dentro del noticiero.
+- Comprobado: sintaxis. La pausa está sin probar en móvil real.
+
 ### 02/01/2027 — Claude terminal — Noticiero: círculo «Noticias» en Inicio y presentador (`index.html`)
 - Lo pidió el usuario: que el noticiero esté «en la zona de las stories» para verlo cuando quieras, y que parezca más un telediario
   («que salga algún tío hablando como Matías Prats»).
