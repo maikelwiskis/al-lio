@@ -19,6 +19,12 @@ _(nadie)_
 
 ## Historial
 
+### 02/01/2027 — Claude terminal — Noticiero «en directo» de la quiniela, solo para Panzón (`index.html`)
+- Lo pidió el usuario para verlo él antes del lunes. Con la quiniela en juego, al abrir la pestaña Quiniela sale el noticiero con lo que va
+  por ahora (etiqueta «EN DIRECTO», «Así va por ahora», «Va ganando la quiniela… +0,5 puntos si acaba así»). Solo si el mote empieza
+  por «panz», y una vez cada vez que se abre la app (`qnDraw.nv`). `qnNoti` tiene un 4.º parámetro `vivo` que cambia esos textos.
+- Es de usar y tirar: se puede quitar ese `if` de `qnDraw()` cuando lo haya visto. Comprobado: solo la sintaxis.
+
 ### 02/01/2027 — Claude terminal — Quiniela: noticiero al salir los resultados (`index.html`)
 - Lo pidió el usuario («un vídeo de unos 10 s que simule un noticiero con quién ha ganado qué y quién se lleva los puntos»). Le pregunté
   y eligió que salga dentro de la app, solo, con cada quiniela terminada (no un vídeo suelto). La primera vez será el lunes 4/1 a las 12:00.
