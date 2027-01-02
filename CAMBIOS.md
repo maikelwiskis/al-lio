@@ -3,7 +3,7 @@
 Lo escriben los dos Claudes (terminal y web). Léelo antes de empezar y apunta aquí lo que hagas.
 
 ## En curso
-- Claude terminal (02/01): noticiero de la quiniela, animación de unos 10 s al salir los resultados. Toca `index.html` (funciones `qn…` y sus estilos).
+_(nadie)_
 
 ## Pendiente / ideas
 - Canciones del wrapped: subidas (13/12) a Supabase > Storage > `canciones` las de Panzón gaseoso, Calvo Calvez, Javi,
@@ -18,6 +18,16 @@ Lo escriben los dos Claudes (terminal y web). Léelo antes de empezar y apunta a
   El usuario ha dicho (13/12) que de momento no lo quiere: no hacerlo hasta que lo pida.
 
 ## Historial
+
+### 02/01/2027 — Claude terminal — Quiniela: noticiero al salir los resultados (`index.html`)
+- Lo pidió el usuario («un vídeo de unos 10 s que simule un noticiero con quién ha ganado qué y quién se lleva los puntos»). Le pregunté
+  y eligió que salga dentro de la app, solo, con cada quiniela terminada (no un vídeo suelto). La primera vez será el lunes 4/1 a las 12:00.
+- Función nueva `qnNoti(cards,tick,fin)`: crea una capa a pantalla completa (`#ntOv`, estilos `.nt…`, todo con animaciones CSS, sin sonido):
+  «Ya hay resultados» → Más bebidas → MVP → La bebida (1,9 s cada una) → «Gana la quiniela» con el ganador, sus aciertos y «+0,5 puntos
+  en el ranking». Abajo pasa una cinta con lo demás (la primera, el total, careos y pico). Dura unos 11 s y se quita sola; tocando se cierra antes.
+- La llama `qnDraw()` al final de la fase «final», una sola vez por quiniela y móvil (`localStorage`, clave `allio_noti_<jornada>`).
+  Si nadie apostó o nadie bebió no sale. **No hay botón para volver a verlo** (no se pidió; propuesto al usuario).
+- Comprobado: sintaxis y el aspecto con datos inventados en una página de prueba (capturas a 390 y 500 px). Sin ver con datos reales ni en móvil.
 
 ### 02/01/2027 — Claude terminal — Quiniela en vivo: desplegable «Lo que lleva cada uno» (`index.html`)
 - Lo pidió el usuario. Al final de la tabla «La clasificación en vivo» (y de «Así ha quedado») hay una fila que se abre al tocarla
