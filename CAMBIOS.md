@@ -19,6 +19,10 @@ _(nadie)_
 
 ## Historial
 
+### 02/01/2027 — Claude terminal — Círculo «Noticias» abierto a toda La cabaña (`index.html`)
+- Lo pidió el usuario («ábrelo ya a todos»). Quitada la condición `/^panz/` de `igCir()`: ahora lo ve cualquier miembro de La cabaña
+  cuando la quiniela está en juego o terminada. Comprobado: solo la sintaxis.
+
 ### 02/01/2027 — Claude terminal — Número rojo de avisos cortado y pausa en el noticiero (`index.html`)
 - El usuario pidió revisar el número rojo del corazón de avisos (`#bellDot`): sí se cortaba por abajo. El globo medía 16 px contando el borde
   de 2 px (`box-sizing:border-box`), así que dentro quedaban 12 px para una línea de 16. Ahora mide 20 px (`min-width` y `height`), con el
