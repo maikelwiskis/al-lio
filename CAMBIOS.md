@@ -19,14 +19,14 @@ _(nadie)_
 
 ## Historial
 
-### 02/01/2027 — Claude terminal — Broma para Javi: aviso del 112 al llegar a 55 bebidas en 2027 (`index.html`)
+### 02/01/2027 — Claude terminal — Broma para Javi: aviso del 112 al llegar a 40 bebidas en 2027 (`index.html`)
 - Lo pidió el usuario. Función nueva `av112()`, llamada al principio de `medChk()` (al cargar y al guardar una bebida): solo con la cuenta
-  de Javi (id `fdcfd8a5-…`), cuando sus bebidas desde el 1/1/2027 a las **00:00** llegan a 55, sale una vez el aviso de abajo (el `toast`,
-  8 segundos): «El 112 es un número gratuito al que puedes llamar sin compromiso». Se guarda `allio_112` en el móvil para no repetirlo.
-- Ojo: cuenta desde las 00:00 y no desde las 06:00 como el ranking y las medallas, porque el usuario partió de «lleva 51» (desde las 00:00;
-  el ranking le marca 35). Al hacerlo llevaba 51: le saldrá al apuntar 4 más.
+  de Javi (id `fdcfd8a5-…`), cuando sus bebidas de 2027 llegan a 40, sale una vez el aviso de abajo (el `toast`, 8 segundos):
+  «El 112 es un número gratuito al que puedes llamar sin compromiso». Se guarda `allio_112` en el móvil para no repetirlo.
+- Cuenta igual que el ranking y las medallas (desde el 1/1 a las 06:00). Al hacerlo el ranking le marcaba 35: le saldrá al apuntar 5 más.
+  (Primero se subió con 55 contando desde las 00:00; el usuario lo cambió a 40 a los pocos minutos.)
 - Es de usar y tirar: se puede borrar `av112()` y su llamada cuando haya salido.
-- Comprobado: sintaxis y la lógica con datos de mentira (54 no, 55 sí, ya visto no, otra cuenta no). Sin probar en el móvil de Javi.
+- Comprobado: sintaxis y la lógica con datos de mentira (39 no, 40 sí, ya visto no, otra cuenta no). Sin probar en el móvil de Javi.
 - En Supabase solo consultas de lectura (nada cambiado).
 
 ### 02/01/2027 — Claude terminal — Inicio: aros al azar de verdad, cada círculo por su cuenta (`index.html`)
