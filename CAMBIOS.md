@@ -3,7 +3,7 @@
 Lo escriben los dos Claudes (terminal y web). Léelo antes de empezar y apunta aquí lo que hagas.
 
 ## En curso
-- Claude terminal (02/01): noticiero de la quiniela en los círculos de Inicio y con presentador. Archivo: `index.html` (`qnNoti`, `qnDraw`, `igCir`).
+_(nadie)_
 
 ## Pendiente / ideas
 - Canciones del wrapped: subidas (13/12) a Supabase > Storage > `canciones` las de Panzón gaseoso, Calvo Calvez, Javi,
@@ -18,6 +18,21 @@ Lo escriben los dos Claudes (terminal y web). Léelo antes de empezar y apunta a
   El usuario ha dicho (13/12) que de momento no lo quiere: no hacerlo hasta que lo pida.
 
 ## Historial
+
+### 02/01/2027 — Claude terminal — Noticiero: círculo «Noticias» en Inicio y presentador (`index.html`)
+- Lo pidió el usuario: que el noticiero esté «en la zona de las stories» para verlo cuando quieras, y que parezca más un telediario
+  («que salga algún tío hablando como Matías Prats»).
+- Círculo nuevo `#icNt` «Noticias» al lado de Cuentas. Al tocarlo pone el noticiero: en directo si la quiniela está en juego, o el de
+  resultados si ya ha terminado (lunes 12:00 a jueves 08:00). Con la quiniela abierta (jueves y viernes por la mañana) y en el recuento
+  el círculo no sale. Si no hay nada que contar (nadie ha apostado o bebido) sale el aviso «Todavía no hay noticias».
+- **De momento el círculo solo lo ve Panzón** (`/^panz/` en `igCir()`), igual que estaba el directo: para abrirlo a toda La cabaña basta
+  con quitar esa condición. Pendiente de que el usuario lo diga.
+- Ya NO sale solo al abrir la pestaña Quiniela en directo (se ha quitado `qnDraw.nv`). El de resultados del lunes sí sigue saliendo solo, una vez.
+- Cómo funciona: el círculo pone `qnDraw.ver=1`, espera a `qnLoad()` y llama a `qnDraw()` (que pinta en `#qnBox` aunque esté oculto) y este lanza `qnNoti`.
+- `qnNoti` rehecho: arriba la pantalla con los datos (`.ntScr`), debajo un presentador dibujado en SVG (`.ntMan`: mueve la boca, parpadea y
+  se balancea), la mesa (`.ntDesk`) y un rótulo con lo que «dice» (`.ntSay`), una frase de telediario con chascarrillo por cada pantalla.
+  Saluda según la hora. Sin sonido. Dura unos 14 s (antes 11) para que dé tiempo a leer; tocando se cierra.
+- Comprobado: sintaxis y aspecto con datos inventados en una página de prueba (capturas). Sin ver en móvil real ni con datos reales.
 
 ### 02/01/2027 — Claude terminal — Noticiero «en directo» de la quiniela, solo para Panzón (`index.html`)
 - Lo pidió el usuario para verlo él antes del lunes. Con la quiniela en juego, al abrir la pestaña Quiniela sale el noticiero con lo que va
