@@ -19,6 +19,13 @@ _(nadie)_
 
 ## Historial
 
+### 02/01/2027 — Claude terminal — Quiniela en vivo: desplegable «Lo que lleva cada uno» (`index.html`)
+- Lo pidió el usuario. Al final de la tabla «La clasificación en vivo» (y de «Así ha quedado») hay una fila que se abre al tocarla
+  (`li.qnMas` con un `<details>`): sale cada miembro de La cabaña con sus bebidas y puntos del finde, de más a menos bebidas (también los que llevan 0).
+- `qnRes()` devuelve ahora también `porPts` (puntos por persona). Si está abierto se queda abierto al llegar bebidas nuevas (`qnDraw.mas`).
+  Solo sale si alguien ha bebido ya. No enseña los aciertos de cada uno (eso sigue descartado desde el 18/12).
+- Comprobado: solo la sintaxis. Sin ver en móvil real.
+
 ### 02/01/2027 — Claude terminal — Broma para Javi: aviso del 112 al llegar a 40 bebidas en 2027 (`index.html`)
 - Lo pidió el usuario. Función nueva `av112()`, llamada al principio de `medChk()` (al cargar y al guardar una bebida): solo con la cuenta
   de Javi (id `fdcfd8a5-…`), cuando sus bebidas de 2027 llegan a 40, sale una vez el aviso de abajo (el `toast`, 8 segundos):
