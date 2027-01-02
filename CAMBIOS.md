@@ -19,6 +19,13 @@ _(nadie)_
 
 ## Historial
 
+### 02/01/2027 — Claude terminal — Noticiero: «ÚLTIMA HORA» en la cinta cuando alguien bebe (`index.html`)
+- Lo pidió el usuario. Si mientras ves el noticiero alguien de La cabaña apunta una bebida, la cinta de abajo vuelve a empezar con una
+  etiqueta roja «ÚLTIMA HORA» y «Javi acaba de apuntar una bebida (Cerveza)» (función `ntUh`), y el noticiero aguanta al menos 7 s más.
+  Entra por el canal en directo de `bebidas` que ya había (llama a `ov.uh`, definido en `qnNoti`). Las bebidas propias no cuentan (ese canal ya las saltaba).
+- Además, si al abrirlo alguien ha apuntado una bebida en los últimos 5 minutos, la cinta ya empieza con ese «ÚLTIMA HORA».
+- Comprobado: solo la sintaxis. Sin probar con una bebida real entrando.
+
 ### 02/01/2027 — Claude terminal — Círculo «Noticias» abierto a toda La cabaña (`index.html`)
 - Lo pidió el usuario («ábrelo ya a todos»). Quitada la condición `/^panz/` de `igCir()`: ahora lo ve cualquier miembro de La cabaña
   cuando la quiniela está en juego o terminada. Comprobado: solo la sintaxis.
